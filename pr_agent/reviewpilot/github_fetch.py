@@ -86,7 +86,9 @@ def _token():
                 token = match[2] if match else ""
         except (OSError, UnicodeError):
             pass
-    if token and not re.fullmatch(r"[A-Za-z0-9_-]{1,512}", token):
+    # Installation tokens can be stateless (JWT). Treat them as opaque
+    # bearer credentials, keeping the header bounded and free of whitespace.
+    if token and not re.fullmatch(r"[A-Za-z0-9._~+/-]{1,4096}={0,2}", token):
         raise GitHubFetchError("invalid_token")
     return token
 

@@ -53,6 +53,22 @@ def test_main_rejects_untrusted_inputs(event, tmp_path, monkeypatch, problem):
         bridge.main()
 
 
+@pytest.mark.parametrize("count,field", [(1, "body"), (2, "body"), (1, "title")])
+def test_owner_can_retry_initial_description_only(event, tmp_path, monkeypatch, count, field):
+    event.update(action="edited", changes={field: {"from": "initial"}})
+    event["pull_request"]["commits"] = count
+    (tmp_path / "event.json").write_text(json.dumps(event), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["reviewpilot_actions.py", "prepare"])
+    prepare = Mock()
+    monkeypatch.setattr(bridge, "prepare", prepare)
+    if count == 1 and field == "body":
+        bridge.main()
+        prepare.assert_called_once_with(event)
+    else:
+        with pytest.raises(SystemExit, match="owner"):
+            bridge.main()
+
+
 def test_prepare_uses_pinned_checkout_and_verified_history(event, tmp_path, monkeypatch):
     git = Mock(side_effect=[SECOND, PIN, b"dirty", PIN, b""])
     monkeypatch.setattr(bridge.subprocess, "check_output", git)

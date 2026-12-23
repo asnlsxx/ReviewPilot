@@ -320,6 +320,13 @@ def test_read_only_designated_token(server, monkeypatch):
     assert github_fetch._token() == TOKEN
     monkeypatch.setenv("GITHUB_TOKEN", "env-token")
     assert github_fetch._token() == "env-token"
+    jwt = "ghs_" + "42_header." + ("a" * 650) + ".signature"
+    monkeypatch.setenv("GITHUB_TOKEN", jwt)
+    assert github_fetch._token() == jwt
+    for unsafe in ("a b", "x" * 4097, "a\rb", "a:b"):
+        monkeypatch.setenv("GITHUB_TOKEN", unsafe)
+        with pytest.raises(github_fetch.GitHubFetchError):
+            github_fetch._token()
     monkeypatch.setenv("GITHUB_TOKEN", "bad\nheader")
     with pytest.raises(GitHubFetchError):
         github_fetch._token()

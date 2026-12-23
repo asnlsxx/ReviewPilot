@@ -151,7 +151,12 @@ def main():
     repo = os.environ["GITHUB_REPOSITORY"]
     owner = event["repository"]["owner"]["login"]
     pr = event["pull_request"]
-    require(os.environ["GITHUB_EVENT_NAME"] == "pull_request" and event["action"] in ("opened", "synchronize")
+    # An owner can retry the first review by amending the PR description.
+    # Later revisions always need synchronize's authenticated "before" SHA.
+    supported = event["action"] in ("opened", "synchronize") or (
+        event["action"] == "edited" and pr.get("commits") == 1 and "body" in event.get("changes", {})
+    )
+    require(os.environ["GITHUB_EVENT_NAME"] == "pull_request" and supported
             and event["repository"]["full_name"] == repo and not event["repository"]["private"]
             and pr["base"]["repo"]["full_name"] == repo and pr["head"]["repo"]["full_name"] == repo
             and os.environ["GITHUB_ACTOR"] == owner == pr["user"]["login"]
