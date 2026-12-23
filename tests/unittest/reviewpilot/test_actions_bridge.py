@@ -95,6 +95,61 @@ def test_prepare_uses_pinned_checkout_and_verified_history(event, tmp_path, monk
     rows["actions/runs/8"]["conclusion"] = "cancelled"
     with pytest.raises(SystemExit, match="No trusted"):
         bridge.trusted_run(event, FIRST)
+    event["repository"]["default_branch"] = "main"
+    retry = rows["actions/runs/2"]
+    retry.update(head_branch="main", head_sha=PIN, display_title=f"ReviewPilot retry #12 @ {FIRST}",
+                 event="workflow_dispatch")
+    assert bridge.trusted_run(event, FIRST) == 2
+    retry["display_title"] = f"ReviewPilot retry #13 @ {FIRST}"
+    with pytest.raises(SystemExit, match="No trusted"):
+        bridge.trusted_run(event, FIRST)
+
+
+@pytest.mark.parametrize("problem", ["ref", "head", "commits", "owner", "fork", "closed", None])
+def test_dispatch_is_bound_to_one_owner_revision(event, tmp_path, monkeypatch, problem):
+    pr = event.pop("pull_request")
+    pr["base"].update(ref="main", sha=PIN)
+    pr.update(state="closed" if problem == "closed" else "open", commits=2 if problem == "commits" else 1)
+    if problem == "fork":
+        pr["head"]["repo"]["full_name"] = "Elsewhere/demo"
+    if problem == "owner":
+        pr["user"]["login"] = "Someone"
+    event["repository"]["default_branch"] = "main"
+    event["inputs"] = dict(pr_number="12", expected_head=FIRST if problem == "head" else SECOND)
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/untrusted" if problem == "ref" else "refs/heads/main")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    monkeypatch.setattr(bridge, "github", Mock(return_value=pr))
+    monkeypatch.setattr(bridge.subprocess, "check_output", Mock(side_effect=[PIN, b""]))
+    (tmp_path / "event.json").write_text(json.dumps(event), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["reviewpilot_actions.py", "prepare"])
+    if problem:
+        with pytest.raises(SystemExit):
+            bridge.main()
+        return
+    bridge.main()
+    assert (tmp_path / "output").read_text().splitlines() == [f"head={SECOND}", "number=12"]
+    bridge.github.assert_called_once_with("pulls/12")
+    bridge.first_review_retry(event, "package")
+    assert event["pull_request"]["head"]["sha"] == SECOND
+    assert bridge.github.call_count == 1
+
+
+@pytest.mark.parametrize("calls,submitted", [(0, []), (1, []), (0, ["file"])])
+def test_only_pure_reuse_can_skip_metering(event, tmp_path, monkeypatch, calls, submitted):
+    out = tmp_path / "rp-out"
+    out.mkdir()
+    plan = dict(engine_sha=PIN, snapshot=dict(head_sha=SECOND, repo=REPO, pr=12), mode="replay",
+                usage=dict(metering="not_run", model_calls=calls),
+                compression=dict(incremental=dict(mode="incremental", submitted_files=submitted), reused=["old"]))
+    (out / "review-plan.json").write_text(json.dumps(plan), encoding="utf-8")
+    (out / "comment.md").write_text(CARD, encoding="utf-8")
+    monkeypatch.setattr(bridge, "copy_review", Mock())
+    if calls or submitted:
+        with pytest.raises(SystemExit, match="incomplete"):
+            bridge.package(event, tmp_path)
+    else:
+        bridge.package(event, tmp_path)
+        assert bridge.copy_review.call_count == 2
 
 
 def comment(login=bridge.BOT, kind="Bot", body=MARKER + "\nOriginal", number=47):

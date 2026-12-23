@@ -74,7 +74,7 @@ runs:
           args+=(--decisions "$RP_DECISIONS")
         fi
         .venv/bin/python -m pr_agent.reviewpilot.ci \
-          --pr-url "https://github.com/$GITHUB_REPOSITORY/pull/${{ github.event.pull_request.number }}" \
+          --pr-url "https://github.com/$GITHUB_REPOSITORY/pull/${{ steps.source.outputs.number || github.event.pull_request.number }}" \
           --head "${{ steps.source.outputs.head }}" --output "$RUNNER_TEMP/rp-out" "${args[@]}"
     - name: Stage verified review files only
       shell: bash

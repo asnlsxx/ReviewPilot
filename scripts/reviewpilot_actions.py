@@ -51,10 +51,19 @@ def trusted_run(event, before):
             if art["expired"] or art["name"] != "reviewpilot-" + before:
                 continue
             run = github(f"actions/runs/{int(art['workflow_run']['id'])}")
-            if (run["workflow_id"] == workflow and run["event"] == "pull_request"
-                    and run["conclusion"] == "success" and run["head_sha"] == before
+            pr = event["pull_request"]
+            matched_push = (run["event"] == "pull_request" and run["head_sha"] == before
+                            and run["head_branch"] == pr["head"]["ref"])
+            # A dispatch runs at the trusted base, so bind the requested PR/head
+            # through the run title, then verify the downloaded plan again in CI.
+            matched_retry = (
+                run["event"] == "workflow_dispatch"
+                and run["head_branch"] == event["repository"].get("default_branch")
+                and run.get("display_title") == f"ReviewPilot retry #{pr['number']} @ {before}"
+            )
+            if (run["workflow_id"] == workflow and (matched_push or matched_retry)
+                    and run["conclusion"] == "success"
                     and (run.get("head_repository") or {}).get("full_name") == repo
-                    and run["head_branch"] == event["pull_request"]["head"]["ref"]
                     and run["actor"]["login"] == event["repository"]["owner"]["login"]):
                 return int(run["id"])
     raise SystemExit("No trusted review for the preceding PR head. Check the previous run and artifact retention.")
@@ -67,6 +76,8 @@ def prepare(event):
     require(not subprocess.check_output(["git", "status", "--porcelain"]), "Expected a clean engine checkout")
     print("ReviewPilot engine", sha)
     outputs = {"head": revision(event["pull_request"]["head"]["sha"])}
+    if event["action"] == "retry":
+        outputs["number"] = int(event["pull_request"]["number"])
     if event["action"] == "synchronize" and os.environ["PORTABLE"] == "true":
         outputs["before"] = revision(event["before"])
         outputs["run"] = trusted_run(event, outputs["before"])
@@ -106,7 +117,13 @@ def package(event, temp):
     require(data["engine_sha"] == os.environ["ENGINE_SHA"] and data["snapshot"]["head_sha"] == pr["head"]["sha"]
             and data["snapshot"]["repo"] == os.environ["GITHUB_REPOSITORY"]
             and data["snapshot"]["pr"] == pr["number"], "Unexpected report origin")
-    require(data["mode"] == "replay" and data["usage"]["metering"] == "reported",
+    usage = data["usage"]
+    compression = data.get("compression", {})
+    inc = compression.get("incremental", {})
+    reuse_only = (os.environ.get("RP_BEFORE") and inc.get("mode") == "incremental"
+                  and inc.get("submitted_files") == [] and compression.get("reused")
+                  and usage["metering"] == "not_run" and usage.get("model_calls") == 0)
+    require(data["mode"] == "replay" and (usage["metering"] == "reported" or reuse_only),
             "Model run incomplete. Check your DeepSeek settings, network and credits.")
     portable = os.environ["PORTABLE"] == "true"
     copy_review(source, target, portable)
@@ -143,6 +160,28 @@ def publish(event, temp):
     print("Review card", output["html_url"])
 
 
+def first_review_retry(event, step):
+    """Recover only a single-commit, open PR. Never select a revision by branch name."""
+    branch = event["repository"]["default_branch"]
+    require(os.environ["GITHUB_REF"] == "refs/heads/" + branch, "Dispatch must use the default branch")
+    number = event["inputs"]["pr_number"]
+    require(re.fullmatch(r"[1-9][0-9]{0,10}", number), "Invalid PR number")
+    head = revision(event["inputs"]["expected_head"])
+    path = Path(os.environ["RUNNER_TEMP"]) / "rp-retry.json"
+    if step == "prepare":
+        pr = github(f"pulls/{number}")
+        require(pr["state"] == "open" and pr["commits"] == 1 and pr["base"]["ref"] == branch,
+                "Retry only the initial review of an open PR against the default branch")
+        # Only retain the fields needed by the unprivileged packaging step.
+        summary = dict(number=pr["number"], user={"login": pr["user"]["login"]})
+        for side in ("base", "head"):
+            summary[side] = dict(repo={"full_name": pr[side]["repo"]["full_name"]}, sha=pr[side]["sha"])
+        path.write_text(json.dumps(summary), encoding="utf-8")
+    pr = json.loads(path.read_bytes())
+    require(pr["number"] == int(number) and pr["head"]["sha"] == head, "PR head changed")
+    event.update(action="retry", pull_request=pr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("step", choices=["prepare", "package", "publish"])
@@ -150,17 +189,21 @@ def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
     repo = os.environ["GITHUB_REPOSITORY"]
     owner = event["repository"]["owner"]["login"]
+    require(event["repository"]["full_name"] == repo and not event["repository"]["private"]
+            and os.environ["GITHUB_ACTOR"] == owner == os.environ.get("GITHUB_TRIGGERING_ACTOR", owner),
+            "Only the public repository owner can run this action")
+    dispatch = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch"
+    if dispatch:
+        first_review_retry(event, step)
     pr = event["pull_request"]
     # An owner can retry the first review by amending the PR description.
     # Later revisions always need synchronize's authenticated "before" SHA.
     supported = event["action"] in ("opened", "synchronize") or (
         event["action"] == "edited" and pr.get("commits") == 1 and "body" in event.get("changes", {})
     )
-    require(os.environ["GITHUB_EVENT_NAME"] == "pull_request" and supported
-            and event["repository"]["full_name"] == repo and not event["repository"]["private"]
+    require((dispatch or (os.environ["GITHUB_EVENT_NAME"] == "pull_request" and supported))
             and pr["base"]["repo"]["full_name"] == repo and pr["head"]["repo"]["full_name"] == repo
-            and os.environ["GITHUB_ACTOR"] == owner == pr["user"]["login"]
-            and os.environ.get("GITHUB_TRIGGERING_ACTOR", owner) == owner,
+            and owner == pr["user"]["login"],
             "Only the owner's same-repository public PRs are supported by this demo action")
     if step == "prepare":
         prepare(event)
