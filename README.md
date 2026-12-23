@@ -56,7 +56,9 @@ flowchart TD
 1. [Carrier replay fix · PR #1](https://github.com/asnlsxx/reviewpilot-demo/pull/1) pairs a deduplication fix with 18 renderer edits. Check the changed refund signature, second lockfile and missing regression cases. The next commit addresses three [predeclared reviewer requests](https://github.com/asnlsxx/reviewpilot-demo/blob/main/review/requests.json). A second plan on that same head measures the cost of a full replan.
 2. [Time-zone fix · PR #2](https://github.com/asnlsxx/reviewpilot-demo/pull/2) changes the delay calculation and adds regression tests. Check how much feedback a focused change receives.
 
-[Workflow and run history](https://github.com/asnlsxx/reviewpilot-demo/actions/workflows/reviewpilot.yml) · [How the demo is wired](docs/actions/README.md)
+**What happened on the second push?** The [same review card](https://github.com/asnlsxx/reviewpilot-demo/pull/1#issuecomment-7997843087) now links to two new assertions and confirms the lockfile left the diff. Eight file judgments were reused and 17 files were sampled. On this head, incremental planning used **1,760 tokens vs 5,224** for a full replan with the same sampling policy. Two files still need human review.
+
+[View the revision comparison](design/images/parcel-relay.png) · [Run receipts and limitations](docs/actions/results.md) · [How the demo is wired](docs/actions/README.md)
 
 ## Run locally
 

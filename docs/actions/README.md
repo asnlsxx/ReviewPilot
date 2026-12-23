@@ -18,6 +18,12 @@ The [Parcel Relay caller](https://github.com/asnlsxx/reviewpilot-demo/blob/main/
 - The optional full control is another paid analysis of the **same** PR head with the same previous state. It keeps mechanical sampling enabled and turns off incremental reuse. Compare total billed input and output tokens in `compare.json`. A matched follow-up demonstrates a file or assertion change. Check the independent tests job to see whether the code ran successfully.
 - One comment owned by `github-actions[bot]` is created or updated. The action checks the current head before writing. Stale runs cannot intentionally replace the new review, and duplicate anchors stop publication.
 
+### If the opening review fails
+
+The demo also supports an owner-initiated recovery on `main`. Open **Actions → ReviewPilot → Run workflow**. Supply the number of an open, single-commit PR and the complete head SHA. The action checks both against GitHub. Application tests run separately on the PR event. The recovery job runs the trusted engine from the default branch and never executes the PR branch.
+
+On the next push the action checks the previous artifact against a successful run of the same workflow. A normal PR run must match the head branch and commit. A recovery run must come from the default branch and its run title must bind the PR number and exact prior SHA. Both paths validate the repository, actor, artifact name, captured PR identity, plan, decisions and engine fingerprint. The [run receipts](results.md) show both paths. The minimal example caller above omits dispatch and demo policies.
+
 ## Import
 
 Download the artifact from a trusted run, extract it and use the command in the comment. `--sha256` verifies the primary JSON against the card. The importer checks the source inventory, quoted lines and revision history, and rebuilds local state without opening an external database. If the artifact omits the capture, importing needs GitHub access to the same PR revision. Keep the entire folder structure. GitHub's artifact retention applies, up to 90 days here.
