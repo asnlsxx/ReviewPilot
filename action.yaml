@@ -1,23 +1,101 @@
-name: 'The PR Agent'
-description: 'Summarize, review and suggest improvements for pull requests'
+name: ReviewPilot
+description: Review a public PR from an explicitly pinned, trusted ReviewPilot checkout
 branding:
-  icon: 'award'
-  color: 'green'
+  icon: navigation
+  color: purple
 inputs:
-  artifact_path:
-    description: 'Path to a CI artifact file (relative to GITHUB_WORKSPACE or absolute) to include as extra context in PR analysis. Leave empty to disable artifact injection.'
-    required: false
+  engine-sha:
+    description: Full ReviewPilot commit checked out by the caller
+    required: true
+  deepseek-api-key:
+    description: DeepSeek credential for analysis only
+    required: true
+  github-token:
+    description: Ephemeral token for this workflow
+    required: true
+  decisions:
+    description: Absolute path to trusted reviewer conditions for the first revision
     default: ''
-  artifact_instructions:
-    description: 'Custom instructions telling the AI how to interpret the artifact. Leave empty for a sensible default.'
-    required: false
-    default: ''
+  portable:
+    description: Include the public capture for offline replay and reuse on the next push
+    default: 'false'
+  compare-full:
+    description: On a follow-up, also bill a full replan for comparison
+    default: 'false'
+  post-comment:
+    description: Maintain one GitHub Actions review card
+    default: 'false'
 runs:
-  using: 'docker'
-  # Pin this wrapper with an action commit SHA; pin its rolling github_action
-  # runtime image separately with docker://pragent/pr-agent@sha256:<digest>.
-  # Follow SECURITY.md#enhanced-security-with-docker-digest.
-  image: 'Dockerfile.github_action_dockerhub'
-  env:
-    ARTIFACT_PATH: ${{ inputs.artifact_path }}
-    ARTIFACT_INSTRUCTIONS: ${{ inputs.artifact_instructions }}
+  using: composite
+  steps:
+    - name: Verify checkout and locate the preceding trusted run
+      id: source
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        ENGINE_SHA: ${{ inputs.engine-sha }}
+        PORTABLE: ${{ inputs.portable }}
+      run: python3 -I scripts/reviewpilot_actions.py prepare
+    - name: Download the preceding review
+      if: steps.source.outputs.run != ''
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        github-token: ${{ inputs.github-token }}
+        run-id: ${{ steps.source.outputs.run }}
+        name: reviewpilot-${{ steps.source.outputs.before }}
+        path: ${{ runner.temp }}/rp-previous
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        version: '0.13.10'
+        enable-cache: false
+    - name: Install the locked engine dependencies
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: uv sync --locked --python 3.12
+    - name: Run the checked-out review planner
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        DEEPSEEK_API_KEY: ${{ inputs.deepseek-api-key }}
+        RP_BEFORE: ${{ steps.source.outputs.before }}
+        RP_DECISIONS: ${{ inputs.decisions }}
+        RP_COMPARE: ${{ inputs.compare-full }}
+        LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+      run: |
+        set -euo pipefail
+        [[ -n "$DEEPSEEK_API_KEY" ]] || { echo "::error::Set the DeepSeek Actions secret."; exit 1; }
+        args=()
+        if [[ -n "$RP_BEFORE" ]]; then
+          args+=(--previous "$RUNNER_TEMP/rp-previous" --previous-head "$RP_BEFORE")
+          if [[ "$RP_COMPARE" == true ]]; then args+=(--compare-full); fi
+        elif [[ -n "$RP_DECISIONS" ]]; then
+          args+=(--decisions "$RP_DECISIONS")
+        fi
+        .venv/bin/python -m pr_agent.reviewpilot.ci \
+          --pr-url "https://github.com/$GITHUB_REPOSITORY/pull/${{ github.event.pull_request.number }}" \
+          --head "${{ steps.source.outputs.head }}" --output "$RUNNER_TEMP/rp-out" "${args[@]}"
+    - name: Stage verified review files only
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        ENGINE_SHA: ${{ inputs.engine-sha }}
+        PORTABLE: ${{ inputs.portable }}
+        RP_BEFORE: ${{ steps.source.outputs.before }}
+      run: python3 -I scripts/reviewpilot_actions.py package
+    - name: Upload the review
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: reviewpilot-${{ steps.source.outputs.head }}
+        path: ${{ runner.temp }}/rp-artifact/
+        if-no-files-found: error
+        retention-days: 90
+        overwrite: true
+    - name: Create or update the review card
+      if: inputs.post-comment == 'true'
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: python3 -I scripts/reviewpilot_actions.py publish

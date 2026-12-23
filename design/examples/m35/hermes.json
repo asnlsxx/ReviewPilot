@@ -1,0 +1,624 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "fecf16969b7d41c1bcf5811270bd3201",
+  "snapshot": {
+    "repo": "NousResearch/hermes-agent",
+    "pr": 38321,
+    "base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+    "head_sha": "efccb700188240ee5fe69a861786f537146fdb9c",
+    "merge_base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+    "metadata_sha256": "8609c5740a83c7ace93692c3d206f1c91ad10902b44f64504ee57df7901be879"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m3.5",
+  "engine_source_sha256": "2c5cfd11012c24f6074f2ff6812da7e6f486bb2276ea51195e85b540a277c6f6",
+  "routing": {
+    "dispute": {
+      "policy": "auto",
+      "status": "check",
+      "paths": [
+        "web/package-lock.json"
+      ],
+      "evidence_ids": [
+        "ev-s2"
+      ],
+      "reason": "workspace_lock_conflict",
+      "trace": [
+        {
+          "tool": "read_diff",
+          "args": {
+            "path": "web/package-lock.json"
+          },
+          "read_id": null,
+          "origin": "verifier"
+        },
+        {
+          "tool": "read_file",
+          "args": {
+            "side": "base",
+            "path": "package.json",
+            "start_line": 1,
+            "end_line": 11
+          },
+          "read_id": "r1",
+          "origin": "verifier"
+        },
+        {
+          "tool": "read_file",
+          "args": {
+            "side": "head",
+            "path": "web/package-lock.json",
+            "start_line": 1,
+            "end_line": 8
+          },
+          "read_id": "r2",
+          "origin": "verifier"
+        },
+        {
+          "tool": "read_file",
+          "args": {
+            "side": "base",
+            "path": "web/package.json",
+            "start_line": 1,
+            "end_line": 7
+          },
+          "read_id": "r3",
+          "origin": "verifier"
+        },
+        {
+          "tool": "read_file",
+          "args": {
+            "side": "base",
+            "path": "package-lock.json",
+            "start_line": 21954,
+            "end_line": 21960
+          },
+          "read_id": "r4",
+          "origin": "verifier"
+        }
+      ],
+      "citations": [
+        {
+          "side": "base",
+          "path": "package.json",
+          "start_line": 1,
+          "end_line": 11,
+          "read_id": "r1",
+          "excerpt": "{\n  \"name\": \"hermes-agent\",\n  \"version\": \"1.0.0\",\n  \"description\": \"An AI agent with advanced tool-calling capabilities, featuring a flexible toolsets system for organizing and managing tools.\",\n  \"private\": true,\n  \"workspaces\": [\n    \"apps/*\",\n    \"ui-tui\",\n    \"ui-tui/packages/*\",\n    \"web\"\n  ],",
+          "commit_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+          "blob_sha": "41bb08a41a2cd5d9caa4f7ef3e4fc83a1935ceb9",
+          "verification": "exact_match"
+        },
+        {
+          "side": "head",
+          "path": "web/package-lock.json",
+          "start_line": 1,
+          "end_line": 8,
+          "read_id": "r2",
+          "excerpt": "{\n  \"name\": \"web\",\n  \"version\": \"0.0.0\",\n  \"lockfileVersion\": 3,\n  \"requires\": true,\n  \"packages\": {\n    \"\": {\n      \"name\": \"web\",",
+          "commit_sha": "efccb700188240ee5fe69a861786f537146fdb9c",
+          "blob_sha": "c83fc6bf381b0b0b7cfe86cfb05c7c327a4c7f22",
+          "verification": "exact_match"
+        },
+        {
+          "side": "base",
+          "path": "web/package.json",
+          "start_line": 1,
+          "end_line": 7,
+          "read_id": "r3",
+          "excerpt": "{\n  \"name\": \"web\",\n  \"private\": true,\n  \"version\": \"0.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",",
+          "commit_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+          "blob_sha": "7615a0976a34ce17bc43499f7e47a2308dc5e009",
+          "verification": "exact_match"
+        },
+        {
+          "side": "base",
+          "path": "package-lock.json",
+          "start_line": 21954,
+          "end_line": 21960,
+          "read_id": "r4",
+          "excerpt": "        \"@esbuild/win32-x64\": \"0.25.12\"\n      }\n    },\n    \"web\": {\n      \"version\": \"0.0.0\",\n      \"dependencies\": {\n        \"@nous-research/ui\": \"0.18.2\",",
+          "commit_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+          "blob_sha": "5b47e07c6414c4d293945f111051b1aa63507442",
+          "verification": "exact_match"
+        }
+      ],
+      "scope": "captured_files_only",
+      "limitations": [],
+      "packet_sha256": "430fc8f0d79d9adf9a75777d48c81d4347cc8126c3156677d8f056553be0b96c",
+      "focus": "dependency",
+      "risk": "medium",
+      "observation": "新增了一份工作区子包的嵌套依赖锁文件，而基线根锁文件已经包含该子包条目。",
+      "impact": "这可能导致同一子包出现两处依赖解析来源，造成版本不一致或安装行为分歧。",
+      "uncertainty": "由于未对两份锁文件进行逐项版本比对，无法确认是否存在实际解析差异或覆盖关系。",
+      "next_step": "执行统一安装操作，并确认最终只保留一处锁文件作为依赖解析来源。",
+      "read_ids": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "stop_reason": "complete"
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 0,
+          "input_tokens": 1416,
+          "output_tokens": 112,
+          "elapsed_ms": 1563,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 2,
+          "tool_calls": 2,
+          "input_tokens": 1824,
+          "output_tokens": 95,
+          "elapsed_ms": 1015,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 5,
+          "input_tokens": 2243,
+          "output_tokens": 2840,
+          "elapsed_ms": 41328,
+          "metering": "reported"
+        }
+      }
+    ]
+  },
+  "compression": {
+    "representatives": {},
+    "reused": [],
+    "incremental": {
+      "mode": "initial",
+      "previous_head_sha": null,
+      "metadata_changed": false,
+      "intent": {
+        "title": "c6356e9f5bfb2bc903009c7af24d915605e2784c0650109d806d0e067dccb6ec",
+        "lines": [
+          "30ac03ff33731529441b",
+          "9826ce382dd42cc22682",
+          "b93ae1ea340f8a48efb9",
+          "ac810203787e0f959832",
+          "a59d13c9630682b4f82b",
+          "f6d2221649a7da28b6d3",
+          "98f246f0a005df4b7435",
+          "ec67d0929d9c25c382eb",
+          "5244740d4617349b0629",
+          "f1b901847390b0ed7e37",
+          "5f405e02e190cb095480",
+          "f1b901847390b0ed7e37",
+          "1c4f2616db2e180e907f",
+          "235c37404becf66d2795",
+          "d2b7c9bc59be0afeb774",
+          "483728153081c3666cc3",
+          "aa7102119e763776bad9",
+          "d8ea5e38059e736b9012",
+          "c509314d3c56d4eaa89f",
+          "2a8f13205b45899a8e2f",
+          "bf07d889552def7170cf",
+          "08e3719dc859ab522b4c",
+          "1c5f2bc6afe780aff56e",
+          "63e13e87b378d1e85f83",
+          "383205f14408c6b8450e",
+          "196d938d846e5a6bd054"
+        ],
+        "limited": false
+      },
+      "origins": {},
+      "invalidated": {},
+      "reused_diff_bytes": 0,
+      "changed_paths": [],
+      "submitted_files": [
+        ".codegraph/.gitignore",
+        "hermes",
+        "web/package-lock.json"
+      ],
+      "pending_request_count": 0,
+      "context_truncated": false,
+      "fallback_reason": null
+    },
+    "total_diff_bytes": 328280,
+    "repeated_diff_bytes_omitted": 0
+  },
+  "expected_files": 3,
+  "inventory": "complete",
+  "files": [
+    {
+      "path": ".codegraph/.gitignore",
+      "change": "added",
+      "added": 16,
+      "removed": 0,
+      "patch_sha256": "bce7b980bedf5d647a11ecd146bc4bc94dc4a6220362749c3ce854a3ecef19b2",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "9de0f16903244799c6529171c5a94c4db49d2945",
+      "role": "config",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "作者将其列为独立或附带改动，需确认是否一起交付。"
+    },
+    {
+      "path": "hermes",
+      "change": "modified",
+      "added": 11,
+      "removed": 0,
+      "patch_sha256": "4e6edba200af46287cd753a30d68a61ff8f14c096e458535597a83e2c10ee4e6",
+      "acquisition": "complete",
+      "old_blob": "3172ca91ca2bbb3d16f6fbc4000f387bf4f4610c",
+      "new_blob": "35ab676de59301f229206b1ebbeae5eab41c784b",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "启动器会优先切换到项目虚拟环境中的 Python，需检查路径存在时是否按预期执行且不会递归调用。"
+    },
+    {
+      "path": "web/package-lock.json",
+      "change": "added",
+      "added": 8866,
+      "removed": 0,
+      "patch_sha256": "7bd449c636bf705530759f7c5a3b964a2c77e62835b9cccd77566d71a7725a1d",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "c83fc6bf381b0b0b7cfe86cfb05c7c327a4c7f22",
+      "role": "lockfile",
+      "scope": "possibly_unrelated",
+      "method": "fold",
+      "model_input": "metadata_only",
+      "analysis": "succeeded",
+      "reason": "作者将其列为独立或附带改动，需确认是否一起交付。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "hermes"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "possibly_unrelated",
+      "topic": "确认是否单独交付",
+      "paths": [
+        ".codegraph/.gitignore",
+        "web/package-lock.json"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "no_explicit_issue",
+      "paths": [],
+      "observation": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s2",
+      "rule": "new_nested_lockfile",
+      "paths": [
+        "web/package-lock.json"
+      ],
+      "observation": "子目录新增 npm 锁文件，请确认独立管理依赖的必要性。",
+      "priority": "high",
+      "request_evidence": true
+    },
+    {
+      "id": "s3",
+      "rule": "no_test_file",
+      "paths": [],
+      "observation": "按路径未识别到测试文件新增行。无法据此判断既有测试或执行结果。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s4",
+      "rule": "multiple_roots",
+      "paths": [],
+      "observation": "改动分布在 3 个顶层位置，需区分目的与交付范围。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s5",
+      "rule": "independent_changes",
+      "paths": [
+        ".codegraph/.gitignore",
+        "web/package-lock.json"
+      ],
+      "observation": "描述提及多项独立改动，请确认是否需要分开交付。",
+      "priority": "check",
+      "request_evidence": false
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "EvidenceRecord",
+      "schema_version": "1.0",
+      "id": "ev-s2",
+      "snapshot": {
+        "repo": "NousResearch/hermes-agent",
+        "pr": 38321,
+        "base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+        "head_sha": "efccb700188240ee5fe69a861786f537146fdb9c",
+        "merge_base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+        "metadata_sha256": "8609c5740a83c7ace93692c3d206f1c91ad10902b44f64504ee57df7901be879"
+      },
+      "run_id": "fecf16969b7d41c1bcf5811270bd3201",
+      "source": "agent",
+      "signal_id": "s2",
+      "verdict": "supported",
+      "citations": [
+        {
+          "side": "base",
+          "path": "package.json",
+          "start_line": 6,
+          "end_line": 11,
+          "read_id": "r2",
+          "excerpt": "  \"workspaces\": [\n    \"apps/*\",\n    \"ui-tui\",\n    \"ui-tui/packages/*\",\n    \"web\"\n  ],",
+          "commit_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+          "blob_sha": "41bb08a41a2cd5d9caa4f7ef3e4fc83a1935ceb9",
+          "verification": "exact_match"
+        }
+      ],
+      "claim": "基准提交的根 package.json 将 web 显式列为 workspace。",
+      "stop_reason": "complete",
+      "rejected_count": 0,
+      "limits": {
+        "model_calls": 4,
+        "tool_calls": 5,
+        "input_tokens": 28000,
+        "output_tokens": 1600,
+        "elapsed_ms": 45000
+      },
+      "trace": [
+        {
+          "tool": "read_file",
+          "args": {
+            "side": "base",
+            "path": "package.json",
+            "start_line": 1,
+            "end_line": 16
+          },
+          "read_id": "r1",
+          "origin": "tool_call"
+        },
+        {
+          "tool": "read_file",
+          "args": {
+            "side": "base",
+            "path": "package.json",
+            "start_line": 6,
+            "end_line": 11
+          },
+          "read_id": "r2",
+          "origin": "verifier"
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "tool_calls": 2,
+        "input_tokens": 1824,
+        "output_tokens": 95,
+        "elapsed_ms": 1015,
+        "metering": "reported"
+      }
+    }
+  ],
+  "warnings": [
+    "web/package-lock.json: file API omitted patch, verified the raw diff against captured sources"
+  ],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 4,
+    "tool_calls": 7,
+    "input_tokens": 5483,
+    "output_tokens": 3047,
+    "elapsed_ms": 43985,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "alerts": [
+    {
+      "level": "info",
+      "code": "no_explicit_issue",
+      "message": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "paths": []
+    },
+    {
+      "level": "check",
+      "code": "new_nested_lockfile",
+      "message": "子目录新增 npm 锁文件，请确认独立管理依赖的必要性。",
+      "paths": [
+        "web/package-lock.json"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "no_test_file",
+      "message": "按路径未识别到测试文件新增行。无法据此判断既有测试或执行结果。",
+      "paths": []
+    },
+    {
+      "level": "info",
+      "code": "multiple_roots",
+      "message": "改动分布在 3 个顶层位置，需区分目的与交付范围。",
+      "paths": []
+    },
+    {
+      "level": "check",
+      "code": "independent_changes",
+      "message": "描述提及多项独立改动，请确认是否需要分开交付。",
+      "paths": [
+        ".codegraph/.gitignore",
+        "web/package-lock.json"
+      ]
+    },
+    {
+      "level": "check",
+      "code": "dispute",
+      "message": "二次核对后仍需人工判断。",
+      "paths": [
+        "web/package-lock.json"
+      ]
+    }
+  ],
+  "readiness": "needs_context",
+  "review_summary": "共 3 个文件，折叠 1 个，建议抽样 0 个。模型未收到完整补丁的文件有 1 个。\n先看 `hermes`。启动器会优先切换到项目虚拟环境中的 Python，需检查路径存在时是否按预期执行且不会递归调用。\n另有 2 个文件需确认交付范围，包括 `.codegraph/.gitignore`、`web/package-lock.json`。\nPro 复核 `web/package-lock.json`，请人工确认。\n新增了一份工作区子包的嵌套依赖锁文件，而基线根锁文件已经包含该子包条目。\n这可能导致同一子包出现两处依赖解析来源，造成版本不一致或安装行为分歧。\n由于未对两份锁文件进行逐项版本比对，无法确认是否存在实际解析差异或覆盖关系。\n执行统一安装操作，并确认最终只保留一处锁文件作为依赖解析来源。",
+  "draft": [
+    {
+      "paths": [
+        "web/package-lock.json"
+      ],
+      "evidence_ids": [
+        "ev-s2"
+      ],
+      "text": "这次新增了 `web/package-lock.json`。`package.json`（base ecac659d，L6–L11）已明确列出该子目录为 workspace。请说明子目录独立保留锁文件的原因，以及实际安装时使用哪个锁文件。若与主修复无关，能否单独提交？"
+    },
+    {
+      "paths": [
+        ".codegraph/.gitignore"
+      ],
+      "evidence_ids": [],
+      "text": "请说明 `.codegraph/.gitignore` 与本次主要修改是否需要一起交付，若可独立发布，建议拆分。"
+    }
+  ],
+  "iteration": {
+    "repo": "NousResearch/hermes-agent",
+    "pr": 38321,
+    "head_sha": "efccb700188240ee5fe69a861786f537146fdb9c",
+    "run_id": "fecf16969b7d41c1bcf5811270bd3201",
+    "previous_head_sha": null,
+    "revision": 1,
+    "states": [
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "fecf16969b7d41c1bcf5811270bd3201",
+        "snapshot": {
+          "repo": "NousResearch/hermes-agent",
+          "pr": 38321,
+          "base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+          "head_sha": "efccb700188240ee5fe69a861786f537146fdb9c",
+          "merge_base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+          "metadata_sha256": "8609c5740a83c7ace93692c3d206f1c91ad10902b44f64504ee57df7901be879"
+        },
+        "path": ".codegraph/.gitignore",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "9de0f16903244799c6529171c5a94c4db49d2945",
+          "patch_sha256": "bce7b980bedf5d647a11ecd146bc4bc94dc4a6220362749c3ce854a3ecef19b2",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "fecf16969b7d41c1bcf5811270bd3201",
+        "snapshot": {
+          "repo": "NousResearch/hermes-agent",
+          "pr": 38321,
+          "base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+          "head_sha": "efccb700188240ee5fe69a861786f537146fdb9c",
+          "merge_base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+          "metadata_sha256": "8609c5740a83c7ace93692c3d206f1c91ad10902b44f64504ee57df7901be879"
+        },
+        "path": "hermes",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "3172ca91ca2bbb3d16f6fbc4000f387bf4f4610c",
+          "new_blob": "35ab676de59301f229206b1ebbeae5eab41c784b",
+          "patch_sha256": "4e6edba200af46287cd753a30d68a61ff8f14c096e458535597a83e2c10ee4e6",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "fecf16969b7d41c1bcf5811270bd3201",
+        "snapshot": {
+          "repo": "NousResearch/hermes-agent",
+          "pr": 38321,
+          "base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+          "head_sha": "efccb700188240ee5fe69a861786f537146fdb9c",
+          "merge_base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+          "metadata_sha256": "8609c5740a83c7ace93692c3d206f1c91ad10902b44f64504ee57df7901be879"
+        },
+        "path": "web/package-lock.json",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "c83fc6bf381b0b0b7cfe86cfb05c7c327a4c7f22",
+          "patch_sha256": "7bd449c636bf705530759f7c5a3b964a2c77e62835b9cccd77566d71a7725a1d",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7",
+            "new_nested_lockfile": "fcbd2e2622c67ad4e2c6040e8c95767f916e3dab6867a6f64b75b269525dabb0",
+            "arbitration": "dbb2feb1ee2ac049756ada510d1dc87e45a00f5ebdfd113987f2d2e807b766c2"
+          }
+        },
+        "evidence_ids": [
+          "ev-s2"
+        ],
+        "reason": "新文件待审。"
+      }
+    ],
+    "changes": {
+      "added": [
+        ".codegraph/.gitignore",
+        "hermes",
+        "web/package-lock.json"
+      ],
+      "removed": [],
+      "modified": [],
+      "unchanged": [],
+      "stale": [],
+      "inherited": []
+    },
+    "requests": [],
+    "new_scope": []
+  },
+  "review_gate": "needs_context"
+}

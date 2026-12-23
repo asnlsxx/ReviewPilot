@@ -20,6 +20,7 @@ Facts, per spelling:
   ``--comment_id=<discussion_id>`` to.
 - ``plain_diff_markdown`` / ``json_output`` carry the CLI's ``--output`` and
   ``--json-output`` eligibility (``pr_agent/cli.py``).
+- ``snapshot_only`` limits commands that read local paths to explicit CLI invocations.
 """
 
 from dataclasses import dataclass
@@ -34,6 +35,7 @@ from pr_agent.commands.pr_questions import PRQuestions
 from pr_agent.commands.pr_reviewer import PRReviewer
 from pr_agent.commands.pr_similar_issue import PRSimilarIssue
 from pr_agent.commands.pr_update_changelog import PRUpdateChangelog
+from pr_agent.commands.review_plan import ReviewPlanCommand
 
 
 @dataclass(frozen=True)
@@ -44,10 +46,12 @@ class CommandSpec:
     check_run: str | None = None
     takes_comment_id: bool = False
     plain_diff_markdown: bool = False
-    json_output: str | None = None  # "review" | "describe" | "labels" | "ask"
+    json_output: str | None = None  # "review" | "describe" | "labels" | "ask" | "review_plan"
+    snapshot_only: bool = False
 
 
 COMMAND_SPECS: dict[str, CommandSpec] = {
+    "review_plan": CommandSpec(ReviewPlanCommand, json_output="review_plan", snapshot_only=True),
     "review": CommandSpec(
         PRReviewer, check_run="review", takes_comment_id=True,
         plain_diff_markdown=True, json_output="review",

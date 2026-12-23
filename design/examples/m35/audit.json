@@ -1,0 +1,361 @@
+{
+  "engine": "2c5cfd11012c24f6074f2ff6812da7e6f486bb2276ea51195e85b540a277c6f6",
+  "pull_requests": 11,
+  "recorded_runs": 18,
+  "separate_recheck": {
+    "engine": "b2d3d067fcae8114bcf562c78efa93b936af8d8ad67d4967f594b05492a4f544",
+    "totals": {
+      "model_calls": 5,
+      "tool_calls": 8,
+      "input_tokens": 5762,
+      "output_tokens": 2289,
+      "files": 1,
+      "drafts": 1,
+      "unverified": 1,
+      "tool_call": 2,
+      "arbitration_tools": 6,
+      "arbitration_citations": 3
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 0,
+          "input_tokens": 895,
+          "output_tokens": 49,
+          "elapsed_ms": 750,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 3,
+          "tool_calls": 2,
+          "input_tokens": 3224,
+          "output_tokens": 140,
+          "elapsed_ms": 1453,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 6,
+          "input_tokens": 1643,
+          "output_tokens": 2100,
+          "elapsed_ms": 32186,
+          "metering": "reported"
+        }
+      }
+    ]
+  },
+  "ledger": {
+    "deepseek-flash": {
+      "model_calls": 43,
+      "tool_calls": 5,
+      "input_tokens": 108486,
+      "output_tokens": 5137,
+      "elapsed_ms": 51321
+    },
+    "deepseek-v4-pro": {
+      "model_calls": 3,
+      "tool_calls": 20,
+      "input_tokens": 5492,
+      "output_tokens": 6934,
+      "elapsed_ms": 108390
+    }
+  },
+  "totals": {
+    "model_calls": 46,
+    "tool_calls": 25,
+    "input_tokens": 113978,
+    "output_tokens": 12071,
+    "files": 242,
+    "drafts": 11,
+    "supported": 2,
+    "tool_call": 4,
+    "citations": 2,
+    "arbitration_tools": 20,
+    "arbitration_citations": 12,
+    "verifier": 1,
+    "unverified": 1
+  },
+  "comparisons": {
+    "poetry": {
+      "full_tokens": 1843,
+      "incremental_tokens": 1486,
+      "saved_percent": 19.37,
+      "reused": [
+        "src/poetry/publishing/uploader.py"
+      ],
+      "submitted": [
+        "tests/publishing/test_uploader.py"
+      ],
+      "changes_equal": true,
+      "human_states_equal": true,
+      "requests_equal": true,
+      "requests": 1,
+      "scope_differences": [
+        {
+          "path": "tests/publishing/test_uploader.py",
+          "incremental": "core",
+          "full": "supporting"
+        }
+      ]
+    },
+    "click": {
+      "full_tokens": 1670,
+      "incremental_tokens": 1428,
+      "saved_percent": 14.49,
+      "reused": [
+        "tests/test_types.py"
+      ],
+      "submitted": [
+        "CHANGES.rst",
+        "docs/api.rst",
+        "src/click/types.py"
+      ],
+      "changes_equal": true,
+      "human_states_equal": true,
+      "requests_equal": true,
+      "requests": 6,
+      "scope_differences": []
+    },
+    "django": {
+      "full_tokens": 21837,
+      "incremental_tokens": 1630,
+      "saved_percent": 92.54,
+      "reused": [
+        "django/conf/global_settings.py",
+        "django/core/checks/security/base.py",
+        "django/middleware/csp.py",
+        "django/template/context_processors.py",
+        "django/utils/csp.py",
+        "docs/howto/csp.txt",
+        "docs/howto/index.txt",
+        "docs/index.txt",
+        "docs/ref/checks.txt",
+        "docs/ref/csp.txt",
+        "docs/ref/index.txt",
+        "docs/ref/middleware.txt",
+        "docs/ref/settings.txt",
+        "docs/ref/templates/api.txt",
+        "docs/releases/6.0.txt",
+        "docs/spelling_wordlist",
+        "docs/topics/security.txt",
+        "tests/check_framework/test_security.py",
+        "tests/context_processors/templates/context_processors/csp_nonce.html",
+        "tests/context_processors/tests.py",
+        "tests/context_processors/urls.py",
+        "tests/context_processors/views.py",
+        "tests/middleware/test_csp.py",
+        "tests/middleware/urls.py",
+        "tests/middleware/views.py",
+        "tests/utils_tests/test_csp.py"
+      ],
+      "submitted": [
+        "django/contrib/admin/tests.py",
+        "django/test/selenium.py"
+      ],
+      "changes_equal": true,
+      "human_states_equal": true,
+      "requests_equal": true,
+      "requests": 0,
+      "scope_differences": [
+        {
+          "path": "django/core/checks/security/base.py",
+          "incremental": "core",
+          "full": "supporting"
+        }
+      ]
+    }
+  },
+  "records": {
+    "gitea": {
+      "repo": "go-gitea/gitea",
+      "pr": 34105,
+      "head": "6506b5ab216ed2a2fd4ace7a57d2a62174f9d918",
+      "files": 2,
+      "readiness": "ready",
+      "gate": "ready",
+      "tokens": 1193,
+      "draft_count": 0
+    },
+    "zod": {
+      "repo": "colinhacks/zod",
+      "pr": 6849,
+      "head": "0f237159725efe6d736d0f16e73d64224595398b",
+      "files": 2,
+      "readiness": "ready",
+      "gate": "ready",
+      "tokens": 1340,
+      "draft_count": 0
+    },
+    "elastic": {
+      "repo": "elastic/fleet-server",
+      "pr": 8415,
+      "head": "f0c6a1f22584117d5f4d6fd65c6d546a425588f2",
+      "files": 1,
+      "readiness": "rework",
+      "gate": "rework",
+      "tokens": 1389,
+      "draft_count": 1
+    },
+    "erpnext": {
+      "repo": "alyf-de/erpnext_datev",
+      "pr": 49,
+      "head": "f626ffc282afc09db8f6f4bd4f2b74bd31196656",
+      "files": 2,
+      "readiness": "rework",
+      "gate": "rework",
+      "tokens": 1639,
+      "draft_count": 2
+    },
+    "autogpt": {
+      "repo": "Significant-Gravitas/AutoGPT",
+      "pr": 11582,
+      "head": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+      "files": 17,
+      "readiness": "rework",
+      "gate": "rework",
+      "tokens": 24965,
+      "draft_count": 3
+    },
+    "goose": {
+      "repo": "aaif-goose/goose",
+      "pr": 2702,
+      "head": "0ad18dd6b16f297fb52013322289b595d97f0851",
+      "files": 108,
+      "readiness": "needs_context",
+      "gate": "needs_context",
+      "tokens": 24956,
+      "draft_count": 1
+    },
+    "hermes": {
+      "repo": "NousResearch/hermes-agent",
+      "pr": 38321,
+      "head": "efccb700188240ee5fe69a861786f537146fdb9c",
+      "files": 3,
+      "readiness": "needs_context",
+      "gate": "needs_context",
+      "tokens": 8530,
+      "draft_count": 2
+    },
+    "python-sdk": {
+      "repo": "modelcontextprotocol/python-sdk",
+      "pr": 1485,
+      "head": "9faf9864aca097340ee37c64ee064850233da43f",
+      "files": 1,
+      "readiness": "needs_context",
+      "gate": "needs_context",
+      "tokens": 7812,
+      "draft_count": 1
+    },
+    "zod-missing": {
+      "repo": "colinhacks/zod",
+      "pr": 6849,
+      "head": "0f237159725efe6d736d0f16e73d64224595398b",
+      "files": 2,
+      "readiness": "unknown",
+      "gate": "unknown",
+      "tokens": 983,
+      "draft_count": 0
+    },
+    "poetry-v1": {
+      "repo": "python-poetry/poetry",
+      "pr": 10801,
+      "head": "842f1e168478d3bae7b46ca7b7623f446b115900",
+      "files": 2,
+      "readiness": "ready",
+      "gate": "needs_context",
+      "tokens": 1351,
+      "draft_count": 0
+    },
+    "poetry-v2": {
+      "repo": "python-poetry/poetry",
+      "pr": 10801,
+      "head": "cae240974e336968de6cdf62e8ed45fda857c89e",
+      "files": 2,
+      "readiness": "ready",
+      "gate": "needs_context",
+      "tokens": 1486,
+      "draft_count": 0
+    },
+    "poetry-full": {
+      "repo": "python-poetry/poetry",
+      "pr": 10801,
+      "head": "cae240974e336968de6cdf62e8ed45fda857c89e",
+      "files": 2,
+      "readiness": "ready",
+      "gate": "needs_context",
+      "tokens": 1843,
+      "draft_count": 0
+    },
+    "click-v1": {
+      "repo": "pallets/click",
+      "pr": 2622,
+      "head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+      "files": 8,
+      "readiness": "needs_context",
+      "gate": "needs_context",
+      "tokens": 1499,
+      "draft_count": 1
+    },
+    "click-v2": {
+      "repo": "pallets/click",
+      "pr": 2622,
+      "head": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+      "files": 4,
+      "readiness": "ready",
+      "gate": "needs_context",
+      "tokens": 1428,
+      "draft_count": 0
+    },
+    "click-full": {
+      "repo": "pallets/click",
+      "pr": 2622,
+      "head": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+      "files": 4,
+      "readiness": "ready",
+      "gate": "needs_context",
+      "tokens": 1670,
+      "draft_count": 0
+    },
+    "django-v1": {
+      "repo": "django/django",
+      "pr": 19393,
+      "head": "2e73fde23fa64b590ae842a2ca8c205eac885b5a",
+      "files": 26,
+      "readiness": "ready",
+      "gate": "ready",
+      "tokens": 20498,
+      "draft_count": 0
+    },
+    "django-v2": {
+      "repo": "django/django",
+      "pr": 19393,
+      "head": "d26990a2ca839ee995d4fa7661192315968f150a",
+      "files": 28,
+      "readiness": "ready",
+      "gate": "ready",
+      "tokens": 1630,
+      "draft_count": 0
+    },
+    "django-full": {
+      "repo": "django/django",
+      "pr": 19393,
+      "head": "d26990a2ca839ee995d4fa7661192315968f150a",
+      "files": 28,
+      "readiness": "ready",
+      "gate": "ready",
+      "tokens": 21837,
+      "draft_count": 0
+    }
+  }
+}

@@ -1,0 +1,1476 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+  "snapshot": {
+    "repo": "django/django",
+    "pr": 19393,
+    "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+    "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+    "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+    "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m3.5",
+  "engine_source_sha256": "2c5cfd11012c24f6074f2ff6812da7e6f486bb2276ea51195e85b540a277c6f6",
+  "routing": {
+    "dispute": {
+      "policy": "auto",
+      "status": "not_needed",
+      "paths": [],
+      "evidence_ids": []
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 5,
+          "tool_calls": 0,
+          "input_tokens": 21022,
+          "output_tokens": 815,
+          "elapsed_ms": 8155,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      }
+    ]
+  },
+  "compression": {
+    "representatives": {},
+    "reused": [],
+    "incremental": {
+      "mode": "full_replan",
+      "previous_head_sha": "2e73fde23fa64b590ae842a2ca8c205eac885b5a",
+      "metadata_changed": true,
+      "intent": {
+        "title": "e59dd9bc69a070b16de7d4667255da7c94ff2cc3b0a37afd77d0c651daa6d92e",
+        "lines": [
+          "811110e2ab48fcc07604",
+          "e1c531aa37a234ed9f0a",
+          "cdd976e0a3ef23264900",
+          "a9c4b4af920b29964842",
+          "5ff5d72cc1a3ba581108",
+          "648debb6c1f546222209",
+          "5ebf012be34c00ee9ea8",
+          "abcf9a4a485d29b3370e",
+          "d0dae78afb940507f71c",
+          "6f66dbae6663ea788124",
+          "ddc5f05d2bb80912b6d0"
+        ],
+        "limited": false
+      },
+      "origins": {},
+      "invalidated": {},
+      "reused_diff_bytes": 0,
+      "changed_paths": [
+        "django/contrib/admin/tests.py",
+        "django/test/selenium.py"
+      ],
+      "submitted_files": [
+        "django/conf/global_settings.py",
+        "django/contrib/admin/tests.py",
+        "django/core/checks/security/base.py",
+        "django/middleware/csp.py",
+        "django/template/context_processors.py",
+        "django/test/selenium.py",
+        "django/utils/csp.py",
+        "docs/howto/csp.txt",
+        "docs/howto/index.txt",
+        "docs/index.txt",
+        "docs/ref/checks.txt",
+        "docs/ref/csp.txt",
+        "docs/ref/index.txt",
+        "docs/ref/middleware.txt",
+        "docs/ref/settings.txt",
+        "docs/ref/templates/api.txt",
+        "docs/releases/6.0.txt",
+        "docs/spelling_wordlist",
+        "docs/topics/security.txt",
+        "tests/check_framework/test_security.py",
+        "tests/context_processors/templates/context_processors/csp_nonce.html",
+        "tests/context_processors/tests.py",
+        "tests/context_processors/urls.py",
+        "tests/context_processors/views.py",
+        "tests/middleware/test_csp.py",
+        "tests/middleware/urls.py",
+        "tests/middleware/views.py",
+        "tests/utils_tests/test_csp.py"
+      ],
+      "pending_request_count": 0,
+      "context_truncated": false,
+      "fallback_reason": null
+    },
+    "total_diff_bytes": 57814,
+    "repeated_diff_bytes_omitted": 0
+  },
+  "expected_files": 28,
+  "inventory": "complete",
+  "files": [
+    {
+      "path": "django/conf/global_settings.py",
+      "change": "modified",
+      "added": 6,
+      "removed": 0,
+      "patch_sha256": "e1c9c3371dc09d3250573cac5d2554b6697efa4c477c75ac018b267cca8a4eeb",
+      "acquisition": "complete",
+      "old_blob": "672c46b88f17f5f148c8487f94abe8a49cd17585",
+      "new_blob": "a414d1428c5fe899708d43961ae4435cef374da3",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增 CSP 默认配置项，是中间件读取策略的基础。"
+    },
+    {
+      "path": "django/contrib/admin/tests.py",
+      "change": "modified",
+      "added": 19,
+      "removed": 11,
+      "patch_sha256": "b1d8d61c5d64e448e86109d2a61392edbada8d3c3e6e49d812c436a940dc53f6",
+      "acquisition": "complete",
+      "old_blob": "f64a4c47f81abacc550d328a5fc17df0a34113a3",
+      "new_blob": "3982142330a8cfbb6430a28b1d6cef83437954e2",
+      "role": "source",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "管理后台测试改用新中间件并检查浏览器 CSP 违规日志，用于验证该功能。"
+    },
+    {
+      "path": "django/core/checks/security/base.py",
+      "change": "modified",
+      "added": 21,
+      "removed": 0,
+      "patch_sha256": "c3ea62569fd306dd6de7ca81e9484a2881894c51574d4a83e5decf181fa59e63",
+      "acquisition": "complete",
+      "old_blob": "f85adabd1ad7c7b9915400b83bc119a1869947e2",
+      "new_blob": "9506052196744ebd6bbaebc3f1ec45c594e5a59d",
+      "role": "source",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增 CSP 配置类型检查，帮助发现错误配置，服务于该功能。"
+    },
+    {
+      "path": "django/middleware/csp.py",
+      "change": "added",
+      "added": 36,
+      "removed": 0,
+      "patch_sha256": "7beabd2f17070fa4122daad4a017816c6bbfd55de0bd2b2431eeb21896148369",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "e1c66ada5a64a03fc7197625a4537f5dd5f048cb",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增中间件负责生成 nonce 并写入强制与仅报告 CSP 响应头。"
+    },
+    {
+      "path": "django/template/context_processors.py",
+      "change": "modified",
+      "added": 8,
+      "removed": 0,
+      "patch_sha256": "25a39e21658e1f679e3cd5c700ab1289aba026410173eda1edb2baa739b5690a",
+      "acquisition": "complete",
+      "old_blob": "32753032fc04bd10ca8c1ed84790ff99d250be6a",
+      "new_blob": "f9e5f218e414d2cd48a956fa3295bfa9aced934d",
+      "role": "source",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "上下文处理器向模板暴露 nonce，配合中间件使用。"
+    },
+    {
+      "path": "django/test/selenium.py",
+      "change": "modified",
+      "added": 18,
+      "removed": 1,
+      "patch_sha256": "fa0a5fcf67c73d975056f144fa004fd06e31da76c8077a94d70b3a4308a8a417",
+      "acquisition": "complete",
+      "old_blob": "15ee3002eca4de2f2a41bf04a9360dfa8afdbe45",
+      "new_blob": "be8f4a815f0082e632c9c63279db309c649da20b",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "测试工具增加浏览器日志读取，用于检查 CSP 违规。"
+    },
+    {
+      "path": "django/utils/csp.py",
+      "change": "added",
+      "added": 110,
+      "removed": 0,
+      "patch_sha256": "f0ab1473ba064b78b888a1f7b94ee5f4a159aaff856f4f67383b84d6184b8a69",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "b989a47c2327820a4bb08256e8e17c9191f31534",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增 CSP 常量、延迟 nonce 与策略构建逻辑，是功能核心。"
+    },
+    {
+      "path": "docs/howto/csp.txt",
+      "change": "added",
+      "added": 100,
+      "removed": 0,
+      "patch_sha256": "77291fd2975772af8d4bd457f5c8ca7dcd9e81213d7ec0a9830d7b56df698de1",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "756f815bf2554cbb02cee3cb75503111e6ea4e96",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "这是 CSP 使用指南，说明中间件、设置和 nonce 的配置方式，直接服务于该功能。"
+    },
+    {
+      "path": "docs/howto/index.txt",
+      "change": "modified",
+      "added": 1,
+      "removed": 0,
+      "patch_sha256": "7ec0a0b9a14b0301b90fc6ddfa7a5d4a203543407afdf5e0adaec6ca1baf9ec8",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "00acf5c837db8205bc90198ed6990b35a0b86b7d",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "仅将新增的 CSP 使用指南加入文档目录，属于配套导航。"
+    },
+    {
+      "path": "docs/index.txt",
+      "change": "modified",
+      "added": 1,
+      "removed": 0,
+      "patch_sha256": "45633833d4732fafc42e8e9da9ec7a3435e5b14bf5a4a364c1bb85d669d63769",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "330e191e1cd6925b883669c4ebe0ea00fd87a118",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "在安全功能索引中增加 CSP 参考文档链接，属于配套文档。"
+    },
+    {
+      "path": "docs/ref/checks.txt",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "72c0b4ba6fbb307e56c938c30d18160cdfff69d228b7bb9b5a1dd7c24ac04a06",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "bb54dbdb98f0e54858e0e5942af65566e9bbae8c",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "补充 CSP 设置类型检查的部署检查说明，与新增校验行为对应。"
+    },
+    {
+      "path": "docs/ref/csp.txt",
+      "change": "added",
+      "added": 210,
+      "removed": 0,
+      "patch_sha256": "4953964dace309ac0e38553e80c9393174bd45eb63e10a963dcbe54b23390e58",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "e3666c9129958a90ae632ff93df2a4ac21e6edc8",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "这是 CSP 中间件、设置和 nonce 的参考文档，直接解释本次功能。"
+    },
+    {
+      "path": "docs/ref/index.txt",
+      "change": "modified",
+      "added": 1,
+      "removed": 0,
+      "patch_sha256": "1159cc9de3904f8872c43e18f5eecba7f42bce39b7e34ed845a7aac59f89a073",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "3741b82aad11e33ffa9d39a7fdd2594f920111df",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "仅将 CSP 参考文档加入 API 参考目录，属于配套导航。"
+    },
+    {
+      "path": "docs/ref/middleware.txt",
+      "change": "modified",
+      "added": 26,
+      "removed": 0,
+      "patch_sha256": "825f6f71a89fb589652b5ebce0bfea06e7dfc66e39e139beb202173286091c61",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "de78ef833f3f3bdcf2c8d850d20cf338d8ca40e0",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "说明新增 CSP 中间件的行为与放置顺序，直接服务于该功能。"
+    },
+    {
+      "path": "docs/ref/settings.txt",
+      "change": "modified",
+      "added": 90,
+      "removed": 0,
+      "patch_sha256": "bb125c8c29935b9f821882a88aecfcb33488bf57d2a57bbc4986bb6a060a72ec",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "133916f60aa3554a2d70943dd2427a3f9dd292d0",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "记录 CSP 配置项及其含义，属于该功能的配套文档。"
+    },
+    {
+      "path": "docs/ref/templates/api.txt",
+      "change": "modified",
+      "added": 12,
+      "removed": 0,
+      "patch_sha256": "a0100d629f7c7f9bb262a2c3ba164cde650adb3644967416f35cf69cd9cc6864",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "f1fb70c9b855f1115f2edadd08723a020a0c1f8a",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "说明 CSP nonce 上下文处理器，属于该功能的一部分。"
+    },
+    {
+      "path": "docs/releases/6.0.txt",
+      "change": "modified",
+      "added": 37,
+      "removed": 0,
+      "patch_sha256": "c45e850203b156fbd9a7620b32e7bfd8a9bbf1de7a0014e541f9a80ab0f75248",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "2e3e52444a2960225b79ce8ca1813ac94ec8910c",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "发布说明概述新增 CSP 支持，服务于该功能。"
+    },
+    {
+      "path": "docs/spelling_wordlist",
+      "change": "modified",
+      "added": 1,
+      "removed": 0,
+      "patch_sha256": "9519d2bac068c878120e757753bd7a62dbd16111b16ccb486dcdc977f813b020",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "37205dcdeabe2a6df2174ce09618b5a7384f3bae",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "仅补充文档拼写词表，配合 CSP 文档使用。"
+    },
+    {
+      "path": "docs/topics/security.txt",
+      "change": "modified",
+      "added": 55,
+      "removed": 0,
+      "patch_sha256": "301ddb3425fefc2f19cb35c25e6a6cacbd122dc663a642f1848e53d75d13d272",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "1044e64e7e2e23ed621237a07a9bc55149a92bb8",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "安全主题文档介绍 CSP 的作用与限制，属于配套说明。"
+    },
+    {
+      "path": "tests/check_framework/test_security.py",
+      "change": "modified",
+      "added": 53,
+      "removed": 0,
+      "patch_sha256": "62901ed91efba980522fcb71053f68313f9e23ce30d85c93520057d15c40f627",
+      "acquisition": "complete",
+      "old_blob": "cb035a90a4b91e898147a8286f32009093e47307",
+      "new_blob": "db21f13ea2140cf76bb7ed479f03ef46c01b80a6",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "测试 CSP 配置检查逻辑，验证该功能相关校验。"
+    },
+    {
+      "path": "tests/context_processors/templates/context_processors/csp_nonce.html",
+      "change": "added",
+      "added": 17,
+      "removed": 0,
+      "patch_sha256": "f67def874f8b4183c801e41e8a2f026eaa1c27c8b69fb265c3b27bb259ca6f27",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "13612e3840d2ef5104f91f10f8aad2f5bcac78b8",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "这是用于验证 CSP nonce 在模板中渲染的测试页面，服务于新增 CSP 支持。"
+    },
+    {
+      "path": "tests/context_processors/tests.py",
+      "change": "modified",
+      "added": 64,
+      "removed": 1,
+      "patch_sha256": "f1327012f06ba40b66595a73fef7954e63504f8146dd41a4049dd5786820f1e4",
+      "acquisition": "complete",
+      "old_blob": "ba92ff8b05e49afd41a3643e1a79ac0a176441f7",
+      "new_blob": "737ff3e1cf890089d1d8aeefb90888d24fdf143d",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增测试覆盖 nonce 上下文、响应头、每次请求不同及长度，直接验证 CSP 功能。"
+    },
+    {
+      "path": "tests/context_processors/urls.py",
+      "change": "modified",
+      "added": 1,
+      "removed": 0,
+      "patch_sha256": "b061078651775f7ae1de8b2a371707c1a977b72638743c65999f744d0051c8fe",
+      "acquisition": "complete",
+      "old_blob": "4ca298c92264e5f0f0a6e8d2f6f23a4e79c112d6",
+      "new_blob": "f3ee496907af125a7ca69e680d3308f03b5dae69",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "为 CSP nonce 测试新增路由，属于配套测试改动。"
+    },
+    {
+      "path": "tests/context_processors/views.py",
+      "change": "modified",
+      "added": 4,
+      "removed": 0,
+      "patch_sha256": "bf8082069bd9a0987a396771bc0b9d54d8bb32778aae1cbfd68fe94cc1c0429d",
+      "acquisition": "complete",
+      "old_blob": "81710c90ebac08998871b8ad2e6b6b7c4324d5d4",
+      "new_blob": "a78acffb870ab205451132c5b1e4bf287ad15878",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增视图用于渲染 CSP nonce 测试模板，服务于该功能验证。"
+    },
+    {
+      "path": "tests/middleware/test_csp.py",
+      "change": "added",
+      "added": 135,
+      "removed": 0,
+      "patch_sha256": "1900bdc487e0fc8db73e1cfe0e5a588a4cdf6718434910d342c095492201fc3a",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "de55f0c6a059512f609689075ff8a5f7670180fb",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增中间件测试覆盖强制与仅报告响应头、nonce 及报告生成，直接验证 CSP 支持。"
+    },
+    {
+      "path": "tests/middleware/urls.py",
+      "change": "modified",
+      "added": 7,
+      "removed": 0,
+      "patch_sha256": "ab7c7fb9f122abfd94be19cf9f1a37a61e9971e8dbba00e5da65127272d36dea",
+      "acquisition": "complete",
+      "old_blob": "294b80b192e5738b45edaf34c83d41906b36898e",
+      "new_blob": "37120c7a544afea3a5a15f6a365aa1d392047f87",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增 CSP 测试所需路由，属于配套测试改动。"
+    },
+    {
+      "path": "tests/middleware/views.py",
+      "change": "modified",
+      "added": 28,
+      "removed": 0,
+      "patch_sha256": "ac58fb86775fccf7196b0f57448f6fcf0646f49b1b149fbe0becf3736f55c93a",
+      "acquisition": "complete",
+      "old_blob": "1de2edfd1b86732c8b0c82c5f3e222c95d6487ce",
+      "new_blob": "6dc3ca24c7e9d711ddf8beaec1d70361bd1c5710",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增 CSP 测试视图和报告接收端点，用于验证 nonce 与违规报告行为。"
+    },
+    {
+      "path": "tests/utils_tests/test_csp.py",
+      "change": "added",
+      "added": 166,
+      "removed": 0,
+      "patch_sha256": "5377767a4200709d7a70cc1cb204af280c937de513e8e24bea3f93f26d2f2be9",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "96c66538d0334fe31e928d53f0075eb5eaf2c0fe",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "该新增测试验证 CSP 策略构建与延迟 nonce 行为，直接支撑本次 CSP 支持功能，需人工确认测试覆盖是否与实现一致。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "django/conf/global_settings.py",
+        "django/middleware/csp.py",
+        "django/utils/csp.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "supporting",
+      "topic": "核对配套修改",
+      "paths": [
+        "django/contrib/admin/tests.py",
+        "django/core/checks/security/base.py",
+        "django/template/context_processors.py",
+        "django/test/selenium.py",
+        "docs/howto/csp.txt",
+        "docs/howto/index.txt",
+        "docs/index.txt",
+        "docs/ref/checks.txt",
+        "docs/ref/csp.txt",
+        "docs/ref/index.txt",
+        "docs/ref/middleware.txt",
+        "docs/ref/settings.txt",
+        "docs/ref/templates/api.txt",
+        "docs/releases/6.0.txt",
+        "docs/spelling_wordlist",
+        "docs/topics/security.txt",
+        "tests/check_framework/test_security.py",
+        "tests/context_processors/templates/context_processors/csp_nonce.html",
+        "tests/context_processors/tests.py",
+        "tests/context_processors/urls.py",
+        "tests/context_processors/views.py",
+        "tests/middleware/test_csp.py",
+        "tests/middleware/urls.py",
+        "tests/middleware/views.py",
+        "tests/utils_tests/test_csp.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "multiple_roots",
+      "paths": [],
+      "observation": "改动分布在 3 个顶层位置，需区分目的与交付范围。",
+      "priority": "info",
+      "request_evidence": false
+    }
+  ],
+  "evidence": [],
+  "warnings": [],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 5,
+    "tool_calls": 0,
+    "input_tokens": 21022,
+    "output_tokens": 815,
+    "elapsed_ms": 8250,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "alerts": [
+    {
+      "level": "info",
+      "code": "multiple_roots",
+      "message": "改动分布在 3 个顶层位置，需区分目的与交付范围。",
+      "paths": []
+    }
+  ],
+  "readiness": "ready",
+  "review_summary": "共 28 个文件，折叠 0 个，建议抽样 0 个。模型未收到完整补丁的文件有 0 个。\n先看 `django/conf/global_settings.py`。新增 CSP 默认配置项，是中间件读取策略的基础。",
+  "draft": [],
+  "iteration": {
+    "repo": "django/django",
+    "pr": 19393,
+    "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+    "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+    "previous_head_sha": "2e73fde23fa64b590ae842a2ca8c205eac885b5a",
+    "revision": 2,
+    "states": [
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "django/conf/global_settings.py",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": "672c46b88f17f5f148c8487f94abe8a49cd17585",
+          "new_blob": "a414d1428c5fe899708d43961ae4435cef374da3",
+          "patch_sha256": "e1c9c3371dc09d3250573cac5d2554b6697efa4c477c75ac018b267cca8a4eeb",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "django/contrib/admin/tests.py",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": "f64a4c47f81abacc550d328a5fc17df0a34113a3",
+          "new_blob": "3982142330a8cfbb6430a28b1d6cef83437954e2",
+          "patch_sha256": "b1d8d61c5d64e448e86109d2a61392edbada8d3c3e6e49d812c436a940dc53f6",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "django/core/checks/security/base.py",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": "f85adabd1ad7c7b9915400b83bc119a1869947e2",
+          "new_blob": "9506052196744ebd6bbaebc3f1ec45c594e5a59d",
+          "patch_sha256": "c3ea62569fd306dd6de7ca81e9484a2881894c51574d4a83e5decf181fa59e63",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "django/middleware/csp.py",
+        "revision": 2,
+        "status": "reviewed",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "e1c66ada5a64a03fc7197625a4537f5dd5f048cb",
+          "patch_sha256": "7beabd2f17070fa4122daad4a017816c6bbfd55de0bd2b2431eeb21896148369",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "保留上一版本的人工决定。",
+        "previous_status": "reviewed"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "django/template/context_processors.py",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": "32753032fc04bd10ca8c1ed84790ff99d250be6a",
+          "new_blob": "f9e5f218e414d2cd48a956fa3295bfa9aced934d",
+          "patch_sha256": "25a39e21658e1f679e3cd5c700ab1289aba026410173eda1edb2baa739b5690a",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "django/test/selenium.py",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": "15ee3002eca4de2f2a41bf04a9360dfa8afdbe45",
+          "new_blob": "be8f4a815f0082e632c9c63279db309c649da20b",
+          "patch_sha256": "fa0a5fcf67c73d975056f144fa004fd06e31da76c8077a94d70b3a4308a8a417",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "django/utils/csp.py",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "b989a47c2327820a4bb08256e8e17c9191f31534",
+          "patch_sha256": "f0ab1473ba064b78b888a1f7b94ee5f4a159aaff856f4f67383b84d6184b8a69",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "docs/howto/csp.txt",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "756f815bf2554cbb02cee3cb75503111e6ea4e96",
+          "patch_sha256": "77291fd2975772af8d4bd457f5c8ca7dcd9e81213d7ec0a9830d7b56df698de1",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "docs/howto/index.txt",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "00acf5c837db8205bc90198ed6990b35a0b86b7d",
+          "patch_sha256": "7ec0a0b9a14b0301b90fc6ddfa7a5d4a203543407afdf5e0adaec6ca1baf9ec8",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "docs/index.txt",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "330e191e1cd6925b883669c4ebe0ea00fd87a118",
+          "patch_sha256": "45633833d4732fafc42e8e9da9ec7a3435e5b14bf5a4a364c1bb85d669d63769",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "docs/ref/checks.txt",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "bb54dbdb98f0e54858e0e5942af65566e9bbae8c",
+          "patch_sha256": "72c0b4ba6fbb307e56c938c30d18160cdfff69d228b7bb9b5a1dd7c24ac04a06",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "docs/ref/csp.txt",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "e3666c9129958a90ae632ff93df2a4ac21e6edc8",
+          "patch_sha256": "4953964dace309ac0e38553e80c9393174bd45eb63e10a963dcbe54b23390e58",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "docs/ref/index.txt",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "3741b82aad11e33ffa9d39a7fdd2594f920111df",
+          "patch_sha256": "1159cc9de3904f8872c43e18f5eecba7f42bce39b7e34ed845a7aac59f89a073",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "docs/ref/middleware.txt",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "de78ef833f3f3bdcf2c8d850d20cf338d8ca40e0",
+          "patch_sha256": "825f6f71a89fb589652b5ebce0bfea06e7dfc66e39e139beb202173286091c61",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "docs/ref/settings.txt",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "133916f60aa3554a2d70943dd2427a3f9dd292d0",
+          "patch_sha256": "bb125c8c29935b9f821882a88aecfcb33488bf57d2a57bbc4986bb6a060a72ec",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "docs/ref/templates/api.txt",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "f1fb70c9b855f1115f2edadd08723a020a0c1f8a",
+          "patch_sha256": "a0100d629f7c7f9bb262a2c3ba164cde650adb3644967416f35cf69cd9cc6864",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "docs/releases/6.0.txt",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "2e3e52444a2960225b79ce8ca1813ac94ec8910c",
+          "patch_sha256": "c45e850203b156fbd9a7620b32e7bfd8a9bbf1de7a0014e541f9a80ab0f75248",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "docs/spelling_wordlist",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "37205dcdeabe2a6df2174ce09618b5a7384f3bae",
+          "patch_sha256": "9519d2bac068c878120e757753bd7a62dbd16111b16ccb486dcdc977f813b020",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "docs/topics/security.txt",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "1044e64e7e2e23ed621237a07a9bc55149a92bb8",
+          "patch_sha256": "301ddb3425fefc2f19cb35c25e6a6cacbd122dc663a642f1848e53d75d13d272",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "tests/check_framework/test_security.py",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": "cb035a90a4b91e898147a8286f32009093e47307",
+          "new_blob": "db21f13ea2140cf76bb7ed479f03ef46c01b80a6",
+          "patch_sha256": "62901ed91efba980522fcb71053f68313f9e23ce30d85c93520057d15c40f627",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "tests/context_processors/templates/context_processors/csp_nonce.html",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "13612e3840d2ef5104f91f10f8aad2f5bcac78b8",
+          "patch_sha256": "f67def874f8b4183c801e41e8a2f026eaa1c27c8b69fb265c3b27bb259ca6f27",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "tests/context_processors/tests.py",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": "ba92ff8b05e49afd41a3643e1a79ac0a176441f7",
+          "new_blob": "737ff3e1cf890089d1d8aeefb90888d24fdf143d",
+          "patch_sha256": "f1327012f06ba40b66595a73fef7954e63504f8146dd41a4049dd5786820f1e4",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "tests/context_processors/urls.py",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": "4ca298c92264e5f0f0a6e8d2f6f23a4e79c112d6",
+          "new_blob": "f3ee496907af125a7ca69e680d3308f03b5dae69",
+          "patch_sha256": "b061078651775f7ae1de8b2a371707c1a977b72638743c65999f744d0051c8fe",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "tests/context_processors/views.py",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": "81710c90ebac08998871b8ad2e6b6b7c4324d5d4",
+          "new_blob": "a78acffb870ab205451132c5b1e4bf287ad15878",
+          "patch_sha256": "bf8082069bd9a0987a396771bc0b9d54d8bb32778aae1cbfd68fe94cc1c0429d",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "tests/middleware/test_csp.py",
+        "revision": 2,
+        "status": "reviewed",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "de55f0c6a059512f609689075ff8a5f7670180fb",
+          "patch_sha256": "1900bdc487e0fc8db73e1cfe0e5a588a4cdf6718434910d342c095492201fc3a",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "保留上一版本的人工决定。",
+        "previous_status": "reviewed"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "tests/middleware/urls.py",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": "294b80b192e5738b45edaf34c83d41906b36898e",
+          "new_blob": "37120c7a544afea3a5a15f6a365aa1d392047f87",
+          "patch_sha256": "ab7c7fb9f122abfd94be19cf9f1a37a61e9971e8dbba00e5da65127272d36dea",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "tests/middleware/views.py",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": "1de2edfd1b86732c8b0c82c5f3e222c95d6487ce",
+          "new_blob": "6dc3ca24c7e9d711ddf8beaec1d70361bd1c5710",
+          "patch_sha256": "ac58fb86775fccf7196b0f57448f6fcf0646f49b1b149fbe0becf3736f55c93a",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "94a85dbfab2b4a2087f81c52f29d6b2d",
+        "snapshot": {
+          "repo": "django/django",
+          "pr": 19393,
+          "base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "head_sha": "d26990a2ca839ee995d4fa7661192315968f150a",
+          "merge_base_sha": "23529b662793cdf4725d5f8ff58f0df94b343365",
+          "metadata_sha256": "ef7ef2b0deff6963ec92dfd5151792fc21370118f11bedfbdd1dd1e66c42381f"
+        },
+        "path": "tests/utils_tests/test_csp.py",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "96c66538d0334fe31e928d53f0075eb5eaf2c0fe",
+          "patch_sha256": "5377767a4200709d7a70cc1cb204af280c937de513e8e24bea3f93f26d2f2be9",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "尚未审阅。",
+        "previous_status": "pending"
+      }
+    ],
+    "changes": {
+      "added": [
+        "django/contrib/admin/tests.py",
+        "django/test/selenium.py"
+      ],
+      "removed": [],
+      "modified": [],
+      "unchanged": [
+        "django/conf/global_settings.py",
+        "django/core/checks/security/base.py",
+        "django/middleware/csp.py",
+        "django/template/context_processors.py",
+        "django/utils/csp.py",
+        "docs/howto/csp.txt",
+        "docs/howto/index.txt",
+        "docs/index.txt",
+        "docs/ref/checks.txt",
+        "docs/ref/csp.txt",
+        "docs/ref/index.txt",
+        "docs/ref/middleware.txt",
+        "docs/ref/settings.txt",
+        "docs/ref/templates/api.txt",
+        "docs/releases/6.0.txt",
+        "docs/spelling_wordlist",
+        "docs/topics/security.txt",
+        "tests/check_framework/test_security.py",
+        "tests/context_processors/templates/context_processors/csp_nonce.html",
+        "tests/context_processors/tests.py",
+        "tests/context_processors/urls.py",
+        "tests/context_processors/views.py",
+        "tests/middleware/test_csp.py",
+        "tests/middleware/urls.py",
+        "tests/middleware/views.py",
+        "tests/utils_tests/test_csp.py"
+      ],
+      "stale": [],
+      "inherited": [
+        "django/middleware/csp.py",
+        "tests/middleware/test_csp.py"
+      ]
+    },
+    "requests": [],
+    "new_scope": []
+  },
+  "review_gate": "ready"
+}

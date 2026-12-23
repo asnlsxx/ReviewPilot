@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:reviewpilot:contracts:v1",
+  "title": "ReviewPilot v1 · 设计契约",
+  "description": "可独立校验三种记录。plan 内嵌 evidence。人类决定单独保存。跨记录关联与原文真实性由后端验证。",
+  "oneOf": [
+    { "$ref": "#/$defs/ReviewPlan" },
+    { "$ref": "#/$defs/EvidenceRecord" },
+    { "$ref": "#/$defs/ReviewState" }
+  ],
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "count": { "type": "integer", "minimum": 0 },
+    "positive": { "type": "integer", "minimum": 1 },
+    "ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+    "snapshot": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repo", "pr", "base_sha", "head_sha", "merge_base_sha", "metadata_sha256"],
+      "properties": {
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "pr": { "$ref": "#/$defs/positive" },
+        "base_sha": { "$ref": "#/$defs/sha" },
+        "head_sha": { "$ref": "#/$defs/sha" },
+        "merge_base_sha": { "$ref": "#/$defs/sha" },
+        "metadata_sha256": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "usage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["model_calls", "tool_calls", "input_tokens", "output_tokens", "elapsed_ms", "metering"],
+      "properties": {
+        "model_calls": { "$ref": "#/$defs/count" },
+        "tool_calls": { "$ref": "#/$defs/count" },
+        "input_tokens": { "$ref": "#/$defs/count" },
+        "output_tokens": { "$ref": "#/$defs/count" },
+        "elapsed_ms": { "$ref": "#/$defs/count" },
+        "metering": { "enum": ["reported", "estimated", "not_run"] }
+      }
+    },
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["model_calls", "tool_calls", "input_tokens", "output_tokens", "elapsed_ms"],
+      "properties": {
+        "model_calls": { "$ref": "#/$defs/positive" },
+        "tool_calls": { "$ref": "#/$defs/positive" },
+        "input_tokens": { "$ref": "#/$defs/positive" },
+        "output_tokens": { "$ref": "#/$defs/positive" },
+        "elapsed_ms": { "$ref": "#/$defs/positive" }
+      }
+    },
+    "file": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "change", "old_blob", "new_blob", "patch_sha256", "added", "removed", "acquisition", "model_input", "analysis", "role", "scope", "method", "reason"],
+      "properties": {
+        "path": { "$ref": "#/$defs/text" },
+        "previous_path": { "$ref": "#/$defs/text" },
+        "change": { "enum": ["added", "modified", "removed", "renamed", "copied", "other"] },
+        "old_blob": { "anyOf": [{ "$ref": "#/$defs/sha" }, { "type": "null" }] },
+        "new_blob": { "anyOf": [{ "$ref": "#/$defs/sha" }, { "type": "null" }] },
+        "patch_sha256": { "anyOf": [{ "$ref": "#/$defs/digest" }, { "type": "null" }] },
+        "added": { "$ref": "#/$defs/count" },
+        "removed": { "$ref": "#/$defs/count" },
+        "acquisition": { "enum": ["complete", "partial", "missing", "binary"] },
+        "model_input": { "enum": ["full_diff", "partial_diff", "metadata_only", "none"] },
+        "analysis": { "enum": ["not_run", "succeeded", "partial", "failed"] },
+        "role": { "enum": ["source", "test", "config", "docs", "lockfile", "generated", "other"] },
+        "scope": { "enum": ["core", "supporting", "possibly_unrelated", "unknown"] },
+        "method": { "enum": ["inspect", "sample", "fold"] },
+        "reason": { "$ref": "#/$defs/text" }
+      },
+      "allOf": [
+        { "if": { "properties": { "change": { "const": "renamed" } } }, "then": { "required": ["previous_path"] } },
+        { "if": { "properties": { "model_input": { "const": "full_diff" } } }, "then": { "properties": { "acquisition": { "const": "complete" }, "patch_sha256": { "$ref": "#/$defs/digest" } } } },
+        { "if": { "properties": { "model_input": { "const": "none" } } }, "then": { "properties": { "analysis": { "const": "not_run" } } } }
+      ]
+    },
+    "group": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "topic", "paths", "samples", "exceptions"],
+      "properties": {
+        "id": { "$ref": "#/$defs/text" },
+        "topic": { "$ref": "#/$defs/text" },
+        "paths": { "$ref": "#/$defs/ids", "minItems": 1 },
+        "samples": { "$ref": "#/$defs/ids" },
+        "exceptions": { "$ref": "#/$defs/ids" }
+      }
+    },
+    "signal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "rule", "paths", "observation", "priority", "request_evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/text" },
+        "rule": { "$ref": "#/$defs/text" },
+        "paths": { "$ref": "#/$defs/ids" },
+        "observation": { "$ref": "#/$defs/text" },
+        "priority": { "enum": ["info", "check", "high"] },
+        "request_evidence": { "type": "boolean" }
+      }
+    },
+    "citation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["read_id", "side", "commit_sha", "path", "blob_sha", "start_line", "end_line", "excerpt", "verification"],
+      "properties": {
+        "read_id": { "$ref": "#/$defs/text" },
+        "side": { "enum": ["base", "merge_base", "head"] },
+        "commit_sha": { "$ref": "#/$defs/sha" },
+        "path": { "$ref": "#/$defs/text" },
+        "blob_sha": { "$ref": "#/$defs/sha" },
+        "start_line": { "$ref": "#/$defs/positive" },
+        "end_line": { "$ref": "#/$defs/positive" },
+        "excerpt": { "$ref": "#/$defs/text" },
+        "verification": { "const": "exact_match" }
+      }
+    },
+    "EvidenceRecord": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "kind", "run_id", "id", "snapshot", "source", "signal_id", "claim", "verdict", "stop_reason", "citations", "rejected_count", "limits", "usage"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "kind": { "const": "EvidenceRecord" },
+        "run_id": { "$ref": "#/$defs/text" },
+        "id": { "$ref": "#/$defs/text" },
+        "snapshot": { "$ref": "#/$defs/snapshot" },
+        "source": { "enum": ["agent", "manual_reference"] },
+        "revalidated_from": {"$ref":"#/$defs/sha"},
+        "batch_from": { "$ref": "#/$defs/text" },
+        "trace": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["tool", "args", "read_id"],
+            "properties": {
+              "tool": { "enum": ["list_changed_files", "read_diff", "read_file", "search_code", "find_tests"] },
+              "args": { "type": "object" },
+              "read_id": { "type": ["string", "null"] },
+              "origin": { "enum": ["tool_call", "verifier"] },
+              "files_scanned": { "$ref": "#/$defs/count" },
+              "hits": { "$ref": "#/$defs/count" },
+              "truncated": { "type": "boolean" }
+            }
+          }
+        },
+        "signal_id": { "$ref": "#/$defs/text" },
+        "claim": { "$ref": "#/$defs/text" },
+        "test_claim_kind": { "enum": ["added", "executed"] },
+        "verdict": { "enum": ["supported", "contradicted", "unverified"] },
+        "stop_reason": { "enum": ["complete", "insufficient_evidence", "timeout", "budget", "read_error", "invalid_reference", "model_error", "disabled", "policy_block", "missing_key", "unauthorized", "insufficient_balance", "forbidden", "model_not_found", "rate_limited"] },
+        "citations": { "type": "array", "items": { "$ref": "#/$defs/citation" } },
+        "rejected_count": { "$ref": "#/$defs/count" },
+        "limits": { "$ref": "#/$defs/limits" },
+        "usage": { "$ref": "#/$defs/usage" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "verdict": { "enum": ["supported", "contradicted"] } } },
+          "then": { "properties": { "citations": { "minItems": 1 }, "stop_reason": { "const": "complete" } } }
+        }
+      ]
+    },
+    "iteration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repo", "pr", "head_sha", "previous_head_sha", "run_id", "revision", "states", "changes", "requests", "new_scope"],
+      "properties": {
+        "repo": { "$ref": "#/$defs/text" }, "pr": { "$ref": "#/$defs/positive" },
+        "head_sha": { "$ref": "#/$defs/sha" }, "run_id": { "$ref": "#/$defs/text" },
+        "previous_head_sha": { "anyOf": [{"type":"null"},{"$ref":"#/$defs/sha"}] },
+        "revision": { "$ref": "#/$defs/positive" },
+        "states": { "type": "array", "items": { "$ref": "#/$defs/ReviewState" } },
+        "changes": {
+          "type": "object", "additionalProperties": {"$ref":"#/$defs/ids"},
+          "required": ["added","modified","removed","unchanged","inherited","stale"]
+        },
+        "requests": { "type": "array", "items": {
+          "type":"object", "required":["id","kind","path","status","reason","original_head","checked_head","citations"],
+          "properties":{
+            "status":{"enum":["open","partial","unresolved","resolved"]},
+            "kind":{"enum":["add_test","change_text","remove_change"]},
+            "original_head":{"$ref":"#/$defs/sha"}, "checked_head":{"$ref":"#/$defs/sha"},
+            "citations":{"type":"array","items":{"$ref":"#/$defs/citation"}}
+          }
+        }},
+        "new_scope": { "$ref": "#/$defs/ids" }
+      }
+    },
+    "ReviewPlan": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "kind", "run_id", "snapshot", "mode", "engine_sha", "policy_version", "expected_files", "inventory", "readiness", "files", "groups", "signals", "evidence", "warnings", "agent_limits", "usage"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "kind": { "const": "ReviewPlan" },
+        "run_id": { "$ref": "#/$defs/text" },
+        "snapshot": { "$ref": "#/$defs/snapshot" },
+        "mode": { "enum": ["live", "replay", "rules_only", "manual_reference"] },
+        "engine_sha": { "$ref": "#/$defs/sha" },
+        "engine_source_sha256": { "$ref": "#/$defs/digest" },
+        "policy_version": { "$ref": "#/$defs/text" },
+        "model_id": { "$ref": "#/$defs/text" },
+        "iteration": { "$ref": "#/$defs/iteration" },
+        "review_gate": { "enum": ["rework", "needs_context", "ready", "unknown"] },
+        "alerts": {"type":"array","items":{
+          "type":"object","additionalProperties":false,"required":["level","code","paths","message"],
+          "properties":{
+            "level":{"enum":["blocker","check","info"]},"code":{"$ref":"#/$defs/text"},
+            "paths":{"$ref":"#/$defs/ids"},"message":{"$ref":"#/$defs/text"}
+          }
+        }},
+        "compression":{
+          "type":"object","additionalProperties":false,
+          "required":["representatives","reused","total_diff_bytes","repeated_diff_bytes_omitted"],
+          "properties":{
+            "incremental":{"type":"object","additionalProperties":false,"required":["mode","previous_head_sha","metadata_changed","intent","origins","invalidated","reused_diff_bytes","changed_paths","submitted_files","pending_request_count","context_truncated","fallback_reason"],
+              "properties":{"mode":{"enum":["initial","incremental","full_replan","same_head","incompatible"]},"previous_head_sha":{"anyOf":[{"$ref":"#/$defs/sha"},{"type":"null"}]},"metadata_changed":{"type":"boolean"},"intent":{"type":"object","additionalProperties":false,"required":["title","lines","limited"],
+              "properties":{"title":{"$ref":"#/$defs/digest"},"lines":{"type":"array","maxItems":96,"items":{"type":"string","pattern":"^[0-9a-f]{20}$"}},"limited":{"type":"boolean"}}},"origins":{"type":"object","additionalProperties":{"$ref":"#/$defs/sha"}},"invalidated":{"type":"object","additionalProperties":{"$ref":"#/$defs/text"}},"reused_diff_bytes":{"$ref":"#/$defs/count"},"changed_paths":{"$ref":"#/$defs/ids"},"submitted_files":{"$ref":"#/$defs/ids"},"pending_request_count":{"$ref":"#/$defs/count"},"context_truncated":{"type":"boolean"},"fallback_reason":{"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]}}},
+            "representatives":{"type":"object","additionalProperties":{"$ref":"#/$defs/text"}},
+            "reused":{"$ref":"#/$defs/ids"},"total_diff_bytes":{"$ref":"#/$defs/count"},
+            "repeated_diff_bytes_omitted":{"$ref":"#/$defs/count"}
+          }
+        },
+        "routing":{
+          "type":"object","additionalProperties":false,"required":["dispute","ledger"],
+          "properties":{
+            "dispute":{"type":"object","required":["policy","status","paths","evidence_ids"],"properties":{
+              "policy":{"enum":["auto","single"]},"paths":{"$ref":"#/$defs/ids"},"evidence_ids":{"$ref":"#/$defs/ids"},
+              "trace":{"type":"array","maxItems":12,"items":{"type":"object","required":["tool","args","origin","read_id"],
+                "properties":{"tool":{"enum":["read_file","read_diff","search_code","find_tests"]},"args":{"type":"object"},
+                 "origin":{"const":"verifier"},"read_id":{"type":["string","null"]}}}},
+              "citations":{"type":"array","items":{"$ref":"#/$defs/citation"}},
+              "read_ids":{"$ref":"#/$defs/ids"},
+              "risk":{"enum":["high","medium","low","unknown"]},
+              "focus":{"enum":["dependency","permissions","behavior","formatting","uncertain","tests","contract"]},
+              "observation":{"$ref":"#/$defs/text"},"impact":{"$ref":"#/$defs/text"},
+              "uncertainty":{"$ref":"#/$defs/text"},"next_step":{"$ref":"#/$defs/text"},
+              "status":{"enum":["not_needed","disabled","check","informational","unverified"]}
+            }},
+            "ledger":{"type":"array","minItems":3,"maxItems":3,"items":{
+              "type":"object","required":["stage","model","usage"],"additionalProperties":false,
+              "properties":{
+                "stage":{"enum":["plan","investigate","arbitrate"]},"model":{"type":["string","null"]},
+                "usage":{"$ref":"#/$defs/usage"}
+              }
+            }}
+          }
+        },
+        "review_summary": { "$ref": "#/$defs/text" },
+        "draft": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["paths", "evidence_ids", "text"],
+            "properties": {
+              "paths": { "$ref": "#/$defs/ids" },
+              "evidence_ids": { "$ref": "#/$defs/ids" },
+              "text": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "expected_files": { "$ref": "#/$defs/count" },
+        "inventory": { "enum": ["complete", "incomplete", "changed_during_fetch"] },
+        "readiness": { "enum": ["ready", "needs_context", "rework", "unknown"] },
+        "files": { "type": "array", "items": { "$ref": "#/$defs/file" } },
+        "groups": { "type": "array", "description": "数组顺序即阅读顺序。", "items": { "$ref": "#/$defs/group" } },
+        "signals": { "type": "array", "items": { "$ref": "#/$defs/signal" } },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/EvidenceRecord" } },
+        "warnings": { "$ref": "#/$defs/ids" },
+        "agent_limits": { "$ref": "#/$defs/limits" },
+        "usage": { "$ref": "#/$defs/usage" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "inventory": { "enum": ["incomplete", "changed_during_fetch"] } } },
+          "then": { "properties": { "readiness": { "const": "unknown" }, "warnings": { "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "mode": { "enum": ["live", "replay"] } } },
+          "then": { "required": ["model_id"], "properties": { "evidence": { "items": { "properties": { "source": { "const": "agent" } } } } } }
+        }
+      ]
+    },
+    "ReviewState": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "kind", "run_id", "snapshot", "path", "revision", "status", "basis", "evidence_ids", "reason"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "kind": { "const": "ReviewState" },
+        "run_id": { "$ref": "#/$defs/text" },
+        "snapshot": { "$ref": "#/$defs/snapshot" },
+        "path": { "$ref": "#/$defs/text" },
+        "revision": { "$ref": "#/$defs/positive" },
+        "status": { "enum": ["pending", "reviewed", "accepted", "needs_evidence", "sample_accepted", "needs_info", "stale"] },
+        "previous_status": { "enum": ["pending", "reviewed", "accepted", "needs_evidence", "sample_accepted", "needs_info", "stale"] },
+        "basis": {
+          "type": "object", "additionalProperties": false,
+          "required": ["old_blob", "new_blob", "patch_sha256", "dependencies"],
+          "properties": {
+            "old_blob": { "anyOf": [{ "$ref": "#/$defs/sha" }, { "type": "null" }] },
+            "new_blob": { "anyOf": [{ "$ref": "#/$defs/sha" }, { "type": "null" }] },
+            "patch_sha256": { "anyOf": [{ "$ref": "#/$defs/digest" }, { "type": "null" }] },
+            "dependencies": { "type": "object", "additionalProperties": { "$ref": "#/$defs/digest" } },
+            "sample_group_sha256": { "$ref": "#/$defs/digest" }
+          }
+        },
+        "evidence_ids": { "$ref": "#/$defs/ids" },
+        "reason": { "$ref": "#/$defs/text" }
+      },
+      "allOf": [
+        { "if": { "properties": { "status": { "const": "stale" } } }, "then": { "required": ["previous_status"] } },
+        { "if": { "properties": { "status": { "enum": ["sample_accepted","accepted"] } } }, "then": { "properties": { "basis": { "required": ["sample_group_sha256"] } } } }
+      ]
+    }
+  }
+}

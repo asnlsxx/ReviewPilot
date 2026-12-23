@@ -1,0 +1,294 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "bcde81df05ab4fcf953109a396db03ed",
+  "snapshot": {
+    "repo": "microsoft/apm",
+    "pr": 388,
+    "base_sha": "8c677c6df677b9d2e69a66f95393ad0746fcc36a",
+    "head_sha": "05073c5900af623e74a2f02f04865e094286d4bd",
+    "merge_base_sha": "8c677c6df677b9d2e69a66f95393ad0746fcc36a",
+    "metadata_sha256": "b2392c874732dd7e48b95c0294af821ccccf52b3e8da0c65c6746c4ae2e2434e"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m2.0-dev",
+  "engine_source_sha256": "472103cfd9834a8d53560698e2c1380cdf87683dbef08a33b2d8f9b24a1ffd2d",
+  "expected_files": 7,
+  "inventory": "complete",
+  "readiness": "needs_context",
+  "files": [
+    {
+      "path": "src/apm_cli/commands/_helpers.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 2,
+      "patch_sha256": "947cf3969739d0b32ecd15f1b3acaf5e37b9f3bf0d27a4de3e09295768b11a9a",
+      "acquisition": "complete",
+      "old_blob": "09158a5d7d11cfdde59535452fb6d3cc11415f04",
+      "new_blob": "7c831c96b5f530aa1eee42538875184f979a897e",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "创建最小配置文件时改为以 UTF-8 写入并保留非 ASCII 字符，直接对应修复目标。"
+    },
+    {
+      "path": "src/apm_cli/commands/install.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 6,
+      "patch_sha256": "91e4587cbf94b47ddf3c05faf0c7e128b1dfef9d3e5cd4f54595da9ed88dc16c",
+      "acquisition": "complete",
+      "old_blob": "e7a0ca730d18275a89b4825938dae6782ac4c738",
+      "new_blob": "9edc465d6fe80e04af37720f8a2087592d785264",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "安装时回写配置文件改为 UTF-8 且不转义非 ASCII 字符，属于同一修复范围。"
+    },
+    {
+      "path": "src/apm_cli/commands/uninstall/cli.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 2,
+      "patch_sha256": "e2c9f864be7a967616410058f62e9b74060897666c868d408294aea3c02e15aa",
+      "acquisition": "complete",
+      "old_blob": "0cca05236246a7c683a3a4ee8780b43b04a240f5",
+      "new_blob": "cc46cdea09bb2208f96171f64fc05c85985cec34",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "卸载时回写配置文件同样改为 UTF-8 且不转义，服务于同一目标。"
+    },
+    {
+      "path": "src/apm_cli/core/script_runner.py",
+      "change": "modified",
+      "added": 4,
+      "removed": 4,
+      "patch_sha256": "3fecfe31e44d37ce1fde93c4c71be863006ee29282b70a0b054ef9199c08a214",
+      "acquisition": "complete",
+      "old_blob": "da8c05e2c21c51cf28f7847f5051840dbf95f57c",
+      "new_blob": "4832e97bba5f71aaa248afd536a6d34132ec7992",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "脚本运行器写入依赖和最小配置时改为 UTF-8 且不转义，符合修复意图。"
+    },
+    {
+      "path": "src/apm_cli/deps/github_downloader.py",
+      "change": "modified",
+      "added": 4,
+      "removed": 4,
+      "patch_sha256": "e735ec46a396b8cbc448c447def42e270843b324af719475254fe19ac3056a1f",
+      "acquisition": "complete",
+      "old_blob": "0d141d27ddee766c2fd4894825c8585eef652503",
+      "new_blob": "6d7470022a5336284b62d8dface2f9c2e8fcde8e",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "partial_diff",
+      "analysis": "succeeded",
+      "reason": "下载包后更新版本号时改为不转义非 ASCII 字符，另含空白清理，主要行为与修复一致。"
+    },
+    {
+      "path": "tests/unit/test_init_command.py",
+      "change": "modified",
+      "added": 32,
+      "removed": 0,
+      "patch_sha256": "7fb32be6f2d152b85093d3c16f3d00a41a356c6b564be5929d1f5195e078f40b",
+      "acquisition": "complete",
+      "old_blob": "af21b9e7945956bc4ea60d9aa8241fa81ecf8e61",
+      "new_blob": "8bb5505273ffe7f3250525de7eaf9948805619d4",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增测试验证初始化时作者名以真实 UTF-8 写入而非转义，支撑该修复。"
+    },
+    {
+      "path": "tests/unit/test_install_command.py",
+      "change": "modified",
+      "added": 50,
+      "removed": 0,
+      "patch_sha256": "7dfee6297c9e9a80d65f967229d6400c513651c74fdbde351306309ac480b1cd",
+      "acquisition": "complete",
+      "old_blob": "e5cb15d53d9dc9a3a3e4446146966ee0cec80787",
+      "new_blob": "f4f9cc7b81fa9917646cd5b43f4aae97e5744a2d",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "partial_diff",
+      "analysis": "succeeded",
+      "reason": "新增测试验证安装重写配置时保留非ASCII作者名，服务于本次修复目标，需人工确认测试是否真正覆盖所有写入路径。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "src/apm_cli/core/script_runner.py",
+        "src/apm_cli/deps/github_downloader.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "pattern-c4c1e415a33e68dc",
+      "topic": "优先检查核心修改 · 3 份均有 2 处相同行内编辑，上下文不同，1 份另含 4 行改动。仅供对照，逐份亲审。",
+      "paths": [
+        "src/apm_cli/commands/_helpers.py",
+        "src/apm_cli/commands/install.py",
+        "src/apm_cli/commands/uninstall/cli.py"
+      ],
+      "samples": [
+        "src/apm_cli/commands/_helpers.py"
+      ],
+      "exceptions": [
+        "src/apm_cli/commands/install.py"
+      ]
+    },
+    {
+      "id": "supporting",
+      "topic": "核对配套修改",
+      "paths": [
+        "tests/unit/test_init_command.py",
+        "tests/unit/test_install_command.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "test_claim",
+      "paths": [
+        "src/apm_cli/commands/_helpers.py",
+        "src/apm_cli/commands/install.py",
+        "src/apm_cli/commands/uninstall/cli.py",
+        "src/apm_cli/core/script_runner.py",
+        "src/apm_cli/deps/github_downloader.py"
+      ],
+      "observation": "作者声称新增自动化测试或勾选了对应检查项。已见测试文件新增行，请核对是否包含新用例。",
+      "priority": "info",
+      "request_evidence": true
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "EvidenceRecord",
+      "schema_version": "1.0",
+      "id": "ev-s1",
+      "snapshot": {
+        "repo": "microsoft/apm",
+        "pr": 388,
+        "base_sha": "8c677c6df677b9d2e69a66f95393ad0746fcc36a",
+        "head_sha": "05073c5900af623e74a2f02f04865e094286d4bd",
+        "merge_base_sha": "8c677c6df677b9d2e69a66f95393ad0746fcc36a",
+        "metadata_sha256": "b2392c874732dd7e48b95c0294af821ccccf52b3e8da0c65c6746c4ae2e2434e"
+      },
+      "run_id": "bcde81df05ab4fcf953109a396db03ed",
+      "source": "agent",
+      "signal_id": "s1",
+      "verdict": "supported",
+      "citations": [
+        {
+          "side": "head",
+          "path": "tests/unit/test_init_command.py",
+          "start_line": 286,
+          "end_line": 286,
+          "read_id": "r1",
+          "excerpt": "    def test_init_unicode_author(self):",
+          "commit_sha": "05073c5900af623e74a2f02f04865e094286d4bd",
+          "blob_sha": "8bb5505273ffe7f3250525de7eaf9948805619d4",
+          "verification": "exact_match"
+        }
+      ],
+      "claim": "本次改动在测试文件中新增了可识别的测试定义或断言。此项不核实执行结果。",
+      "stop_reason": "complete",
+      "rejected_count": 0,
+      "limits": {
+        "model_calls": 4,
+        "tool_calls": 5,
+        "input_tokens": 28000,
+        "output_tokens": 1600,
+        "elapsed_ms": 45000
+      },
+      "trace": [
+        {
+          "tool": "find_tests",
+          "args": {
+            "side": "head"
+          },
+          "read_id": null,
+          "origin": "tool_call",
+          "files_scanned": 7,
+          "hits": 2,
+          "truncated": false
+        },
+        {
+          "tool": "read_file",
+          "args": {
+            "side": "head",
+            "path": "tests/unit/test_init_command.py",
+            "start_line": 286,
+            "end_line": 286
+          },
+          "read_id": "r1",
+          "origin": "tool_call"
+        },
+        {
+          "tool": "read_file",
+          "args": {
+            "side": "head",
+            "path": "tests/unit/test_install_command.py",
+            "start_line": 497,
+            "end_line": 497
+          },
+          "read_id": "r2",
+          "origin": "tool_call"
+        }
+      ],
+      "test_claim_kind": "added",
+      "usage": {
+        "model_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3009,
+        "output_tokens": 223,
+        "elapsed_ms": 3062,
+        "metering": "reported"
+      }
+    }
+  ],
+  "warnings": [
+    "存在未送入模型或仅送入部分变更的文件。"
+  ],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 5,
+    "tool_calls": 3,
+    "input_tokens": 6936,
+    "output_tokens": 471,
+    "elapsed_ms": 6328,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "review_summary": "共 7 个文件，折叠 0 个，建议抽样 0 个。模型未收到完整补丁的文件有 2 个。\n先看 `src/apm_cli/commands/_helpers.py`。创建最小配置文件时改为以 UTF-8 写入并保留非 ASCII 字符，直接对应修复目标。\n优先检查核心修改 · 3 份均有 2 处相同行内编辑，上下文不同，1 份另含 4 行改动。仅供对照，逐份亲审。代表文件为 `src/apm_cli/commands/_helpers.py`。\n以下文件与批量模式有差异，需单独审阅：`src/apm_cli/commands/install.py`。\n`tests/unit/test_init_command.py`（head 05073c59，L286）可定位新增测试代码，未核实执行结果。",
+  "draft": []
+}

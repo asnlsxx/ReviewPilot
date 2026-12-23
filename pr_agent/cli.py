@@ -5,11 +5,16 @@ import os
 import stat
 import sys
 import tempfile
-from contextlib import contextmanager
+from contextlib import contextmanager, redirect_stdout
 from urllib.parse import urlsplit
 
 import yaml
 from starlette_context import context
+
+# The command registry imports LiteLLM before argparse runs. Its default cost-map
+# refresh would otherwise contact a remote server even for a rules-only snapshot.
+if "review_plan" in sys.argv[1:]:
+    os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
 
 from pr_agent.agent.command_registry import COMMAND_SPECS
 from pr_agent.agent.pr_agent import PRAgent, commands, parse_command
@@ -35,7 +40,10 @@ from pr_agent.doctor import DOCTOR_COMMANDS, run_doctor_checks
 from pr_agent.log import get_logger, setup_logger
 
 log_level = os.environ.get("LOG_LEVEL", "INFO")
-setup_logger(log_level)
+# setup_logger binds stdout and may emit configuration warnings at import time.
+# Keep the snapshot command's stdout available for a single JSON document.
+with redirect_stdout(sys.stderr if "review_plan" in sys.argv[1:] else sys.stdout):
+    setup_logger(log_level)
 
 # --output / --json-output eligibility, derived from the command registry so a
 # new alias is eligible wherever its canonical command is.
@@ -179,9 +187,12 @@ def set_parser():
     - cli.py --pr_url=... improve
     - cli.py --pr_url=... ask "write me a poem about this PR"
     - cli.py --issue_url=... similar_issue
+    - cli.py --snapshot <dir> [--model deepseek-flash | --rules-only] [--json-output <path>] review_plan
 
     Supported commands:
     - review / review_pr - {COMMAND_DESCRIPTIONS["review"]}
+
+    - review_plan - Choose --pr_url for a public GitHub PR or --snapshot for a saved capture. No PR publishing.
 
     - doctor - Check the model/key, ping the model, and check basic settings for enabled output sinks without a PR.
 
@@ -226,8 +237,19 @@ def set_parser():
     )
     parser.add_argument("--diff-file", dest="diff_file", type=str, default=None,
                         help="Path to a unified diff file to review (plain-diff local mode)")
-    parser.add_argument("--stdin", action="store_true", default=False,
+    # Preserve the previous unambiguous --s abbreviation after adding --snapshot.
+    parser.add_argument("--stdin", "--s", action="store_true", default=False,
                         help="Read a unified diff from stdin (plain-diff local mode)")
+    parser.add_argument("--snapshot", help="Local snapshot directory for review_plan")
+    parser.add_argument("--full-replan", action="store_true", help="Recompute this review with no inference reuse")
+    parser.add_argument("--review-db", help="Persist version and human review state in this local SQLite database")
+    parser.add_argument("--decisions", help="Apply human decisions from a local head-bound JSON file")
+    parser.add_argument("--routing", choices=("auto", "single"),
+                        help="Flash can consult Pro once for eligible disputes (auto). Use single to disable.")
+    plan_mode = parser.add_mutually_exclusive_group()
+    plan_mode.add_argument("--rules-only", action="store_true", help="No model calls. --pr_url still contacts GitHub")
+    plan_mode.add_argument("--model", help="review_plan sends excerpts to DeepSeek Flash by default. "
+                           "Use deepseek-v4-pro for Pro, ollama/<name> for local replay, or --rules-only offline.")
     parser.add_argument("--output", dest="output", type=str, default=None,
                         help=("Write Plain Diff Markdown or an unpublished hosted PR review "
                               "to this file (place before the command)"))
@@ -252,6 +274,16 @@ def run(inargs=None, args=None):
     parser = set_parser()
     if not args:
         args = parser.parse_args(inargs)
+    spec = COMMAND_SPECS.get(args.command.lower())
+    if spec and spec.snapshot_only:
+        # Dispatch before provider selection, repository overrides and artifact injection.
+        command = spec.command.from_cli(parser, args)
+        with _cli_settings_scope():
+            return asyncio.run(command.run())
+    if (getattr(args, "snapshot", None) is not None or getattr(args, "model", None) is not None
+            or getattr(args, "rules_only", False) or getattr(args, "full_replan", False)
+            or any(getattr(args, key, None) is not None for key in ("review_db", "decisions", "routing"))):
+        parser.error("Snapshot and review state options require review_plan")
     diff_mode = getattr(args, "stdin", False) or getattr(args, "diff_file", None)
     if diff_mode and args.stdin and args.diff_file:
         parser.error("--stdin and --diff-file are mutually exclusive")

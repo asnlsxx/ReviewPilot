@@ -1,0 +1,170 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "a87d7617b71a4bc5b5d3b6db9f320c76",
+  "snapshot": {
+    "repo": "modelcontextprotocol/python-sdk",
+    "pr": 1485,
+    "base_sha": "dcc68ce56bfa3fd0d9b66452149d4578312f1f41",
+    "head_sha": "9faf9864aca097340ee37c64ee064850233da43f",
+    "merge_base_sha": "dcc68ce56bfa3fd0d9b66452149d4578312f1f41",
+    "metadata_sha256": "35e6c5dbdc81fec35a0bd6cb83429fab23e88c354fbbe70c0b70da0dadf5dbb2"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m2.0-dev",
+  "engine_source_sha256": "472103cfd9834a8d53560698e2c1380cdf87683dbef08a33b2d8f9b24a1ffd2d",
+  "expected_files": 1,
+  "inventory": "complete",
+  "readiness": "needs_context",
+  "files": [
+    {
+      "path": "src/mcp/server/fastmcp/server.py",
+      "change": "modified",
+      "added": 3,
+      "removed": 3,
+      "patch_sha256": "628bfd17475809706975c746804f645dd766d4e5347150da240c9e1376d0636f",
+      "acquisition": "complete",
+      "old_blob": "deccdb4e1c5c7e82dae157cbc0e3b5f1cb421a02",
+      "new_blob": "b9b84e5487c785d24b90fbcd5ad8966f49c22ff5",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "将日志配置提前到低层服务器初始化之前，正是为了让 FastMCP 设置的日志级别生效，需重点确认提前配置不会影响后续初始化中的日志行为。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "src/mcp/server/fastmcp/server.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "no_explicit_issue",
+      "paths": [],
+      "observation": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s2",
+      "rule": "no_test_file",
+      "paths": [],
+      "observation": "按路径未识别到测试文件新增行。无法据此判断既有测试或执行结果。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s3",
+      "rule": "test_claim",
+      "paths": [
+        "src/mcp/server/fastmcp/server.py"
+      ],
+      "observation": "作者声称已执行测试，可能运行了既有测试，请核对执行记录。",
+      "priority": "check",
+      "request_evidence": true
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "EvidenceRecord",
+      "schema_version": "1.0",
+      "id": "ev-s3",
+      "snapshot": {
+        "repo": "modelcontextprotocol/python-sdk",
+        "pr": 1485,
+        "base_sha": "dcc68ce56bfa3fd0d9b66452149d4578312f1f41",
+        "head_sha": "9faf9864aca097340ee37c64ee064850233da43f",
+        "merge_base_sha": "dcc68ce56bfa3fd0d9b66452149d4578312f1f41",
+        "metadata_sha256": "35e6c5dbdc81fec35a0bd6cb83429fab23e88c354fbbe70c0b70da0dadf5dbb2"
+      },
+      "run_id": "a87d7617b71a4bc5b5d3b6db9f320c76",
+      "source": "agent",
+      "signal_id": "s3",
+      "verdict": "unverified",
+      "citations": [],
+      "claim": "作者报告测试已运行。仅能查找快照中的测试线索，无法据此确认执行结果。",
+      "stop_reason": "insufficient_evidence",
+      "rejected_count": 0,
+      "limits": {
+        "model_calls": 4,
+        "tool_calls": 5,
+        "input_tokens": 28000,
+        "output_tokens": 1600,
+        "elapsed_ms": 45000
+      },
+      "trace": [
+        {
+          "tool": "find_tests",
+          "args": {
+            "side": "head"
+          },
+          "read_id": null,
+          "origin": "tool_call",
+          "files_scanned": 2,
+          "hits": 1,
+          "truncated": false
+        },
+        {
+          "tool": "read_file",
+          "args": {
+            "side": "head",
+            "path": "tests/server/fastmcp/test_server.py",
+            "start_line": 1,
+            "end_line": 60
+          },
+          "read_id": "r1",
+          "origin": "tool_call"
+        }
+      ],
+      "test_claim_kind": "executed",
+      "usage": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "input_tokens": 3224,
+        "output_tokens": 140,
+        "elapsed_ms": 2360,
+        "metering": "reported"
+      }
+    }
+  ],
+  "warnings": [
+    "使用 GitHub 页面复核描述和线性提交链。变更计数由文件清单及双侧原文交叉核验。",
+    "s3 证据未核实：insufficient_evidence"
+  ],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 4,
+    "tool_calls": 2,
+    "input_tokens": 4052,
+    "output_tokens": 186,
+    "elapsed_ms": 3750,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "review_summary": "共 1 个文件，折叠 0 个，建议抽样 0 个。模型未收到完整补丁的文件有 0 个。\n先看 `src/mcp/server/fastmcp/server.py`。将日志配置提前到低层服务器初始化之前，正是为了让 FastMCP 设置的日志级别生效，需重点确认提前配置不会影响后续初始化中的日志行为。\n仅检索了提交快照内的 2 个文件，命中 1 个测试路径。无法确认测试执行情况。",
+  "draft": [
+    {
+      "paths": [
+        "src/mcp/server/fastmcp/server.py"
+      ],
+      "evidence_ids": [],
+      "text": "关于 `src/mcp/server/fastmcp/server.py`，描述中提到了测试执行情况，但改动清单里未识别到测试文件新增行。能否指出哪个既有用例覆盖了这次行为变化，或补一条修改前失败、修改后通过的回归测试？"
+    }
+  ]
+}

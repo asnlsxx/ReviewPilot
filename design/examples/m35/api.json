@@ -1,0 +1,28 @@
+{
+  "created": 202,
+  "stages": [
+    "queued",
+    "fetch",
+    "validate",
+    "preflight",
+    "plan",
+    "investigate",
+    "arbitrate",
+    "reconcile",
+    "done"
+  ],
+  "status": "completed",
+  "decisions": {
+    "head_sha": "0f237159725efe6d736d0f16e73d64224595398b",
+    "expected_revision": 1,
+    "states": [
+      {
+        "path": "packages/zod/src/v4/classic/tests/catch.test.ts",
+        "status": "reviewed"
+      }
+    ]
+  },
+  "saved": 200,
+  "stale": 409,
+  "revision": 2
+}

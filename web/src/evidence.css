@@ -1,0 +1,252 @@
+.ledger .trace-heading {
+  margin: 14px 0 8px;
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ledger .tool-row {
+  gap: 9px;
+}
+.ledger .tool-row > div {
+  min-width: 0;
+  flex: 1;
+}
+.ledger .tool-name,
+.ledger .tool-args {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+  overflow-wrap: anywhere;
+}
+.ledger .tool-name span {
+  margin-left: auto;
+}
+.ledger .tool-name code {
+  color: var(--accent);
+}
+.ledger .tool-args {
+  padding: 7px 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  background: var(--soft);
+  line-height: 1.6;
+}
+.ledger .tool-args code {
+  display: inline;
+  color: var(--text);
+}
+.ledger .tool-args > code {
+  flex-basis: 100%;
+}
+.ledger .tool-args span.amber {
+  color: var(--amber);
+}
+.ledger .usage-list > div > div {
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.insights .pro-proof h4 {
+  flex-wrap: wrap;
+}
+.insights .pro-proof h4 small {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+.insights .pro-proof h4 small:first-of-type {
+  margin-left: auto;
+}
+.insights .pro-proof h4 .risk-high {
+  color: var(--red);
+  font-weight: 600;
+}
+.insights .pro-proof h4 .risk-medium,
+.insights .pro-proof b.amber {
+  color: var(--amber);
+  font-weight: 600;
+}
+.insights .insights-scroll :is(.reason, .pro-proof, .proof, .alerts) {
+  padding-block: 12px;
+}
+.insights .pro-proof .pro-action {
+  margin: 7px 0 0;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.pro-details {
+  margin-top: 7px;
+}
+.pro-details summary {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 0;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--muted);
+  list-style: none;
+}
+.pro-details summary::-webkit-details-marker {
+  display: none;
+}
+.pro-details summary:hover {
+  color: var(--accent);
+}
+.pro-details[open] summary svg {
+  transform: rotate(90deg);
+}
+.pro-details[open] p {
+  padding-left: 10px;
+  border-left: 2px solid var(--border);
+  line-height: 1.65;
+}
+.insights .insights-scroll .weak-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.weak-hints > span {
+  white-space: nowrap;
+  background: var(--soft);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.claim-comparison {
+  margin-top: 9px;
+  color: var(--text);
+  font-size: 12px;
+}
+.claim-comparison summary,
+.claim-comparison a,
+.claim-comparison button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.claim-comparison summary {
+  list-style: none;
+  color: var(--red);
+  font-weight: 600;
+}
+.claim-comparison summary::-webkit-details-marker {
+  display: none;
+}
+.claim-comparison[open] summary svg {
+  transform: rotate(90deg);
+}
+.claim-comparison blockquote {
+  margin: 7px 0;
+  padding: 6px 9px;
+  background: var(--surface);
+  border-left: 2px solid var(--red);
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+.claim-comparison a {
+  width: fit-content;
+  color: var(--accent);
+}
+.claim-comparison a:hover,
+.claim-comparison summary:hover {
+  text-decoration: underline;
+}
+.claim-files {
+  margin: 8px -4px -4px;
+  max-height: 190px;
+  overflow: auto;
+}
+.claim-files button {
+  width: 100%;
+  text-align: left;
+  min-height: 28px;
+  padding: 2px 4px;
+  border-radius: 5px;
+}
+.claim-files button span {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.claim-files button:hover,
+.claim-files button[aria-current] {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.reference .citation-row .excerpt {
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.reference .source a code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.reference .source-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 0 8px 6px;
+}
+.reference .source-controls span {
+  margin-right: auto;
+}
+.reference .source-controls button {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 23px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.reference .source-controls button:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+.reference .source pre {
+  width: 100%;
+  overflow: auto;
+  max-height: min(45dvh, 340px);
+  scrollbar-width: auto;
+  scrollbar-color: var(--faint) var(--line);
+  white-space: pre;
+  overflow-wrap: normal;
+  line-height: 21px;
+  tab-size: 4;
+}
+.reference .source-lines {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+}
+.reference .source-lines > span {
+  display: flex;
+  background: var(--soft);
+  padding-right: 10px;
+}
+.reference .source-lines > .lit {
+  background: var(--mint);
+  color: var(--green);
+}
+.reference .source-lines i {
+  position: sticky;
+  left: 0;
+  width: 7ch;
+  background: inherit;
+  margin-right: 7px;
+  border-right: 1px solid var(--border);
+}

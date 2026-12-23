@@ -23,6 +23,7 @@ jobs:
   prepare_review:
     # A cheap pre-filter only: the "Authorize comment command" step is the real gate.
     if: >-
+      github.repository == 'The-PR-Agent/pr-agent' &&
       (github.event.sender.type != 'Bot' || github.event.action == 'synchronize') &&
       (
         github.event_name == 'workflow_dispatch' ||

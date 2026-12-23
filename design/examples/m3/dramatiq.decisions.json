@@ -1,0 +1,302 @@
+{
+  "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+  "expected_revision": 1,
+  "states": [
+    {
+      "path": "dramatiq/__init__.py",
+      "status": "reviewed"
+    },
+    {
+      "path": "dramatiq/canteen.py",
+      "status": "reviewed"
+    },
+    {
+      "path": "dramatiq/middleware/middleware.py",
+      "status": "reviewed"
+    },
+    {
+      "path": "tests/benchmarks/test_rabbitmq_cli.py",
+      "status": "reviewed"
+    },
+    {
+      "path": "dramatiq/__main__.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/brokers/rabbitmq.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/brokers/redis.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/brokers/stub.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/cli.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/common.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/compat.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/encoder.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/errors.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/generic.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/logging.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/middleware/__init__.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/middleware/age_limit.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/middleware/callbacks.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/middleware/group_callbacks.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/middleware/pipelines.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/middleware/prometheus.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/middleware/retries.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/middleware/shutdown.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/middleware/threading.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/middleware/time_limit.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/rate_limits/__init__.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/rate_limits/backend.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/rate_limits/backends/__init__.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/rate_limits/backends/memcached.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/rate_limits/backends/redis.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/rate_limits/backends/stub.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/rate_limits/barrier.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/rate_limits/bucket.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/rate_limits/concurrent.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/rate_limits/rate_limiter.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/rate_limits/window.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/results/__init__.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/results/backend.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/results/backends/__init__.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/results/backends/memcached.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/results/backends/redis.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/results/backends/stub.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/results/errors.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/results/middleware.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/results/result.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/threading.py",
+      "status": "accepted"
+    },
+    {
+      "path": "dramatiq/watcher.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/benchmarks/test_redis_cli.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/common.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/conftest.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/middleware/test_prometheus.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/middleware/test_retries.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/middleware/test_shutdown.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/middleware/test_threading.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/middleware/test_time_limit.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_actors.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_barrier.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_bucket_rate_limiter.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_callbacks.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_canteen.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_common.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_composition.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_concurrent_rate_limiter.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_encoders.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_generic_actors.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_messages.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_pidfile.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_redis.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_results.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_stub_broker.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_watch.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_window_rate_limiter.py",
+      "status": "accepted"
+    },
+    {
+      "path": "tests/test_worker.py",
+      "status": "accepted"
+    }
+  ]
+}

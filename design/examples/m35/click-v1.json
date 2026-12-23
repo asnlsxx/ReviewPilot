@@ -1,0 +1,673 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "1f4b1a6fdb42488ba0075e22109da039",
+  "snapshot": {
+    "repo": "pallets/click",
+    "pr": 2622,
+    "base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+    "head_sha": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+    "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+    "metadata_sha256": "75cece88185d8f5e356db242a064b6b1b4c42218a004b5a332b8d63ad96a9ba0"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m3.5",
+  "engine_source_sha256": "2c5cfd11012c24f6074f2ff6812da7e6f486bb2276ea51195e85b540a277c6f6",
+  "routing": {
+    "dispute": {
+      "policy": "auto",
+      "status": "not_needed",
+      "paths": [],
+      "evidence_ids": []
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 0,
+          "input_tokens": 1276,
+          "output_tokens": 223,
+          "elapsed_ms": 1984,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      }
+    ]
+  },
+  "compression": {
+    "representatives": {},
+    "reused": [],
+    "incremental": {
+      "mode": "initial",
+      "previous_head_sha": null,
+      "metadata_changed": false,
+      "intent": {
+        "title": "6fe07c43aea84446ed9b0c48995e5327ea7e01d7cb4da9c3f30dbc9d236465a5",
+        "lines": [
+          "ced702a1a9878b387feb",
+          "a48e66d78a08518ac0bd",
+          "61ea5faaa20b22daf4f0",
+          "b8fbb16d48bd4b50aa0d",
+          "4fea879d9e0204946397"
+        ],
+        "limited": false
+      },
+      "origins": {},
+      "invalidated": {},
+      "reused_diff_bytes": 0,
+      "changed_paths": [],
+      "submitted_files": [
+        "CHANGES.rst",
+        "src/click/types.py",
+        "tests/test_types.py",
+        "src/click.egg-info/PKG-INFO",
+        "src/click.egg-info/SOURCES.txt",
+        "src/click.egg-info/dependency_links.txt",
+        "src/click.egg-info/requires.txt",
+        "src/click.egg-info/top_level.txt"
+      ],
+      "pending_request_count": 0,
+      "context_truncated": false,
+      "fallback_reason": null
+    },
+    "total_diff_bytes": 9830,
+    "repeated_diff_bytes_omitted": 0
+  },
+  "expected_files": 8,
+  "inventory": "complete",
+  "files": [
+    {
+      "path": "CHANGES.rst",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "5fc9b2053299fb30757a7dee08136d0ce1106e39528329b95e7c1fcedbc5d3a4",
+      "acquisition": "complete",
+      "old_blob": "495eb2a55b5f80d6480147734e5c1e7f3354e72f",
+      "new_blob": "172b2f109e462c612ac3dbeba3735d7c1f42ddb9",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "更新变更日志，说明新增选择类型失败提示方法及转换逻辑重构。"
+    },
+    {
+      "path": "src/click.egg-info/PKG-INFO",
+      "change": "added",
+      "added": 109,
+      "removed": 0,
+      "patch_sha256": "891c3db91d9d421e8242cae0216a5be59ffc171879ca5d437ccf5676308a3a29",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "09be5c40eded2eb2cc8f3661c9c639f35bfc0045",
+      "role": "generated",
+      "scope": "possibly_unrelated",
+      "method": "fold",
+      "model_input": "metadata_only",
+      "analysis": "succeeded",
+      "reason": "确认是否单独交付。仅按元数据判断。"
+    },
+    {
+      "path": "src/click.egg-info/SOURCES.txt",
+      "change": "added",
+      "added": 140,
+      "removed": 0,
+      "patch_sha256": "4e0be4ded4d4afcd642b9d71550ffce3b17c279ddf62ab8ca66a90004473ab48",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "7b68fb46086f341a8a430adb29c67d48d097ffba",
+      "role": "generated",
+      "scope": "possibly_unrelated",
+      "method": "fold",
+      "model_input": "metadata_only",
+      "analysis": "succeeded",
+      "reason": "确认是否单独交付。仅按元数据判断。"
+    },
+    {
+      "path": "src/click.egg-info/dependency_links.txt",
+      "change": "added",
+      "added": 1,
+      "removed": 0,
+      "patch_sha256": "d0d51b61daa1d72fb3b40daecc6842228ddff0822e5d307db5e01998fa71f6e8",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "role": "generated",
+      "scope": "possibly_unrelated",
+      "method": "fold",
+      "model_input": "metadata_only",
+      "analysis": "succeeded",
+      "reason": "确认是否单独交付。仅按元数据判断。"
+    },
+    {
+      "path": "src/click.egg-info/requires.txt",
+      "change": "added",
+      "added": 6,
+      "removed": 0,
+      "patch_sha256": "f1e6014e62a04faf091c49ed9999dac3f50b51964b68daa0b3a0bd3468e2a3b1",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "cbfdb157b76025c3bde5fda33ecbfd00321dd291",
+      "role": "generated",
+      "scope": "possibly_unrelated",
+      "method": "fold",
+      "model_input": "metadata_only",
+      "analysis": "succeeded",
+      "reason": "确认是否单独交付。仅按元数据判断。"
+    },
+    {
+      "path": "src/click.egg-info/top_level.txt",
+      "change": "added",
+      "added": 1,
+      "removed": 0,
+      "patch_sha256": "d99a1b65007c6e01ed2278aeecb8fad438c6e4f58931d991cd04dbca5071888b",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "dca9a909647e3b066931de2909c2d1e65c78c995",
+      "role": "generated",
+      "scope": "possibly_unrelated",
+      "method": "fold",
+      "model_input": "metadata_only",
+      "analysis": "succeeded",
+      "reason": "确认是否单独交付。仅按元数据判断。"
+    },
+    {
+      "path": "src/click/types.py",
+      "change": "modified",
+      "added": 8,
+      "removed": 9,
+      "patch_sha256": "c84439485a26032c7a831ab20cf56a397e3362e8fe87b6d39791d2d24a77c538",
+      "acquisition": "complete",
+      "old_blob": "2195f3a9b3aa5103c94d9d9e03e73251343547ce",
+      "new_blob": "90c0503f03d41be48f022a5e12a04b4f27af1970",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增获取无效选择提示的方法，并让转换失败时调用它，是本次主要行为变化。"
+    },
+    {
+      "path": "tests/test_types.py",
+      "change": "modified",
+      "added": 6,
+      "removed": 0,
+      "patch_sha256": "70b7b9c9b2394600063ac1f5b4f2a01f48faafdc1e9abe9e2f4748fa9c2a3b5c",
+      "acquisition": "complete",
+      "old_blob": "79068e18961646fde63770b312d8523e187e1c2d",
+      "new_blob": "667953a4775116d6acc05cd178f9485a50cbe3c9",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增测试验证无效选择提示文本，直接覆盖本次新增方法。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "src/click/types.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "possibly_unrelated",
+      "topic": "确认是否单独交付",
+      "paths": [
+        "src/click.egg-info/PKG-INFO",
+        "src/click.egg-info/SOURCES.txt",
+        "src/click.egg-info/dependency_links.txt",
+        "src/click.egg-info/requires.txt",
+        "src/click.egg-info/top_level.txt"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "supporting",
+      "topic": "核对配套修改",
+      "paths": [
+        "CHANGES.rst",
+        "tests/test_types.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "no_explicit_issue",
+      "paths": [],
+      "observation": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s2",
+      "rule": "packaging_artifacts",
+      "paths": [
+        "src/click.egg-info/PKG-INFO",
+        "src/click.egg-info/SOURCES.txt",
+        "src/click.egg-info/dependency_links.txt",
+        "src/click.egg-info/requires.txt",
+        "src/click.egg-info/top_level.txt"
+      ],
+      "observation": "本次新增打包元数据，请确认是否需要随源码一起提交。",
+      "priority": "check",
+      "request_evidence": false
+    },
+    {
+      "id": "s3",
+      "rule": "multiple_roots",
+      "paths": [],
+      "observation": "改动分布在 3 个顶层位置，需区分目的与交付范围。",
+      "priority": "info",
+      "request_evidence": false
+    }
+  ],
+  "evidence": [],
+  "warnings": [
+    "历史版本仅使用当时已有的提交说明和固定合并基点的比较结果，未采用最终 PR 描述。"
+  ],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 1276,
+    "output_tokens": 223,
+    "elapsed_ms": 2078,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "alerts": [
+    {
+      "level": "info",
+      "code": "no_explicit_issue",
+      "message": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "paths": []
+    },
+    {
+      "level": "check",
+      "code": "packaging_artifacts",
+      "message": "本次新增打包元数据，请确认是否需要随源码一起提交。",
+      "paths": [
+        "src/click.egg-info/PKG-INFO",
+        "src/click.egg-info/SOURCES.txt",
+        "src/click.egg-info/dependency_links.txt",
+        "src/click.egg-info/requires.txt",
+        "src/click.egg-info/top_level.txt"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "multiple_roots",
+      "message": "改动分布在 3 个顶层位置，需区分目的与交付范围。",
+      "paths": []
+    },
+    {
+      "level": "check",
+      "code": "scope_review",
+      "message": "请确认这些文件与本次范围的关系。",
+      "paths": [
+        "src/click.egg-info/PKG-INFO",
+        "src/click.egg-info/SOURCES.txt",
+        "src/click.egg-info/dependency_links.txt",
+        "src/click.egg-info/requires.txt",
+        "src/click.egg-info/top_level.txt"
+      ]
+    }
+  ],
+  "readiness": "needs_context",
+  "review_summary": "共 8 个文件，折叠 5 个，建议抽样 0 个。模型未收到完整补丁的文件有 5 个。\n先看 `src/click/types.py`。新增获取无效选择提示的方法，并让转换失败时调用它，是本次主要行为变化。\n另有 5 个文件需确认交付范围，包括 `src/click.egg-info/PKG-INFO`、`src/click.egg-info/SOURCES.txt`、`src/click.egg-info/dependency_links.txt`。",
+  "draft": [
+    {
+      "paths": [
+        "src/click.egg-info/PKG-INFO",
+        "src/click.egg-info/SOURCES.txt",
+        "src/click.egg-info/dependency_links.txt",
+        "src/click.egg-info/requires.txt",
+        "src/click.egg-info/top_level.txt"
+      ],
+      "evidence_ids": [],
+      "text": "请核对 `src/click.egg-info/PKG-INFO`、`src/click.egg-info/SOURCES.txt`、`src/click.egg-info/dependency_links.txt`、`src/click.egg-info/requires.txt`。本次新增打包元数据，请确认是否需要随源码一起提交。"
+    }
+  ],
+  "iteration": {
+    "repo": "pallets/click",
+    "pr": 2622,
+    "head_sha": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+    "run_id": "1f4b1a6fdb42488ba0075e22109da039",
+    "previous_head_sha": null,
+    "revision": 1,
+    "states": [
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1f4b1a6fdb42488ba0075e22109da039",
+        "snapshot": {
+          "repo": "pallets/click",
+          "pr": 2622,
+          "base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "head_sha": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "metadata_sha256": "75cece88185d8f5e356db242a064b6b1b4c42218a004b5a332b8d63ad96a9ba0"
+        },
+        "path": "CHANGES.rst",
+        "revision": 1,
+        "status": "reviewed",
+        "basis": {
+          "old_blob": "495eb2a55b5f80d6480147734e5c1e7f3354e72f",
+          "new_blob": "172b2f109e462c612ac3dbeba3735d7c1f42ddb9",
+          "patch_sha256": "5fc9b2053299fb30757a7dee08136d0ce1106e39528329b95e7c1fcedbc5d3a4",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "本轮人工决定。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1f4b1a6fdb42488ba0075e22109da039",
+        "snapshot": {
+          "repo": "pallets/click",
+          "pr": 2622,
+          "base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "head_sha": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "metadata_sha256": "75cece88185d8f5e356db242a064b6b1b4c42218a004b5a332b8d63ad96a9ba0"
+        },
+        "path": "src/click.egg-info/PKG-INFO",
+        "revision": 1,
+        "status": "needs_evidence",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "09be5c40eded2eb2cc8f3661c9c639f35bfc0045",
+          "patch_sha256": "891c3db91d9d421e8242cae0216a5be59ffc171879ca5d437ccf5676308a3a29",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "本轮人工决定。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1f4b1a6fdb42488ba0075e22109da039",
+        "snapshot": {
+          "repo": "pallets/click",
+          "pr": 2622,
+          "base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "head_sha": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "metadata_sha256": "75cece88185d8f5e356db242a064b6b1b4c42218a004b5a332b8d63ad96a9ba0"
+        },
+        "path": "src/click.egg-info/SOURCES.txt",
+        "revision": 1,
+        "status": "needs_evidence",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "7b68fb46086f341a8a430adb29c67d48d097ffba",
+          "patch_sha256": "4e0be4ded4d4afcd642b9d71550ffce3b17c279ddf62ab8ca66a90004473ab48",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "本轮人工决定。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1f4b1a6fdb42488ba0075e22109da039",
+        "snapshot": {
+          "repo": "pallets/click",
+          "pr": 2622,
+          "base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "head_sha": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "metadata_sha256": "75cece88185d8f5e356db242a064b6b1b4c42218a004b5a332b8d63ad96a9ba0"
+        },
+        "path": "src/click.egg-info/dependency_links.txt",
+        "revision": 1,
+        "status": "needs_evidence",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+          "patch_sha256": "d0d51b61daa1d72fb3b40daecc6842228ddff0822e5d307db5e01998fa71f6e8",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "本轮人工决定。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1f4b1a6fdb42488ba0075e22109da039",
+        "snapshot": {
+          "repo": "pallets/click",
+          "pr": 2622,
+          "base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "head_sha": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "metadata_sha256": "75cece88185d8f5e356db242a064b6b1b4c42218a004b5a332b8d63ad96a9ba0"
+        },
+        "path": "src/click.egg-info/requires.txt",
+        "revision": 1,
+        "status": "needs_evidence",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "cbfdb157b76025c3bde5fda33ecbfd00321dd291",
+          "patch_sha256": "f1e6014e62a04faf091c49ed9999dac3f50b51964b68daa0b3a0bd3468e2a3b1",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "本轮人工决定。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1f4b1a6fdb42488ba0075e22109da039",
+        "snapshot": {
+          "repo": "pallets/click",
+          "pr": 2622,
+          "base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "head_sha": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "metadata_sha256": "75cece88185d8f5e356db242a064b6b1b4c42218a004b5a332b8d63ad96a9ba0"
+        },
+        "path": "src/click.egg-info/top_level.txt",
+        "revision": 1,
+        "status": "needs_evidence",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "dca9a909647e3b066931de2909c2d1e65c78c995",
+          "patch_sha256": "d99a1b65007c6e01ed2278aeecb8fad438c6e4f58931d991cd04dbca5071888b",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "本轮人工决定。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1f4b1a6fdb42488ba0075e22109da039",
+        "snapshot": {
+          "repo": "pallets/click",
+          "pr": 2622,
+          "base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "head_sha": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "metadata_sha256": "75cece88185d8f5e356db242a064b6b1b4c42218a004b5a332b8d63ad96a9ba0"
+        },
+        "path": "src/click/types.py",
+        "revision": 1,
+        "status": "needs_evidence",
+        "basis": {
+          "old_blob": "2195f3a9b3aa5103c94d9d9e03e73251343547ce",
+          "new_blob": "90c0503f03d41be48f022a5e12a04b4f27af1970",
+          "patch_sha256": "c84439485a26032c7a831ab20cf56a397e3362e8fe87b6d39791d2d24a77c538",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "本轮人工决定。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1f4b1a6fdb42488ba0075e22109da039",
+        "snapshot": {
+          "repo": "pallets/click",
+          "pr": 2622,
+          "base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "head_sha": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "metadata_sha256": "75cece88185d8f5e356db242a064b6b1b4c42218a004b5a332b8d63ad96a9ba0"
+        },
+        "path": "tests/test_types.py",
+        "revision": 1,
+        "status": "reviewed",
+        "basis": {
+          "old_blob": "79068e18961646fde63770b312d8523e187e1c2d",
+          "new_blob": "667953a4775116d6acc05cd178f9485a50cbe3c9",
+          "patch_sha256": "70b7b9c9b2394600063ac1f5b4f2a01f48faafdc1e9abe9e2f4748fa9c2a3b5c",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "本轮人工决定。"
+      }
+    ],
+    "changes": {
+      "added": [
+        "CHANGES.rst",
+        "src/click.egg-info/PKG-INFO",
+        "src/click.egg-info/SOURCES.txt",
+        "src/click.egg-info/dependency_links.txt",
+        "src/click.egg-info/requires.txt",
+        "src/click.egg-info/top_level.txt",
+        "src/click/types.py",
+        "tests/test_types.py"
+      ],
+      "removed": [],
+      "modified": [],
+      "unchanged": [],
+      "stale": [],
+      "inherited": []
+    },
+    "requests": [
+      {
+        "id": "remove-1",
+        "kind": "remove_change",
+        "path": "src/click.egg-info/PKG-INFO",
+        "original_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "checked_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "status": "open",
+        "citations": [],
+        "reason": "返工项已由人确认，等待新的提交。"
+      },
+      {
+        "id": "remove-2",
+        "kind": "remove_change",
+        "path": "src/click.egg-info/SOURCES.txt",
+        "original_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "checked_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "status": "open",
+        "citations": [],
+        "reason": "返工项已由人确认，等待新的提交。"
+      },
+      {
+        "id": "remove-3",
+        "kind": "remove_change",
+        "path": "src/click.egg-info/dependency_links.txt",
+        "original_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "checked_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "status": "open",
+        "citations": [],
+        "reason": "返工项已由人确认，等待新的提交。"
+      },
+      {
+        "id": "remove-4",
+        "kind": "remove_change",
+        "path": "src/click.egg-info/requires.txt",
+        "original_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "checked_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "status": "open",
+        "citations": [],
+        "reason": "返工项已由人确认，等待新的提交。"
+      },
+      {
+        "id": "remove-5",
+        "kind": "remove_change",
+        "path": "src/click.egg-info/top_level.txt",
+        "original_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "checked_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "status": "open",
+        "citations": [],
+        "reason": "返工项已由人确认，等待新的提交。"
+      },
+      {
+        "id": "document-version",
+        "kind": "change_text",
+        "path": "src/click/types.py",
+        "contains": ".. versionadded::",
+        "original_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "checked_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "status": "open",
+        "citations": [],
+        "reason": "返工项已由人确认，等待新的提交。"
+      }
+    ],
+    "new_scope": []
+  },
+  "review_gate": "needs_context"
+}

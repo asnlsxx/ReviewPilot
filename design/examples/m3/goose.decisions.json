@@ -1,0 +1,262 @@
+{
+  "head_sha": "0ad18dd6b16f297fb52013322289b595d97f0851",
+  "expected_revision": 1,
+  "states": [
+    {
+      "path": "ui/desktop/src/components/AgentHeader.tsx",
+      "status": "reviewed"
+    },
+    {
+      "path": "ui/desktop/src/components/ImagePreview.tsx",
+      "status": "reviewed"
+    },
+    {
+      "path": "ui/desktop/src/components/LayingEggLoader.tsx",
+      "status": "reviewed"
+    },
+    {
+      "path": "ui/desktop/src/components/ToolCallArguments.tsx",
+      "status": "reviewed"
+    },
+    {
+      "path": "ui/desktop/src/components/LoadingGoose.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/LoadingPlaceholder.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/Splash.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/SplashPills.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/WelcomeGooseLogo.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/WelcomeView.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/ArrowDown.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/ArrowUp.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Attach.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Back.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Bars.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/ChatSmart.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Check.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/ChevronRight.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/ChevronUp.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Copy.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Document.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Edit.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Gear.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Geese.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Goose.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Idea.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/More.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Refresh.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Send.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/SensitiveHidden.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/SensitiveVisible.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Settings.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/Time.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/icons/TrashIcon.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings/basic/ModeSelectionItem.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings/models/MoreModelsView.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings/models/ProviderButtons.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings/models/RecentModels.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings/providers/ConfigureProvidersView.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings_v2/extensions/modal/ExtensionConfigFields.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings_v2/extensions/modal/ExtensionModal.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings_v2/extensions/modal/ExtensionTimeoutField.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings_v2/extensions/subcomponents/ExtensionItem.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings_v2/extensions/subcomponents/ExtensionList.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings_v2/models/subcomponents/AddModelButton.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings_v2/models/subcomponents/ModelSettingsButtons.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings_v2/providers/modal/ProviderConfiguationModal.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings_v2/providers/modal/subcomponents/ProviderLogo.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings_v2/providers/modal/subcomponents/ProviderSetupHeader.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings_v2/providers/modal/subcomponents/SecureStorageNotice.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings_v2/providers/modal/subcomponents/forms/OllamaForm.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings_v2/providers/subcomponents/buttons/DefaultCardButtons.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/settings_v2/providers/subcomponents/utils/StringUtils.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/ui/Box.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/ui/ConfirmationModal.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/ui/CustomRadio.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/ui/Select.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/ui/Send.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/ui/Stop.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/ui/VertDots.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/ui/X.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/components/ui/icons.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/suspense-loader.tsx",
+      "status": "accepted"
+    },
+    {
+      "path": "ui/desktop/src/toasts.tsx",
+      "status": "accepted"
+    }
+  ]
+}

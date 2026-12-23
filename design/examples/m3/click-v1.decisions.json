@@ -1,0 +1,47 @@
+{
+  "head_sha": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+  "expected_revision": 0,
+  "states": [
+    {
+      "path": "CHANGES.rst",
+      "status": "reviewed"
+    },
+    {
+      "path": "tests/test_types.py",
+      "status": "reviewed"
+    }
+  ],
+  "requests": [
+    {
+      "id": "remove-1",
+      "kind": "remove_change",
+      "path": "src/click.egg-info/PKG-INFO"
+    },
+    {
+      "id": "remove-2",
+      "kind": "remove_change",
+      "path": "src/click.egg-info/SOURCES.txt"
+    },
+    {
+      "id": "remove-3",
+      "kind": "remove_change",
+      "path": "src/click.egg-info/dependency_links.txt"
+    },
+    {
+      "id": "remove-4",
+      "kind": "remove_change",
+      "path": "src/click.egg-info/requires.txt"
+    },
+    {
+      "id": "remove-5",
+      "kind": "remove_change",
+      "path": "src/click.egg-info/top_level.txt"
+    },
+    {
+      "id": "document-version",
+      "kind": "change_text",
+      "path": "src/click/types.py",
+      "contains": ".. versionadded::"
+    }
+  ]
+}

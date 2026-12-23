@@ -1,0 +1,25 @@
+{
+  "source": "offline_mailbox_prefix",
+  "mailbox_sha256": "d5b92dc64377ef2614d5932e5afccdf0e31ba435bd06f8f50b23f6adcc210972",
+  "previous": "86721c889abb202f53781a8fba48beaba2a5a5be",
+  "head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+  "unchanged": [
+    "CHANGES.rst",
+    "src/click/types.py"
+  ],
+  "added": [
+    "src/click.egg-info/PKG-INFO",
+    "src/click.egg-info/SOURCES.txt",
+    "src/click.egg-info/dependency_links.txt",
+    "src/click.egg-info/requires.txt",
+    "src/click.egg-info/top_level.txt",
+    "tests/test_types.py"
+  ],
+  "new_scope": [
+    "src/click.egg-info/PKG-INFO",
+    "src/click.egg-info/SOURCES.txt",
+    "src/click.egg-info/dependency_links.txt",
+    "src/click.egg-info/requires.txt",
+    "src/click.egg-info/top_level.txt"
+  ]
+}

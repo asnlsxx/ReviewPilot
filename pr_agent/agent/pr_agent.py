@@ -453,6 +453,14 @@ class PRAgent:
             action, *raw_args = request
             args = raw_args
 
+        # A PR comment must never be able to select a local directory or an output file.
+        spec = COMMAND_SPECS.get(action.lstrip("/").lower())
+        if spec and spec.snapshot_only:
+            get_logger().error("Snapshot commands are only available through the local CLI.")
+            span.set_status(StatusCode.ERROR)
+            span.set_attribute("error.type", "snapshot_requires_local_cli")
+            return False
+
         # validate args
         is_valid, arg = CliArgs.validate_user_args(_validation_args(raw_args))
         if not is_valid:

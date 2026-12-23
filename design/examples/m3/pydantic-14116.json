@@ -1,0 +1,312 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "660b6a3895a74827839b4ceaf79b8f23",
+  "snapshot": {
+    "repo": "pydantic/pydantic",
+    "pr": 14116,
+    "base_sha": "2483fc1cda169e3ed3c8b10ffdd9f724b63247c7",
+    "head_sha": "e7dca19102e95100401d27aac47effe5730502d3",
+    "merge_base_sha": "119f893d097e9a7f2dfe6aa09273e42f9b78e652",
+    "metadata_sha256": "45e445cd5d0cbda8293b34e9e5eff475cc048daa49f987ef2c423121b5c5e1d0"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m3.0-dev",
+  "engine_source_sha256": "babc1fdd1a09bc43036b2083e4f07da8fec8f519438f96cebeb8d026a6c2e9c8",
+  "routing": {
+    "dispute": {
+      "policy": "auto",
+      "status": "not_needed",
+      "paths": [],
+      "evidence_ids": []
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 0,
+          "input_tokens": 1685,
+          "output_tokens": 122,
+          "elapsed_ms": 1405,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      }
+    ]
+  },
+  "compression": {
+    "representatives": {},
+    "reused": [],
+    "total_diff_bytes": 4165,
+    "repeated_diff_bytes_omitted": 0
+  },
+  "expected_files": 4,
+  "inventory": "complete",
+  "files": [
+    {
+      "path": "pydantic/main.py",
+      "change": "modified",
+      "added": 4,
+      "removed": 1,
+      "patch_sha256": "dbc4ce4c4e039efc0425a3f8b0aba5c4df5b18e866da66fb1f032e9efa3479f7",
+      "acquisition": "complete",
+      "old_blob": "e980018e409e00d14ff6bde85e9b1e8df129d9e2",
+      "new_blob": "08ebc7711442dba839a66437a5eecec6286383e1",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "修改模型深拷贝时共享的已复制对象记录，直接修复自引用模型复制后仍指向原对象的问题。"
+    },
+    {
+      "path": "pydantic/root_model.py",
+      "change": "modified",
+      "added": 3,
+      "removed": 0,
+      "patch_sha256": "07b050094690ae88822a36392060696a05953db488da528e6f11720cdd138c52",
+      "acquisition": "complete",
+      "old_blob": "3d44d3e60ea2a91eae4413015331dc82a5975165",
+      "new_blob": "c7aeba06d5b9b9d868f40a3ef10bac12b03c119b",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "根模型深拷贝同样登记新对象，确保自引用根模型复制后指向副本。"
+    },
+    {
+      "path": "tests/test_construction.py",
+      "change": "modified",
+      "added": 36,
+      "removed": 0,
+      "patch_sha256": "d6e1b5653d0028ee4aefbad2949136a3ab0936a6fd41626b10a84412760d562d",
+      "acquisition": "complete",
+      "old_blob": "15350a693812863832bdbdea4a0371cb692fa9f6",
+      "new_blob": "953da75ddc21726fee450904173b00a299a1171a",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增自引用和互相引用模型的深拷贝测试，验证本次修复行为。"
+    },
+    {
+      "path": "tests/test_root_model.py",
+      "change": "modified",
+      "added": 13,
+      "removed": 0,
+      "patch_sha256": "c3975312f9cfe12eb7845a5cc1be1d371884e5dbba57c96d87ee20462ecb98b9",
+      "acquisition": "complete",
+      "old_blob": "e3e8ff497dfa3cdf65600568dcd139fb82e17611",
+      "new_blob": "236c7a1d43811fbce74558d894328c791c101eac",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增根模型自引用深拷贝测试，覆盖根模型路径的修复。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "pydantic/main.py",
+        "pydantic/root_model.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "supporting",
+      "topic": "核对配套修改",
+      "paths": [
+        "tests/test_construction.py",
+        "tests/test_root_model.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [],
+  "evidence": [],
+  "warnings": [],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 1685,
+    "output_tokens": 122,
+    "elapsed_ms": 1672,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "alerts": [],
+  "readiness": "ready",
+  "review_summary": "共 4 个文件，折叠 0 个，建议抽样 0 个。模型未收到完整补丁的文件有 0 个。\n先看 `pydantic/main.py`。修改模型深拷贝时共享的已复制对象记录，直接修复自引用模型复制后仍指向原对象的问题。",
+  "draft": [],
+  "iteration": {
+    "repo": "pydantic/pydantic",
+    "pr": 14116,
+    "head_sha": "e7dca19102e95100401d27aac47effe5730502d3",
+    "run_id": "660b6a3895a74827839b4ceaf79b8f23",
+    "previous_head_sha": null,
+    "revision": 1,
+    "states": [
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "660b6a3895a74827839b4ceaf79b8f23",
+        "snapshot": {
+          "repo": "pydantic/pydantic",
+          "pr": 14116,
+          "base_sha": "2483fc1cda169e3ed3c8b10ffdd9f724b63247c7",
+          "head_sha": "e7dca19102e95100401d27aac47effe5730502d3",
+          "merge_base_sha": "119f893d097e9a7f2dfe6aa09273e42f9b78e652",
+          "metadata_sha256": "45e445cd5d0cbda8293b34e9e5eff475cc048daa49f987ef2c423121b5c5e1d0"
+        },
+        "path": "pydantic/main.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "e980018e409e00d14ff6bde85e9b1e8df129d9e2",
+          "new_blob": "08ebc7711442dba839a66437a5eecec6286383e1",
+          "patch_sha256": "dbc4ce4c4e039efc0425a3f8b0aba5c4df5b18e866da66fb1f032e9efa3479f7",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "660b6a3895a74827839b4ceaf79b8f23",
+        "snapshot": {
+          "repo": "pydantic/pydantic",
+          "pr": 14116,
+          "base_sha": "2483fc1cda169e3ed3c8b10ffdd9f724b63247c7",
+          "head_sha": "e7dca19102e95100401d27aac47effe5730502d3",
+          "merge_base_sha": "119f893d097e9a7f2dfe6aa09273e42f9b78e652",
+          "metadata_sha256": "45e445cd5d0cbda8293b34e9e5eff475cc048daa49f987ef2c423121b5c5e1d0"
+        },
+        "path": "pydantic/root_model.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "3d44d3e60ea2a91eae4413015331dc82a5975165",
+          "new_blob": "c7aeba06d5b9b9d868f40a3ef10bac12b03c119b",
+          "patch_sha256": "07b050094690ae88822a36392060696a05953db488da528e6f11720cdd138c52",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "660b6a3895a74827839b4ceaf79b8f23",
+        "snapshot": {
+          "repo": "pydantic/pydantic",
+          "pr": 14116,
+          "base_sha": "2483fc1cda169e3ed3c8b10ffdd9f724b63247c7",
+          "head_sha": "e7dca19102e95100401d27aac47effe5730502d3",
+          "merge_base_sha": "119f893d097e9a7f2dfe6aa09273e42f9b78e652",
+          "metadata_sha256": "45e445cd5d0cbda8293b34e9e5eff475cc048daa49f987ef2c423121b5c5e1d0"
+        },
+        "path": "tests/test_construction.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "15350a693812863832bdbdea4a0371cb692fa9f6",
+          "new_blob": "953da75ddc21726fee450904173b00a299a1171a",
+          "patch_sha256": "d6e1b5653d0028ee4aefbad2949136a3ab0936a6fd41626b10a84412760d562d",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "660b6a3895a74827839b4ceaf79b8f23",
+        "snapshot": {
+          "repo": "pydantic/pydantic",
+          "pr": 14116,
+          "base_sha": "2483fc1cda169e3ed3c8b10ffdd9f724b63247c7",
+          "head_sha": "e7dca19102e95100401d27aac47effe5730502d3",
+          "merge_base_sha": "119f893d097e9a7f2dfe6aa09273e42f9b78e652",
+          "metadata_sha256": "45e445cd5d0cbda8293b34e9e5eff475cc048daa49f987ef2c423121b5c5e1d0"
+        },
+        "path": "tests/test_root_model.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "e3e8ff497dfa3cdf65600568dcd139fb82e17611",
+          "new_blob": "236c7a1d43811fbce74558d894328c791c101eac",
+          "patch_sha256": "c3975312f9cfe12eb7845a5cc1be1d371884e5dbba57c96d87ee20462ecb98b9",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      }
+    ],
+    "changes": {
+      "added": [
+        "pydantic/main.py",
+        "pydantic/root_model.py",
+        "tests/test_construction.py",
+        "tests/test_root_model.py"
+      ],
+      "removed": [],
+      "modified": [],
+      "unchanged": [],
+      "stale": [],
+      "inherited": []
+    },
+    "requests": [],
+    "new_scope": []
+  },
+  "review_gate": "ready"
+}

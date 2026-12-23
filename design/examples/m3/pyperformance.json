@@ -1,0 +1,523 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "745c408c0d8243238aa5f12afd76f546",
+  "snapshot": {
+    "repo": "python/pyperformance",
+    "pr": 430,
+    "base_sha": "16c5a86fa478f33984e90a3f19b437b4b0a76a12",
+    "head_sha": "ae7370440a50131262ced99246cadbe1f473aaa9",
+    "merge_base_sha": "16c5a86fa478f33984e90a3f19b437b4b0a76a12",
+    "metadata_sha256": "8a3d96758118fe96cb752fc465163f1cd2ead6745bdb0ee0c71d15cfde7cb2fd"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m3.0-dev",
+  "engine_source_sha256": "babc1fdd1a09bc43036b2083e4f07da8fec8f519438f96cebeb8d026a6c2e9c8",
+  "routing": {
+    "dispute": {
+      "policy": "auto",
+      "status": "not_needed",
+      "paths": [],
+      "evidence_ids": []
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 0,
+          "input_tokens": 1539,
+          "output_tokens": 92,
+          "elapsed_ms": 1469,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 2,
+          "tool_calls": 3,
+          "input_tokens": 1747,
+          "output_tokens": 99,
+          "elapsed_ms": 1312,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      }
+    ]
+  },
+  "compression": {
+    "representatives": {},
+    "reused": [],
+    "total_diff_bytes": 1255,
+    "repeated_diff_bytes_omitted": 0
+  },
+  "expected_files": 3,
+  "inventory": "complete",
+  "files": [
+    {
+      "path": ".github/workflows/main.yml",
+      "change": "modified",
+      "added": 1,
+      "removed": 1,
+      "patch_sha256": "ccc391f25fe611a103cc37018fef5f1ab87901b7c1b7ff9d49c9e5ac2de17a49",
+      "acquisition": "complete",
+      "old_blob": "8535da4f6a0a1aca6146a470a2d08e24a7aab848",
+      "new_blob": "4e7f08cd6aa3798325d58614efc9bc7f6b9e11bf",
+      "role": "config",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "将主测试工作流中的检出动作升级到新版本，属于本次依赖升级的直接改动。"
+    },
+    {
+      "path": ".github/workflows/mypy.yml",
+      "change": "modified",
+      "added": 1,
+      "removed": 1,
+      "patch_sha256": "306d104e0855f54642ed8a170f6d3a75039abc7d93415c17cc8be6bbbbd92b9a",
+      "acquisition": "complete",
+      "old_blob": "61159e4e8bf251cc9c86b3d14b9a7e39e4ee09db",
+      "new_blob": "978986fcbee6639dd78fd34f93ff4e07e6a5b9c5",
+      "role": "config",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "将代码检查工作流中的检出动作升级到新版本，属于本次依赖升级的直接改动。"
+    },
+    {
+      "path": ".github/workflows/publish.yml",
+      "change": "modified",
+      "added": 1,
+      "removed": 1,
+      "patch_sha256": "fb386780786887bebf579624d993094c2380ef9203f6d9b76ffe8d8fe20714e6",
+      "acquisition": "complete",
+      "old_blob": "35106833043bf6c18c4613e1d316cb4d3dc643c2",
+      "new_blob": "aca5c94c483ef74ea2a7fe50a32554bbbee3f88a",
+      "role": "config",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "将发布工作流中的检出动作升级到新版本，属于本次依赖升级的直接改动。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "pattern-4970d038a403b561",
+      "topic": "优先检查核心修改 · 2 份增删行完全相同，1 份缩进不同。仅供对照，逐份亲审。",
+      "paths": [
+        ".github/workflows/main.yml",
+        ".github/workflows/mypy.yml",
+        ".github/workflows/publish.yml"
+      ],
+      "samples": [
+        ".github/workflows/main.yml"
+      ],
+      "exceptions": [
+        ".github/workflows/mypy.yml"
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "critical_config",
+      "paths": [
+        ".github/workflows/main.yml"
+      ],
+      "observation": "涉及关键配置，请核对具体变更及其与本次交付的关系。",
+      "priority": "check",
+      "request_evidence": true
+    },
+    {
+      "id": "s2",
+      "rule": "critical_config",
+      "paths": [
+        ".github/workflows/mypy.yml"
+      ],
+      "observation": "涉及关键配置，请核对具体变更及其与本次交付的关系。",
+      "priority": "check",
+      "request_evidence": true
+    },
+    {
+      "id": "s3",
+      "rule": "critical_config",
+      "paths": [
+        ".github/workflows/publish.yml"
+      ],
+      "observation": "涉及关键配置，请核对具体变更及其与本次交付的关系。",
+      "priority": "check",
+      "request_evidence": true
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "EvidenceRecord",
+      "schema_version": "1.0",
+      "id": "ev-s1",
+      "snapshot": {
+        "repo": "python/pyperformance",
+        "pr": 430,
+        "base_sha": "16c5a86fa478f33984e90a3f19b437b4b0a76a12",
+        "head_sha": "ae7370440a50131262ced99246cadbe1f473aaa9",
+        "merge_base_sha": "16c5a86fa478f33984e90a3f19b437b4b0a76a12",
+        "metadata_sha256": "8a3d96758118fe96cb752fc465163f1cd2ead6745bdb0ee0c71d15cfde7cb2fd"
+      },
+      "run_id": "745c408c0d8243238aa5f12afd76f546",
+      "source": "agent",
+      "signal_id": "s1",
+      "verdict": "supported",
+      "citations": [
+        {
+          "side": "head",
+          "path": ".github/workflows/main.yml",
+          "start_line": 55,
+          "end_line": 55,
+          "read_id": "r1",
+          "excerpt": "    - uses: actions/checkout@v5",
+          "commit_sha": "ae7370440a50131262ced99246cadbe1f473aaa9",
+          "blob_sha": "4e7f08cd6aa3798325d58614efc9bc7f6b9e11bf",
+          "verification": "exact_match"
+        }
+      ],
+      "claim": "指定配置行在本次补丁中新增或删除，且与对应提交的源文件一致。",
+      "stop_reason": "complete",
+      "rejected_count": 0,
+      "limits": {
+        "model_calls": 4,
+        "tool_calls": 5,
+        "input_tokens": 28000,
+        "output_tokens": 1600,
+        "elapsed_ms": 45000
+      },
+      "trace": [
+        {
+          "tool": "read_file",
+          "args": {
+            "side": "head",
+            "path": ".github/workflows/main.yml",
+            "start_line": 55,
+            "end_line": 55
+          },
+          "read_id": "r1",
+          "origin": "tool_call"
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "input_tokens": 1747,
+        "output_tokens": 99,
+        "elapsed_ms": 1312,
+        "metering": "reported"
+      }
+    },
+    {
+      "kind": "EvidenceRecord",
+      "schema_version": "1.0",
+      "id": "ev-s2",
+      "snapshot": {
+        "repo": "python/pyperformance",
+        "pr": 430,
+        "base_sha": "16c5a86fa478f33984e90a3f19b437b4b0a76a12",
+        "head_sha": "ae7370440a50131262ced99246cadbe1f473aaa9",
+        "merge_base_sha": "16c5a86fa478f33984e90a3f19b437b4b0a76a12",
+        "metadata_sha256": "8a3d96758118fe96cb752fc465163f1cd2ead6745bdb0ee0c71d15cfde7cb2fd"
+      },
+      "run_id": "745c408c0d8243238aa5f12afd76f546",
+      "source": "agent",
+      "signal_id": "s2",
+      "verdict": "supported",
+      "citations": [
+        {
+          "path": ".github/workflows/mypy.yml",
+          "side": "head",
+          "start_line": 17,
+          "end_line": 17,
+          "read_id": "r1",
+          "excerpt": "      - uses: actions/checkout@v5",
+          "commit_sha": "ae7370440a50131262ced99246cadbe1f473aaa9",
+          "blob_sha": "978986fcbee6639dd78fd34f93ff4e07e6a5b9c5",
+          "verification": "exact_match"
+        }
+      ],
+      "claim": "指定配置行在本次补丁中新增或删除，且与对应提交的源文件一致。",
+      "stop_reason": "complete",
+      "rejected_count": 0,
+      "limits": {
+        "model_calls": 4,
+        "tool_calls": 5,
+        "input_tokens": 28000,
+        "output_tokens": 1600,
+        "elapsed_ms": 45000
+      },
+      "trace": [
+        {
+          "tool": "read_file",
+          "origin": "verifier",
+          "args": {
+            "path": ".github/workflows/mypy.yml",
+            "side": "head",
+            "start_line": 17,
+            "end_line": 17
+          },
+          "read_id": "r1"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "tool_calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_ms": 0,
+        "metering": "not_run"
+      },
+      "batch_from": "ev-s1"
+    },
+    {
+      "kind": "EvidenceRecord",
+      "schema_version": "1.0",
+      "id": "ev-s3",
+      "snapshot": {
+        "repo": "python/pyperformance",
+        "pr": 430,
+        "base_sha": "16c5a86fa478f33984e90a3f19b437b4b0a76a12",
+        "head_sha": "ae7370440a50131262ced99246cadbe1f473aaa9",
+        "merge_base_sha": "16c5a86fa478f33984e90a3f19b437b4b0a76a12",
+        "metadata_sha256": "8a3d96758118fe96cb752fc465163f1cd2ead6745bdb0ee0c71d15cfde7cb2fd"
+      },
+      "run_id": "745c408c0d8243238aa5f12afd76f546",
+      "source": "agent",
+      "signal_id": "s3",
+      "verdict": "supported",
+      "citations": [
+        {
+          "path": ".github/workflows/publish.yml",
+          "side": "head",
+          "start_line": 18,
+          "end_line": 18,
+          "read_id": "r1",
+          "excerpt": "    - uses: actions/checkout@v5",
+          "commit_sha": "ae7370440a50131262ced99246cadbe1f473aaa9",
+          "blob_sha": "aca5c94c483ef74ea2a7fe50a32554bbbee3f88a",
+          "verification": "exact_match"
+        }
+      ],
+      "claim": "指定配置行在本次补丁中新增或删除，且与对应提交的源文件一致。",
+      "stop_reason": "complete",
+      "rejected_count": 0,
+      "limits": {
+        "model_calls": 4,
+        "tool_calls": 5,
+        "input_tokens": 28000,
+        "output_tokens": 1600,
+        "elapsed_ms": 45000
+      },
+      "trace": [
+        {
+          "tool": "read_file",
+          "origin": "verifier",
+          "args": {
+            "path": ".github/workflows/publish.yml",
+            "side": "head",
+            "start_line": 18,
+            "end_line": 18
+          },
+          "read_id": "r1"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "tool_calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_ms": 0,
+        "metering": "not_run"
+      },
+      "batch_from": "ev-s1"
+    }
+  ],
+  "warnings": [],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 3,
+    "tool_calls": 3,
+    "input_tokens": 3286,
+    "output_tokens": 191,
+    "elapsed_ms": 3016,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "alerts": [
+    {
+      "level": "check",
+      "code": "critical_config",
+      "message": "涉及关键配置，请核对具体变更及其与本次交付的关系。",
+      "paths": [
+        ".github/workflows/main.yml",
+        ".github/workflows/mypy.yml",
+        ".github/workflows/publish.yml"
+      ]
+    },
+    {
+      "level": "info",
+      "code": "pattern_exception",
+      "message": "与重复模式有差别，请逐份核对。",
+      "paths": [
+        ".github/workflows/mypy.yml"
+      ]
+    }
+  ],
+  "readiness": "needs_context",
+  "review_summary": "共 3 个文件，折叠 0 个，建议抽样 0 个。模型未收到完整补丁的文件有 0 个。\n先看 `.github/workflows/main.yml`。将主测试工作流中的检出动作升级到新版本，属于本次依赖升级的直接改动。\n优先检查核心修改 · 2 份增删行完全相同，1 份缩进不同。仅供对照，逐份亲审。代表文件为 `.github/workflows/main.yml`。\n以下文件与批量模式有差异，需单独审阅：`.github/workflows/mypy.yml`。",
+  "draft": [
+    {
+      "paths": [
+        ".github/workflows/main.yml",
+        ".github/workflows/mypy.yml",
+        ".github/workflows/publish.yml"
+      ],
+      "evidence_ids": [
+        "ev-s1",
+        "ev-s2",
+        "ev-s3"
+      ],
+      "text": "`.github/workflows/main.yml`（head ae737044，L55）、`.github/workflows/mypy.yml`（head ae737044，L17）、`.github/workflows/publish.yml`（head ae737044，L18）的变更行使用了 `actions/checkout@v5`。请确认运行环境兼容该版本，并附上受影响工作流的验证结果。"
+    }
+  ],
+  "iteration": {
+    "repo": "python/pyperformance",
+    "pr": 430,
+    "head_sha": "ae7370440a50131262ced99246cadbe1f473aaa9",
+    "run_id": "745c408c0d8243238aa5f12afd76f546",
+    "previous_head_sha": null,
+    "revision": 1,
+    "states": [
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "745c408c0d8243238aa5f12afd76f546",
+        "snapshot": {
+          "repo": "python/pyperformance",
+          "pr": 430,
+          "base_sha": "16c5a86fa478f33984e90a3f19b437b4b0a76a12",
+          "head_sha": "ae7370440a50131262ced99246cadbe1f473aaa9",
+          "merge_base_sha": "16c5a86fa478f33984e90a3f19b437b4b0a76a12",
+          "metadata_sha256": "8a3d96758118fe96cb752fc465163f1cd2ead6745bdb0ee0c71d15cfde7cb2fd"
+        },
+        "path": ".github/workflows/main.yml",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "8535da4f6a0a1aca6146a470a2d08e24a7aab848",
+          "new_blob": "4e7f08cd6aa3798325d58614efc9bc7f6b9e11bf",
+          "patch_sha256": "ccc391f25fe611a103cc37018fef5f1ab87901b7c1b7ff9d49c9e5ac2de17a49",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c",
+            "critical_config": "a97e0d00b18d76b5fcfa5a15766278879b69bac8456e70edcc5d9805060458f6"
+          }
+        },
+        "evidence_ids": [
+          "ev-s1"
+        ],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "745c408c0d8243238aa5f12afd76f546",
+        "snapshot": {
+          "repo": "python/pyperformance",
+          "pr": 430,
+          "base_sha": "16c5a86fa478f33984e90a3f19b437b4b0a76a12",
+          "head_sha": "ae7370440a50131262ced99246cadbe1f473aaa9",
+          "merge_base_sha": "16c5a86fa478f33984e90a3f19b437b4b0a76a12",
+          "metadata_sha256": "8a3d96758118fe96cb752fc465163f1cd2ead6745bdb0ee0c71d15cfde7cb2fd"
+        },
+        "path": ".github/workflows/mypy.yml",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "61159e4e8bf251cc9c86b3d14b9a7e39e4ee09db",
+          "new_blob": "978986fcbee6639dd78fd34f93ff4e07e6a5b9c5",
+          "patch_sha256": "306d104e0855f54642ed8a170f6d3a75039abc7d93415c17cc8be6bbbbd92b9a",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c",
+            "critical_config": "878a8d8a2d13974c5deabea72e2b99ce5bb41d02d1cb1d14b220088a92ca405d"
+          }
+        },
+        "evidence_ids": [
+          "ev-s2"
+        ],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "745c408c0d8243238aa5f12afd76f546",
+        "snapshot": {
+          "repo": "python/pyperformance",
+          "pr": 430,
+          "base_sha": "16c5a86fa478f33984e90a3f19b437b4b0a76a12",
+          "head_sha": "ae7370440a50131262ced99246cadbe1f473aaa9",
+          "merge_base_sha": "16c5a86fa478f33984e90a3f19b437b4b0a76a12",
+          "metadata_sha256": "8a3d96758118fe96cb752fc465163f1cd2ead6745bdb0ee0c71d15cfde7cb2fd"
+        },
+        "path": ".github/workflows/publish.yml",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "35106833043bf6c18c4613e1d316cb4d3dc643c2",
+          "new_blob": "aca5c94c483ef74ea2a7fe50a32554bbbee3f88a",
+          "patch_sha256": "fb386780786887bebf579624d993094c2380ef9203f6d9b76ffe8d8fe20714e6",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c",
+            "critical_config": "81438bd49d941b2941274fa6988ce7959de9901abdc2a71c408a9e1786dbacb4"
+          }
+        },
+        "evidence_ids": [
+          "ev-s3"
+        ],
+        "reason": "新文件待审。"
+      }
+    ],
+    "changes": {
+      "added": [
+        ".github/workflows/main.yml",
+        ".github/workflows/mypy.yml",
+        ".github/workflows/publish.yml"
+      ],
+      "removed": [],
+      "modified": [],
+      "unchanged": [],
+      "stale": [],
+      "inherited": []
+    },
+    "requests": [],
+    "new_scope": []
+  },
+  "review_gate": "needs_context"
+}

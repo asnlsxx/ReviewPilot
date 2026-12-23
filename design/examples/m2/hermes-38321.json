@@ -1,0 +1,250 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "912a934ba6e44d62aae639a9230f7520",
+  "snapshot": {
+    "repo": "NousResearch/hermes-agent",
+    "pr": 38321,
+    "base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+    "head_sha": "efccb700188240ee5fe69a861786f537146fdb9c",
+    "merge_base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+    "metadata_sha256": "8609c5740a83c7ace93692c3d206f1c91ad10902b44f64504ee57df7901be879"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m2.0-dev",
+  "engine_source_sha256": "472103cfd9834a8d53560698e2c1380cdf87683dbef08a33b2d8f9b24a1ffd2d",
+  "expected_files": 3,
+  "inventory": "complete",
+  "readiness": "needs_context",
+  "files": [
+    {
+      "path": ".codegraph/.gitignore",
+      "change": "added",
+      "added": 16,
+      "removed": 0,
+      "patch_sha256": "bce7b980bedf5d647a11ecd146bc4bc94dc4a6220362749c3ce854a3ecef19b2",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "9de0f16903244799c6529171c5a94c4db49d2945",
+      "role": "config",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "作者将其列为独立或附带改动，需确认是否一起交付。"
+    },
+    {
+      "path": "hermes",
+      "change": "modified",
+      "added": 11,
+      "removed": 0,
+      "patch_sha256": "4e6edba200af46287cd753a30d68a61ff8f14c096e458535597a83e2c10ee4e6",
+      "acquisition": "complete",
+      "old_blob": "3172ca91ca2bbb3d16f6fbc4000f387bf4f4610c",
+      "new_blob": "35ab676de59301f229206b1ebbeae5eab41c784b",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "这是本次主要修复，让仓库根目录启动脚本优先使用项目虚拟环境中的解释器，避免系统旧版本报错。"
+    },
+    {
+      "path": "web/package-lock.json",
+      "change": "added",
+      "added": 8866,
+      "removed": 0,
+      "patch_sha256": "7bd449c636bf705530759f7c5a3b964a2c77e62835b9cccd77566d71a7725a1d",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "c83fc6bf381b0b0b7cfe86cfb05c7c327a4c7f22",
+      "role": "lockfile",
+      "scope": "possibly_unrelated",
+      "method": "fold",
+      "model_input": "metadata_only",
+      "analysis": "succeeded",
+      "reason": "作者将其列为独立或附带改动，需确认是否一起交付。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "hermes"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "possibly_unrelated",
+      "topic": "确认是否单独交付",
+      "paths": [
+        ".codegraph/.gitignore",
+        "web/package-lock.json"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "no_explicit_issue",
+      "paths": [],
+      "observation": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s2",
+      "rule": "new_nested_lockfile",
+      "paths": [
+        "web/package-lock.json"
+      ],
+      "observation": "子目录新增 npm 锁文件，请确认独立管理依赖的必要性。",
+      "priority": "high",
+      "request_evidence": true
+    },
+    {
+      "id": "s3",
+      "rule": "no_test_file",
+      "paths": [],
+      "observation": "按路径未识别到测试文件新增行。无法据此判断既有测试或执行结果。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s4",
+      "rule": "multiple_roots",
+      "paths": [],
+      "observation": "改动分布在 3 个顶层位置，需区分目的与交付范围。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s5",
+      "rule": "independent_changes",
+      "paths": [
+        ".codegraph/.gitignore",
+        "web/package-lock.json"
+      ],
+      "observation": "描述提及多项独立改动，请确认是否需要分开交付。",
+      "priority": "check",
+      "request_evidence": false
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "EvidenceRecord",
+      "schema_version": "1.0",
+      "id": "ev-s2",
+      "snapshot": {
+        "repo": "NousResearch/hermes-agent",
+        "pr": 38321,
+        "base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+        "head_sha": "efccb700188240ee5fe69a861786f537146fdb9c",
+        "merge_base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+        "metadata_sha256": "8609c5740a83c7ace93692c3d206f1c91ad10902b44f64504ee57df7901be879"
+      },
+      "run_id": "912a934ba6e44d62aae639a9230f7520",
+      "source": "agent",
+      "signal_id": "s2",
+      "verdict": "supported",
+      "citations": [
+        {
+          "side": "base",
+          "path": "package.json",
+          "start_line": 6,
+          "end_line": 11,
+          "read_id": "r2",
+          "excerpt": "  \"workspaces\": [\n    \"apps/*\",\n    \"ui-tui\",\n    \"ui-tui/packages/*\",\n    \"web\"\n  ],",
+          "commit_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+          "blob_sha": "41bb08a41a2cd5d9caa4f7ef3e4fc83a1935ceb9",
+          "verification": "exact_match"
+        }
+      ],
+      "claim": "基准提交的根 package.json 将 web 显式列为 workspace。",
+      "stop_reason": "complete",
+      "rejected_count": 0,
+      "limits": {
+        "model_calls": 4,
+        "tool_calls": 5,
+        "input_tokens": 28000,
+        "output_tokens": 1600,
+        "elapsed_ms": 45000
+      },
+      "trace": [
+        {
+          "tool": "read_file",
+          "args": {
+            "side": "base",
+            "path": "package.json",
+            "start_line": 1,
+            "end_line": 16
+          },
+          "read_id": "r1",
+          "origin": "tool_call"
+        },
+        {
+          "tool": "read_file",
+          "args": {
+            "side": "base",
+            "path": "package.json",
+            "start_line": 6,
+            "end_line": 11
+          },
+          "read_id": "r2",
+          "origin": "verifier"
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "tool_calls": 2,
+        "input_tokens": 1824,
+        "output_tokens": 95,
+        "elapsed_ms": 1905,
+        "metering": "reported"
+      }
+    }
+  ],
+  "warnings": [
+    "web/package-lock.json: file API omitted patch, verified the raw diff against captured sources"
+  ],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 3,
+    "tool_calls": 2,
+    "input_tokens": 3171,
+    "output_tokens": 202,
+    "elapsed_ms": 3484,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "review_summary": "共 3 个文件，折叠 1 个，建议抽样 0 个。模型未收到完整补丁的文件有 1 个。\n先看 `hermes`。这是本次主要修复，让仓库根目录启动脚本优先使用项目虚拟环境中的解释器，避免系统旧版本报错。\n另有 2 个文件需确认交付范围，包括 `.codegraph/.gitignore`、`web/package-lock.json`。",
+  "draft": [
+    {
+      "paths": [
+        "web/package-lock.json"
+      ],
+      "evidence_ids": [
+        "ev-s2"
+      ],
+      "text": "这次新增了 `web/package-lock.json`。`package.json`（base ecac659d，L6–L11）已明确列出该子目录为 workspace。请说明子目录独立保留锁文件的原因，以及实际安装时使用哪个锁文件。若与主修复无关，能否单独提交？"
+    },
+    {
+      "paths": [
+        ".codegraph/.gitignore"
+      ],
+      "evidence_ids": [],
+      "text": "请说明 `.codegraph/.gitignore` 与本次主要修改是否需要一起交付，若可独立发布，建议拆分。"
+    }
+  ]
+}

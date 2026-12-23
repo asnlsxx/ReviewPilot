@@ -1,0 +1,240 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "1102971d001249d498fdd0a19a40a087",
+  "snapshot": {
+    "repo": "pydantic/pydantic",
+    "pr": 14261,
+    "base_sha": "6a210d0f191a5561e66df88d21837726bd853e03",
+    "head_sha": "7a4ea6cf2ca1b4f5411d806634e601ca5a43d358",
+    "merge_base_sha": "6a210d0f191a5561e66df88d21837726bd853e03",
+    "metadata_sha256": "93c16fd6eb1f7de43a93c3bc7ec829f998ec759191a340a2a960ba4f33e02de0"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m3.0-dev",
+  "engine_source_sha256": "babc1fdd1a09bc43036b2083e4f07da8fec8f519438f96cebeb8d026a6c2e9c8",
+  "routing": {
+    "dispute": {
+      "policy": "auto",
+      "status": "not_needed",
+      "paths": [],
+      "evidence_ids": []
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 0,
+          "input_tokens": 1184,
+          "output_tokens": 56,
+          "elapsed_ms": 1000,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      }
+    ]
+  },
+  "compression": {
+    "representatives": {},
+    "reused": [],
+    "total_diff_bytes": 1660,
+    "repeated_diff_bytes_omitted": 0
+  },
+  "expected_files": 2,
+  "inventory": "complete",
+  "files": [
+    {
+      "path": "pydantic/_internal/_repr.py",
+      "change": "modified",
+      "added": 8,
+      "removed": 1,
+      "patch_sha256": "df14a4523fe48b2611c6652932629744933af640ea0f541555360a4b5c609b92",
+      "acquisition": "complete",
+      "old_blob": "2f8166b09ec1477d754d6334cbbfdaa8f2359abf",
+      "new_blob": "3a04425cffc6060c85168993636270f28afea5db",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "修复类型展示中可调用对象参数被显示为列表的问题，直接对应标题目标。"
+    },
+    {
+      "path": "tests/test_utils.py",
+      "change": "modified",
+      "added": 3,
+      "removed": 0,
+      "patch_sha256": "3dbb4afe3c789f2916b7c9d1a7a2b09eeebffa8ed79b2f69883e1ea002e84823",
+      "acquisition": "complete",
+      "old_blob": "d6d4e2e7584876536c8141254cedc0af6eb78024",
+      "new_blob": "206483812669a7ca8cf97635ecf9c22b2c7f3eb0",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增可调用类型展示的测试用例，验证本次修复行为。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "pydantic/_internal/_repr.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "supporting",
+      "topic": "核对配套修改",
+      "paths": [
+        "tests/test_utils.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "no_explicit_issue",
+      "paths": [],
+      "observation": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "priority": "info",
+      "request_evidence": false
+    }
+  ],
+  "evidence": [],
+  "warnings": [],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 1184,
+    "output_tokens": 56,
+    "elapsed_ms": 1234,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "alerts": [
+    {
+      "level": "info",
+      "code": "no_explicit_issue",
+      "message": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "paths": []
+    }
+  ],
+  "readiness": "ready",
+  "review_summary": "共 2 个文件，折叠 0 个，建议抽样 0 个。模型未收到完整补丁的文件有 0 个。\n先看 `pydantic/_internal/_repr.py`。修复类型展示中可调用对象参数被显示为列表的问题，直接对应标题目标。",
+  "draft": [],
+  "iteration": {
+    "repo": "pydantic/pydantic",
+    "pr": 14261,
+    "head_sha": "7a4ea6cf2ca1b4f5411d806634e601ca5a43d358",
+    "run_id": "1102971d001249d498fdd0a19a40a087",
+    "previous_head_sha": null,
+    "revision": 1,
+    "states": [
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1102971d001249d498fdd0a19a40a087",
+        "snapshot": {
+          "repo": "pydantic/pydantic",
+          "pr": 14261,
+          "base_sha": "6a210d0f191a5561e66df88d21837726bd853e03",
+          "head_sha": "7a4ea6cf2ca1b4f5411d806634e601ca5a43d358",
+          "merge_base_sha": "6a210d0f191a5561e66df88d21837726bd853e03",
+          "metadata_sha256": "93c16fd6eb1f7de43a93c3bc7ec829f998ec759191a340a2a960ba4f33e02de0"
+        },
+        "path": "pydantic/_internal/_repr.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "2f8166b09ec1477d754d6334cbbfdaa8f2359abf",
+          "new_blob": "3a04425cffc6060c85168993636270f28afea5db",
+          "patch_sha256": "df14a4523fe48b2611c6652932629744933af640ea0f541555360a4b5c609b92",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1102971d001249d498fdd0a19a40a087",
+        "snapshot": {
+          "repo": "pydantic/pydantic",
+          "pr": 14261,
+          "base_sha": "6a210d0f191a5561e66df88d21837726bd853e03",
+          "head_sha": "7a4ea6cf2ca1b4f5411d806634e601ca5a43d358",
+          "merge_base_sha": "6a210d0f191a5561e66df88d21837726bd853e03",
+          "metadata_sha256": "93c16fd6eb1f7de43a93c3bc7ec829f998ec759191a340a2a960ba4f33e02de0"
+        },
+        "path": "tests/test_utils.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "d6d4e2e7584876536c8141254cedc0af6eb78024",
+          "new_blob": "206483812669a7ca8cf97635ecf9c22b2c7f3eb0",
+          "patch_sha256": "3dbb4afe3c789f2916b7c9d1a7a2b09eeebffa8ed79b2f69883e1ea002e84823",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      }
+    ],
+    "changes": {
+      "added": [
+        "pydantic/_internal/_repr.py",
+        "tests/test_utils.py"
+      ],
+      "removed": [],
+      "modified": [],
+      "unchanged": [],
+      "stale": [],
+      "inherited": []
+    },
+    "requests": [],
+    "new_scope": []
+  },
+  "review_gate": "ready"
+}

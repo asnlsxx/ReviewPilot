@@ -89,7 +89,9 @@ _NON_MARKDOWN_COMMANDS = [
 
 
 def test_output_command_matrix_covers_cli_commands():
-    assert set(_MARKDOWN_COMMANDS) | set(_NON_MARKDOWN_COMMANDS) == set(commands)
+    snapshot_only = {"review_plan"}
+    assert set(_MARKDOWN_COMMANDS) | set(_NON_MARKDOWN_COMMANDS) | snapshot_only == set(commands)
+    assert snapshot_only.isdisjoint(_MARKDOWN_COMMANDS + _NON_MARKDOWN_COMMANDS)
     assert set(_MARKDOWN_COMMANDS).isdisjoint(_NON_MARKDOWN_COMMANDS)
 
 

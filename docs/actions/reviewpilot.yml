@@ -1,0 +1,40 @@
+name: ReviewPilot
+on:
+  pull_request:
+    types: [opened, synchronize]
+    branches: [main]
+permissions: {}
+concurrency:
+  group: reviewpilot-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor == github.repository_owner &&
+      github.event.pull_request.user.login == github.repository_owner &&
+      github.triggering_actor == github.repository_owner
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Fetch the trusted engine, never the PR branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: asnlsxx/ReviewPilot
+          ref: ${{ vars.REVIEWPILOT_SHA }}
+          path: engine
+          persist-credentials: false
+      - name: Run the pinned engine
+        uses: ./engine
+        with:
+          engine-sha: ${{ vars.REVIEWPILOT_SHA }}
+          github-token: ${{ github.token }}
+          deepseek-api-key: ${{ secrets.DEEPSEEK_API_KEY }}
+          post-comment: 'true'
+          portable: 'false'
+          compare-full: 'false'

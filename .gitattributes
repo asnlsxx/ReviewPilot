@@ -1,0 +1,9 @@
+# File bytes form part of the engine fingerprint carried across review runs.
+pr_agent/reviewpilot/**/*.py text eol=lf
+pr_agent/commands/review_plan.py text eol=lf
+pr_agent/cli.py text eol=lf
+pr_agent/settings/reviewpilot_prompts.toml text eol=lf
+design/contracts/reviewpilot.v1.schema.json text eol=lf
+action.yaml text eol=lf
+scripts/reviewpilot_actions.py text eol=lf
+*.png binary

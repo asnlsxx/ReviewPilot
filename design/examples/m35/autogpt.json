@@ -1,0 +1,1158 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "1369de648da948f0ad4bd2055686d50d",
+  "snapshot": {
+    "repo": "Significant-Gravitas/AutoGPT",
+    "pr": 11582,
+    "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+    "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+    "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+    "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m3.5",
+  "engine_source_sha256": "2c5cfd11012c24f6074f2ff6812da7e6f486bb2276ea51195e85b540a277c6f6",
+  "routing": {
+    "dispute": {
+      "policy": "auto",
+      "status": "not_needed",
+      "paths": [],
+      "evidence_ids": []
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 6,
+          "tool_calls": 0,
+          "input_tokens": 22484,
+          "output_tokens": 610,
+          "elapsed_ms": 6500,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 2,
+          "tool_calls": 1,
+          "input_tokens": 1767,
+          "output_tokens": 104,
+          "elapsed_ms": 1000,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      }
+    ]
+  },
+  "compression": {
+    "representatives": {},
+    "reused": [],
+    "incremental": {
+      "mode": "initial",
+      "previous_head_sha": null,
+      "metadata_changed": false,
+      "intent": {
+        "title": "00a16b535773206b428ae6196bae5457442af3a4641a607fe6c7cca100c13339",
+        "lines": [
+          "ffcb28fa14b1980664dd",
+          "b1679e9054385ccf7344",
+          "b4f7a9d108014bee83cd",
+          "6f7f5bfc0b1d33bfb6b7",
+          "055998535df9ca7d54b7",
+          "8e845c1275bca14dddc4",
+          "8700cc2861b58abe8917",
+          "b0adef65440d9c141780",
+          "f92159622fa1ec7c44d4",
+          "d52c8dcacd635a7421b1",
+          "ee76394876e11a257ef1",
+          "d9d5046f346ef832fc3d",
+          "d165952fc6135cb19d6f",
+          "2ae8860a69e8976282f3",
+          "6a4c7b033c0fe97b1de0",
+          "a6bed832295311b44f54",
+          "047d546e8d70f9f0b2a2",
+          "34aea073f70683c4e1c0",
+          "6805d677166cebf265c8",
+          "b2141c25be38eb9ff7e7"
+        ],
+        "limited": false
+      },
+      "origins": {},
+      "invalidated": {},
+      "reused_diff_bytes": 0,
+      "changed_paths": [],
+      "submitted_files": [
+        "README.md",
+        "autogpt_platform/backend/backend/blocks/google/_drive.py",
+        "autogpt_platform/backend/backend/blocks/google/sheets.py",
+        "autogpt_platform/backend/backend/blocks/io.py",
+        "autogpt_platform/backend/backend/blocks/test/test_block.py",
+        "autogpt_platform/backend/backend/data/block.py",
+        "autogpt_platform/backend/backend/executor/manager.py",
+        "autogpt_platform/backend/backend/util/test.py",
+        "autogpt_platform/frontend/package.json",
+        "autogpt_platform/frontend/src/app/globals.css",
+        "autogpt_platform/frontend/src/components/__legacy__/ui/dialog.tsx",
+        "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/GoogleDrivePicker.tsx",
+        "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/GoogleDrivePickerInput.tsx",
+        "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/useGoogleDrivePicker.ts",
+        "autogpt_platform/frontend/src/components/molecules/Dialog/components/DialogWrap.tsx",
+        "autogpt_platform/frontend/src/lib/autogpt-server-api/types.ts",
+        "autogpt_platform/frontend/pnpm-lock.yaml"
+      ],
+      "pending_request_count": 0,
+      "context_truncated": false,
+      "fallback_reason": null
+    },
+    "total_diff_bytes": 103968,
+    "repeated_diff_bytes_omitted": 0
+  },
+  "expected_files": 17,
+  "inventory": "complete",
+  "files": [
+    {
+      "path": "README.md",
+      "change": "modified",
+      "added": 35,
+      "removed": 0,
+      "patch_sha256": "c2565d8eecfb5d80f7dac0b8b99e5ea37c4cd220a6a9472a59cbfb35ac342fc0",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "cd0e8e14f9c386715a894f1da278cef18d52290d",
+      "role": "docs",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增 AI Badgr 作为 OpenAI 兼容后端的说明与示例，直接对应本次文档目标。"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/blocks/google/_drive.py",
+      "change": "modified",
+      "added": 82,
+      "removed": 119,
+      "patch_sha256": "eba3168d9c2834b9a398732955dda71913794eb36a91ee7f152d88d7e1d4f67e",
+      "acquisition": "complete",
+      "old_blob": "3e3ecb2711a8444bbdc1e80cbc5bdf86812dcc61",
+      "new_blob": "cb2b52821c05f53e4d2a5add736d7104e5ecae22",
+      "role": "source",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "重构 Google Drive 文件字段与凭据传递，并删除下载辅助逻辑，与 AI Badgr 文档主题无关。"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/blocks/google/sheets.py",
+      "change": "modified",
+      "added": 142,
+      "removed": 68,
+      "patch_sha256": "2af59aa53d4e1d06365ce8e6096dcfa7e178a9ed4732c66feb67a7a06b27ec02",
+      "acquisition": "complete",
+      "old_blob": "e35749a72eecc9177aba191ecc2eed7a3e65febe",
+      "new_blob": "fac4e2d1aa51d428dd155a4193d9cbc1eeeac753",
+      "role": "source",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "partial_diff",
+      "analysis": "succeeded",
+      "reason": "改动的是 Google 表格块的凭据与文件选择逻辑，与标题所述新增 AI Badgr 兼容后端无关，需确认是否误入本批。"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/blocks/io.py",
+      "change": "modified",
+      "added": 116,
+      "removed": 0,
+      "patch_sha256": "48f0d67dc61ab16f5505287333f6322d882f02bd6c05afe096267da18ab2cfe6",
+      "acquisition": "complete",
+      "old_blob": "5a9e59ddb447e5ed881f11badffa38b421db1c05",
+      "new_blob": "07f09eb349988572cd97a9db59ec04f6b894c7e0",
+      "role": "source",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增的是 Google Drive 文件选择输入块，与标题所述的 AI Badgr 兼容后端无关。"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/blocks/test/test_block.py",
+      "change": "modified",
+      "added": 148,
+      "removed": 2,
+      "patch_sha256": "4923929c9efaaaf06bdd5d0516c2d170b8a4ec3e64cb40b38576730e4a2b2871",
+      "acquisition": "complete",
+      "old_blob": "2c5313b7ab678bb10f5327cb237db106e3fac839",
+      "new_blob": "7a1fdbcc7329d95341a7535fd678edcb1ace445f",
+      "role": "test",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "测试的是自动凭据字段重名校验，与 AI Badgr 文档改动无直接关系。"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/data/block.py",
+      "change": "modified",
+      "added": 51,
+      "removed": 4,
+      "patch_sha256": "f87efa74571c0906df2666d2e82be0bf146e6216f68742c27ebde12660ed742f",
+      "acquisition": "complete",
+      "old_blob": "762e9b37ef536b43361fdd4b7a2c9d870660e072",
+      "new_blob": "315d63bd8fb13b30c33f913a62f00aa5a824a6b1",
+      "role": "source",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "改动的是自动生成凭据字段的发现与校验逻辑，与标题所述 AI Badgr 文档说明无直接关系。"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/executor/manager.py",
+      "change": "modified",
+      "added": 53,
+      "removed": 10,
+      "patch_sha256": "205765e1d8d7bcb015d0b7b8fdc0e1d730a4066abdd0f01bfc9a2ef9e07e2b5c",
+      "acquisition": "complete",
+      "old_blob": "bfec94176d97b3006993796ce615291809abd02c",
+      "new_blob": "ee875bbf55fa0d92b56e5079ac51ebcc525ed793",
+      "role": "source",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "改动的是执行节点时获取和释放多个凭据锁，属于 Google Drive 等自动凭据流程，与 AI Badgr 后端无关。"
+    },
+    {
+      "path": "autogpt_platform/backend/backend/util/test.py",
+      "change": "modified",
+      "added": 14,
+      "removed": 0,
+      "patch_sha256": "f907a8c3afc600f12c20dbd106350c1da30003e23fbeaffcde61b6528aa37c24",
+      "acquisition": "complete",
+      "old_blob": "dda62e7f9fc960ede7df1d304c4afb35c99fd6f9",
+      "new_blob": "95ea9554ed730df42af32b4a959fff816f2465a1",
+      "role": "source",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "测试工具新增自动凭据字段的模拟处理，服务于凭据流程而非 AI Badgr 文档功能。"
+    },
+    {
+      "path": "autogpt_platform/frontend/package.json",
+      "change": "modified",
+      "added": 1,
+      "removed": 1,
+      "patch_sha256": "2231877dc2a960e8a03a3da89cea3f918398007de977988f8007433b5555d277",
+      "acquisition": "complete",
+      "old_blob": "29a28059a6661eb7518376e30035b43cbb6d3197",
+      "new_blob": "7107b2a5744bb34721c6eccdeb3668e36036c83d",
+      "role": "config",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "确认是否单独交付。"
+    },
+    {
+      "path": "autogpt_platform/frontend/pnpm-lock.yaml",
+      "change": "modified",
+      "added": 63,
+      "removed": 63,
+      "patch_sha256": "41f50d5f61eb0487a6ec16722c7c212c5d0e9fdd06f93e6fbb5f93dd09741482",
+      "acquisition": "complete",
+      "old_blob": "406fcb212f9882904088378ee9384da8ece04591",
+      "new_blob": "9b1e0801fd8855971bf75c1342d91f82eb64e37e",
+      "role": "lockfile",
+      "scope": "unknown",
+      "method": "fold",
+      "model_input": "metadata_only",
+      "analysis": "succeeded",
+      "reason": "待确认范围。仅按元数据判断。"
+    },
+    {
+      "path": "autogpt_platform/frontend/src/app/globals.css",
+      "change": "modified",
+      "added": 13,
+      "removed": 0,
+      "patch_sha256": "e44b84b5bdfd2a422e074f2ea806f4919571e9112685d5f039cfffb256850da7",
+      "acquisition": "complete",
+      "old_blob": "f969c9db793e340f69eaf83cf5a630da22f74057",
+      "new_blob": "1f782f753bc05912b35aa937f24031ec77a306b8",
+      "role": "source",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增 Google Drive 选择器的层级与点击样式，与 AI Badgr 后端说明无关。"
+    },
+    {
+      "path": "autogpt_platform/frontend/src/components/__legacy__/ui/dialog.tsx",
+      "change": "modified",
+      "added": 61,
+      "removed": 19,
+      "patch_sha256": "6508dc92c4f3ce1a839c0625a6a3c8de32a8984b45eb268273ed91c385590ee4",
+      "acquisition": "complete",
+      "old_blob": "2aa089315bc4be9470bfb9e810b4aac08b5e4908",
+      "new_blob": "4ce998b6f67595487b432a4cbdae887b21f366c6",
+      "role": "source",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "改动通用对话框在外部选择器打开时阻止关闭，与新增 AI Badgr 后端无关。"
+    },
+    {
+      "path": "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/GoogleDrivePicker.tsx",
+      "change": "modified",
+      "added": 6,
+      "removed": 1,
+      "patch_sha256": "b9c5f8bc4cdbb2369173d7a345db454a3436dc5489cebcb93731767af3793172",
+      "acquisition": "complete",
+      "old_blob": "0500d0854969437dc7d23223cc53d07860dc0923",
+      "new_blob": "eaa44a945232a19eaa8eae0f6a6e8ed8ce24eaa3",
+      "role": "source",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "仅调整 Google Drive 选择器的类型导出，与 AI Badgr 文档主题无关。"
+    },
+    {
+      "path": "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/GoogleDrivePickerInput.tsx",
+      "change": "modified",
+      "added": 23,
+      "removed": 10,
+      "patch_sha256": "8014e7108401304ded7f81c66947d9f2f8b16aa2daba3b09ae0098ff6a02123b",
+      "acquisition": "complete",
+      "old_blob": "a1accbada51cdafb63262fd5071f085c71f922ce",
+      "new_blob": "1db9809de23a2de6e405cb5566b6eae54f351188",
+      "role": "source",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "为 Google Drive 选择结果附加凭据标识，属于另一项功能。"
+    },
+    {
+      "path": "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/useGoogleDrivePicker.ts",
+      "change": "modified",
+      "added": 61,
+      "removed": 3,
+      "patch_sha256": "ea3e8506a881885c2e9f5dda23e6c807c35484f72a0fa29cd5b32110e1d7868b",
+      "acquisition": "complete",
+      "old_blob": "323cd6d9d6cbe1470858995ac7dceae49e3aa4e5",
+      "new_blob": "66386882c646408333f1b2367e10cb674d8856f8",
+      "role": "source",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "修改 Google Drive 选择器的凭据校验和弹窗标记逻辑，与 AI Badgr 后端无关。"
+    },
+    {
+      "path": "autogpt_platform/frontend/src/components/molecules/Dialog/components/DialogWrap.tsx",
+      "change": "modified",
+      "added": 39,
+      "removed": 3,
+      "patch_sha256": "ec72e184db72c0b36fea1973d903741b67f37ab9f6ea7a20bf6f71d45dd800cd",
+      "acquisition": "complete",
+      "old_blob": "378aaa9f0891496d1d4cbb2958b057c40132fea0",
+      "new_blob": "ae4dc8e06589bdc5c8dd6dd48aaee56be0ac7448",
+      "role": "source",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "改动的是弹窗在外部选择器打开时避免关闭的交互逻辑，与新增 AI Badgr 后端文档无关。"
+    },
+    {
+      "path": "autogpt_platform/frontend/src/lib/autogpt-server-api/types.ts",
+      "change": "modified",
+      "added": 10,
+      "removed": 0,
+      "patch_sha256": "021e16c06b22100a59eb4b6e45ff4a079b53f9e5a05b43ab7959b171bf0ccc79",
+      "acquisition": "complete",
+      "old_blob": "aa657ff4a714df3fdfb624f3584421e39a2380b3",
+      "new_blob": "43e491636e32ba27818ca4f864c02ebd18452553",
+      "role": "source",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增的是 Google Drive 选择器的自动凭据配置类型，与 OpenAI 兼容后端说明无关。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "README.md"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "possibly_unrelated",
+      "topic": "确认是否单独交付",
+      "paths": [
+        "autogpt_platform/backend/backend/blocks/google/_drive.py",
+        "autogpt_platform/backend/backend/blocks/google/sheets.py",
+        "autogpt_platform/backend/backend/blocks/io.py",
+        "autogpt_platform/backend/backend/blocks/test/test_block.py",
+        "autogpt_platform/backend/backend/data/block.py",
+        "autogpt_platform/backend/backend/executor/manager.py",
+        "autogpt_platform/backend/backend/util/test.py",
+        "autogpt_platform/frontend/package.json",
+        "autogpt_platform/frontend/src/app/globals.css",
+        "autogpt_platform/frontend/src/components/__legacy__/ui/dialog.tsx",
+        "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/GoogleDrivePicker.tsx",
+        "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/GoogleDrivePickerInput.tsx",
+        "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/useGoogleDrivePicker.ts",
+        "autogpt_platform/frontend/src/components/molecules/Dialog/components/DialogWrap.tsx",
+        "autogpt_platform/frontend/src/lib/autogpt-server-api/types.ts"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "unknown",
+      "topic": "待确认范围",
+      "paths": [
+        "autogpt_platform/frontend/pnpm-lock.yaml"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "no_explicit_issue",
+      "paths": [],
+      "observation": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s2",
+      "rule": "critical_config",
+      "paths": [
+        "autogpt_platform/frontend/package.json"
+      ],
+      "observation": "涉及关键配置，请核对具体变更及其与本次交付的关系。",
+      "priority": "check",
+      "request_evidence": true
+    },
+    {
+      "id": "s3",
+      "rule": "sensitive_path",
+      "paths": [
+        "autogpt_platform/frontend/pnpm-lock.yaml"
+      ],
+      "observation": "命中仓库敏感路径规则，请确认修改目的。",
+      "priority": "check",
+      "request_evidence": false
+    },
+    {
+      "id": "s4",
+      "rule": "docs_contract",
+      "paths": [
+        "autogpt_platform/backend/backend/blocks/google/_drive.py",
+        "autogpt_platform/backend/backend/blocks/google/sheets.py",
+        "autogpt_platform/backend/backend/blocks/io.py",
+        "autogpt_platform/backend/backend/data/block.py",
+        "autogpt_platform/frontend/src/components/__legacy__/ui/dialog.tsx",
+        "autogpt_platform/frontend/src/components/molecules/Dialog/components/DialogWrap.tsx"
+      ],
+      "observation": "正文明确承诺只改文档，但补丁涉及生产代码的函数或类型定义。",
+      "priority": "high",
+      "request_evidence": false
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "EvidenceRecord",
+      "schema_version": "1.0",
+      "id": "ev-s2",
+      "snapshot": {
+        "repo": "Significant-Gravitas/AutoGPT",
+        "pr": 11582,
+        "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+        "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+        "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+        "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+      },
+      "run_id": "1369de648da948f0ad4bd2055686d50d",
+      "source": "agent",
+      "signal_id": "s2",
+      "verdict": "supported",
+      "citations": [
+        {
+          "side": "head",
+          "path": "autogpt_platform/frontend/package.json",
+          "start_line": 84,
+          "end_line": 84,
+          "read_id": "r1",
+          "excerpt": "    \"next\": \"15.4.8\",",
+          "commit_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "blob_sha": "7107b2a5744bb34721c6eccdeb3668e36036c83d",
+          "verification": "exact_match"
+        }
+      ],
+      "claim": "指定配置行在本次补丁中新增或删除，且与对应提交的源文件一致。",
+      "stop_reason": "complete",
+      "rejected_count": 0,
+      "limits": {
+        "model_calls": 4,
+        "tool_calls": 5,
+        "input_tokens": 28000,
+        "output_tokens": 1600,
+        "elapsed_ms": 45000
+      },
+      "trace": [
+        {
+          "tool": "read_file",
+          "args": {
+            "side": "head",
+            "path": "autogpt_platform/frontend/package.json",
+            "start_line": 84,
+            "end_line": 84
+          },
+          "read_id": "r1",
+          "origin": "tool_call"
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "input_tokens": 1767,
+        "output_tokens": 104,
+        "elapsed_ms": 1000,
+        "metering": "reported"
+      }
+    }
+  ],
+  "warnings": [
+    "存在未送入模型或仅送入部分变更的文件。"
+  ],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 8,
+    "tool_calls": 1,
+    "input_tokens": 24251,
+    "output_tokens": 714,
+    "elapsed_ms": 7594,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "alerts": [
+    {
+      "level": "info",
+      "code": "no_explicit_issue",
+      "message": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "paths": []
+    },
+    {
+      "level": "check",
+      "code": "critical_config",
+      "message": "涉及关键配置，请核对具体变更及其与本次交付的关系。",
+      "paths": [
+        "autogpt_platform/frontend/package.json"
+      ]
+    },
+    {
+      "level": "check",
+      "code": "sensitive_path",
+      "message": "命中仓库敏感路径规则，请确认修改目的。",
+      "paths": [
+        "autogpt_platform/frontend/pnpm-lock.yaml"
+      ]
+    },
+    {
+      "level": "blocker",
+      "code": "docs_contract",
+      "message": "正文明确承诺只改文档，但补丁涉及生产代码的函数或类型定义。",
+      "paths": [
+        "autogpt_platform/backend/backend/blocks/google/_drive.py",
+        "autogpt_platform/backend/backend/blocks/google/sheets.py",
+        "autogpt_platform/backend/backend/blocks/io.py",
+        "autogpt_platform/backend/backend/data/block.py",
+        "autogpt_platform/frontend/src/components/__legacy__/ui/dialog.tsx",
+        "autogpt_platform/frontend/src/components/molecules/Dialog/components/DialogWrap.tsx"
+      ]
+    },
+    {
+      "level": "check",
+      "code": "scope_review",
+      "message": "请确认这些文件与本次范围的关系。",
+      "paths": [
+        "autogpt_platform/backend/backend/blocks/google/_drive.py",
+        "autogpt_platform/backend/backend/blocks/google/sheets.py",
+        "autogpt_platform/backend/backend/blocks/io.py",
+        "autogpt_platform/backend/backend/blocks/test/test_block.py",
+        "autogpt_platform/backend/backend/data/block.py",
+        "autogpt_platform/backend/backend/executor/manager.py",
+        "autogpt_platform/backend/backend/util/test.py",
+        "autogpt_platform/frontend/package.json",
+        "autogpt_platform/frontend/src/app/globals.css",
+        "autogpt_platform/frontend/src/components/__legacy__/ui/dialog.tsx",
+        "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/GoogleDrivePicker.tsx",
+        "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/GoogleDrivePickerInput.tsx",
+        "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/useGoogleDrivePicker.ts",
+        "autogpt_platform/frontend/src/components/molecules/Dialog/components/DialogWrap.tsx",
+        "autogpt_platform/frontend/src/lib/autogpt-server-api/types.ts"
+      ]
+    },
+    {
+      "level": "check",
+      "code": "limited_coverage",
+      "message": "存在未读、截断或分析失败的必读项。",
+      "paths": [
+        "autogpt_platform/backend/backend/blocks/google/sheets.py"
+      ]
+    }
+  ],
+  "readiness": "rework",
+  "review_summary": "共 17 个文件，折叠 1 个，建议抽样 0 个。模型未收到完整补丁的文件有 2 个。\n先看 `README.md`。新增 AI Badgr 作为 OpenAI 兼容后端的说明与示例，直接对应本次文档目标。\n另有 15 个文件需确认交付范围，包括 `autogpt_platform/backend/backend/blocks/google/_drive.py`、`autogpt_platform/backend/backend/blocks/google/sheets.py`、`autogpt_platform/backend/backend/blocks/io.py`。",
+  "draft": [
+    {
+      "paths": [
+        "autogpt_platform/backend/backend/blocks/google/_drive.py",
+        "autogpt_platform/backend/backend/blocks/google/sheets.py",
+        "autogpt_platform/backend/backend/blocks/io.py",
+        "autogpt_platform/backend/backend/data/block.py",
+        "autogpt_platform/frontend/src/components/__legacy__/ui/dialog.tsx",
+        "autogpt_platform/frontend/src/components/molecules/Dialog/components/DialogWrap.tsx"
+      ],
+      "evidence_ids": [],
+      "text": "请核对 `autogpt_platform/backend/backend/blocks/google/_drive.py`、`autogpt_platform/backend/backend/blocks/google/sheets.py`、`autogpt_platform/backend/backend/blocks/io.py`、`autogpt_platform/backend/backend/data/block.py`。正文明确承诺只改文档，但补丁涉及生产代码的函数或类型定义。"
+    },
+    {
+      "paths": [
+        "autogpt_platform/frontend/package.json"
+      ],
+      "evidence_ids": [
+        "ev-s2"
+      ],
+      "text": "`autogpt_platform/frontend/package.json` 涉及关键配置。已核对补丁和 `autogpt_platform/frontend/package.json`（head 4f8cabb4，L84） 的原文。请说明这项变更与本次目标的关系，以及如何验证其影响。"
+    },
+    {
+      "paths": [
+        "autogpt_platform/backend/backend/blocks/test/test_block.py",
+        "autogpt_platform/backend/backend/executor/manager.py",
+        "autogpt_platform/backend/backend/util/test.py",
+        "autogpt_platform/frontend/package.json"
+      ],
+      "evidence_ids": [],
+      "text": "请说明 `autogpt_platform/backend/backend/blocks/test/test_block.py`、`autogpt_platform/backend/backend/executor/manager.py`、`autogpt_platform/backend/backend/util/test.py`、`autogpt_platform/frontend/package.json` 与本次主要修改是否需要一起交付，若可独立发布，建议拆分。"
+    }
+  ],
+  "iteration": {
+    "repo": "Significant-Gravitas/AutoGPT",
+    "pr": 11582,
+    "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+    "run_id": "1369de648da948f0ad4bd2055686d50d",
+    "previous_head_sha": null,
+    "revision": 1,
+    "states": [
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "README.md",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "cd0e8e14f9c386715a894f1da278cef18d52290d",
+          "patch_sha256": "c2565d8eecfb5d80f7dac0b8b99e5ea37c4cd220a6a9472a59cbfb35ac342fc0",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/backend/backend/blocks/google/_drive.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "3e3ecb2711a8444bbdc1e80cbc5bdf86812dcc61",
+          "new_blob": "cb2b52821c05f53e4d2a5add736d7104e5ecae22",
+          "patch_sha256": "eba3168d9c2834b9a398732955dda71913794eb36a91ee7f152d88d7e1d4f67e",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/backend/backend/blocks/google/sheets.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "e35749a72eecc9177aba191ecc2eed7a3e65febe",
+          "new_blob": "fac4e2d1aa51d428dd155a4193d9cbc1eeeac753",
+          "patch_sha256": "2af59aa53d4e1d06365ce8e6096dcfa7e178a9ed4732c66feb67a7a06b27ec02",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/backend/backend/blocks/io.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "5a9e59ddb447e5ed881f11badffa38b421db1c05",
+          "new_blob": "07f09eb349988572cd97a9db59ec04f6b894c7e0",
+          "patch_sha256": "48f0d67dc61ab16f5505287333f6322d882f02bd6c05afe096267da18ab2cfe6",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/backend/backend/blocks/test/test_block.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "2c5313b7ab678bb10f5327cb237db106e3fac839",
+          "new_blob": "7a1fdbcc7329d95341a7535fd678edcb1ace445f",
+          "patch_sha256": "4923929c9efaaaf06bdd5d0516c2d170b8a4ec3e64cb40b38576730e4a2b2871",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/backend/backend/data/block.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "762e9b37ef536b43361fdd4b7a2c9d870660e072",
+          "new_blob": "315d63bd8fb13b30c33f913a62f00aa5a824a6b1",
+          "patch_sha256": "f87efa74571c0906df2666d2e82be0bf146e6216f68742c27ebde12660ed742f",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/backend/backend/executor/manager.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "bfec94176d97b3006993796ce615291809abd02c",
+          "new_blob": "ee875bbf55fa0d92b56e5079ac51ebcc525ed793",
+          "patch_sha256": "205765e1d8d7bcb015d0b7b8fdc0e1d730a4066abdd0f01bfc9a2ef9e07e2b5c",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/backend/backend/util/test.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "dda62e7f9fc960ede7df1d304c4afb35c99fd6f9",
+          "new_blob": "95ea9554ed730df42af32b4a959fff816f2465a1",
+          "patch_sha256": "f907a8c3afc600f12c20dbd106350c1da30003e23fbeaffcde61b6528aa37c24",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/frontend/package.json",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "29a28059a6661eb7518376e30035b43cbb6d3197",
+          "new_blob": "7107b2a5744bb34721c6eccdeb3668e36036c83d",
+          "patch_sha256": "2231877dc2a960e8a03a3da89cea3f918398007de977988f8007433b5555d277",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7",
+            "critical_config": "82a7553ad819b070531bdd3abcf36762ba6a8845828221fe8de7d07e6d36a707"
+          }
+        },
+        "evidence_ids": [
+          "ev-s2"
+        ],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/frontend/pnpm-lock.yaml",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "406fcb212f9882904088378ee9384da8ece04591",
+          "new_blob": "9b1e0801fd8855971bf75c1342d91f82eb64e37e",
+          "patch_sha256": "41f50d5f61eb0487a6ec16722c7c212c5d0e9fdd06f93e6fbb5f93dd09741482",
+          "dependencies": {
+            "scope": "eb8bf0d80db323992f6b634aab492b1e6d9e96a8e87a511c2a0db75ab929452c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/frontend/src/app/globals.css",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "f969c9db793e340f69eaf83cf5a630da22f74057",
+          "new_blob": "1f782f753bc05912b35aa937f24031ec77a306b8",
+          "patch_sha256": "e44b84b5bdfd2a422e074f2ea806f4919571e9112685d5f039cfffb256850da7",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/frontend/src/components/__legacy__/ui/dialog.tsx",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "2aa089315bc4be9470bfb9e810b4aac08b5e4908",
+          "new_blob": "4ce998b6f67595487b432a4cbdae887b21f366c6",
+          "patch_sha256": "6508dc92c4f3ce1a839c0625a6a3c8de32a8984b45eb268273ed91c385590ee4",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/GoogleDrivePicker.tsx",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "0500d0854969437dc7d23223cc53d07860dc0923",
+          "new_blob": "eaa44a945232a19eaa8eae0f6a6e8ed8ce24eaa3",
+          "patch_sha256": "b9c5f8bc4cdbb2369173d7a345db454a3436dc5489cebcb93731767af3793172",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/GoogleDrivePickerInput.tsx",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "a1accbada51cdafb63262fd5071f085c71f922ce",
+          "new_blob": "1db9809de23a2de6e405cb5566b6eae54f351188",
+          "patch_sha256": "8014e7108401304ded7f81c66947d9f2f8b16aa2daba3b09ae0098ff6a02123b",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/useGoogleDrivePicker.ts",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "323cd6d9d6cbe1470858995ac7dceae49e3aa4e5",
+          "new_blob": "66386882c646408333f1b2367e10cb674d8856f8",
+          "patch_sha256": "ea3e8506a881885c2e9f5dda23e6c807c35484f72a0fa29cd5b32110e1d7868b",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/frontend/src/components/molecules/Dialog/components/DialogWrap.tsx",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "378aaa9f0891496d1d4cbb2958b057c40132fea0",
+          "new_blob": "ae4dc8e06589bdc5c8dd6dd48aaee56be0ac7448",
+          "patch_sha256": "ec72e184db72c0b36fea1973d903741b67f37ab9f6ea7a20bf6f71d45dd800cd",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1369de648da948f0ad4bd2055686d50d",
+        "snapshot": {
+          "repo": "Significant-Gravitas/AutoGPT",
+          "pr": 11582,
+          "base_sha": "c1e21d07e6815470a44742b9615784421bc1f65b",
+          "head_sha": "4f8cabb44860aa5dc125b33523f0ffe1a540d764",
+          "merge_base_sha": "233ff40a24dd90952e6f0eb34ef714d40579eabf",
+          "metadata_sha256": "b3a958939cba723d31c124b1748480ebcbb45c6b8511668dfb37fe4d309d6b24"
+        },
+        "path": "autogpt_platform/frontend/src/lib/autogpt-server-api/types.ts",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "aa657ff4a714df3fdfb624f3584421e39a2380b3",
+          "new_blob": "43e491636e32ba27818ca4f864c02ebd18452553",
+          "patch_sha256": "021e16c06b22100a59eb4b6e45ff4a079b53f9e5a05b43ab7959b171bf0ccc79",
+          "dependencies": {
+            "scope": "7c19e96637b4b925ec59054c09cb0305ed11baf9531a89f2f3efcfec38905bb7"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      }
+    ],
+    "changes": {
+      "added": [
+        "README.md",
+        "autogpt_platform/backend/backend/blocks/google/_drive.py",
+        "autogpt_platform/backend/backend/blocks/google/sheets.py",
+        "autogpt_platform/backend/backend/blocks/io.py",
+        "autogpt_platform/backend/backend/blocks/test/test_block.py",
+        "autogpt_platform/backend/backend/data/block.py",
+        "autogpt_platform/backend/backend/executor/manager.py",
+        "autogpt_platform/backend/backend/util/test.py",
+        "autogpt_platform/frontend/package.json",
+        "autogpt_platform/frontend/pnpm-lock.yaml",
+        "autogpt_platform/frontend/src/app/globals.css",
+        "autogpt_platform/frontend/src/components/__legacy__/ui/dialog.tsx",
+        "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/GoogleDrivePicker.tsx",
+        "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/GoogleDrivePickerInput.tsx",
+        "autogpt_platform/frontend/src/components/contextual/GoogleDrivePicker/useGoogleDrivePicker.ts",
+        "autogpt_platform/frontend/src/components/molecules/Dialog/components/DialogWrap.tsx",
+        "autogpt_platform/frontend/src/lib/autogpt-server-api/types.ts"
+      ],
+      "removed": [],
+      "modified": [],
+      "unchanged": [],
+      "stale": [],
+      "inherited": []
+    },
+    "requests": [],
+    "new_scope": []
+  },
+  "review_gate": "rework"
+}

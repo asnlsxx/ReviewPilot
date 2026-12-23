@@ -1,0 +1,14 @@
+{
+  "head_sha": "2e73fde23fa64b590ae842a2ca8c205eac885b5a",
+  "expected_revision": 0,
+  "states": [
+    {
+      "path": "django/middleware/csp.py",
+      "status": "reviewed"
+    },
+    {
+      "path": "tests/middleware/test_csp.py",
+      "status": "reviewed"
+    }
+  ]
+}

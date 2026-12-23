@@ -1,0 +1,19 @@
+{
+  "head_sha": "842f1e168478d3bae7b46ca7b7623f446b115900",
+  "expected_revision": 0,
+  "states": [
+    {
+      "path": "src/poetry/publishing/uploader.py",
+      "status": "reviewed"
+    }
+  ],
+  "requests": [
+    {
+      "id": "retry-only-once",
+      "kind": "add_test",
+      "path": "tests/publishing/test_uploader.py",
+      "test_path": "tests/publishing/test_uploader.py",
+      "contains": "assert len(http.calls) == 3"
+    }
+  ]
+}

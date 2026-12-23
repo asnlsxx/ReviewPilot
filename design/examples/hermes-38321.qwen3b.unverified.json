@@ -1,0 +1,207 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "6faab51b578b42e899007d9a49f77abd",
+  "snapshot": {
+    "repo": "NousResearch/hermes-agent",
+    "pr": 38321,
+    "base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+    "head_sha": "efccb700188240ee5fe69a861786f537146fdb9c",
+    "merge_base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+    "metadata_sha256": "8609c5740a83c7ace93692c3d206f1c91ad10902b44f64504ee57df7901be879"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m1.0-dev",
+  "expected_files": 3,
+  "inventory": "complete",
+  "readiness": "needs_context",
+  "files": [
+    {
+      "path": ".codegraph/.gitignore",
+      "change": "added",
+      "added": 16,
+      "removed": 0,
+      "patch_sha256": "bce7b980bedf5d647a11ecd146bc4bc94dc4a6220362749c3ce854a3ecef19b2",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "9de0f16903244799c6529171c5a94c4db49d2945",
+      "role": "config",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "作者将其列为独立维护事项，需确认是否一起交付。"
+    },
+    {
+      "path": "hermes",
+      "change": "modified",
+      "added": 11,
+      "removed": 0,
+      "patch_sha256": "4e6edba200af46287cd753a30d68a61ff8f14c096e458535597a83e2c10ee4e6",
+      "acquisition": "complete",
+      "old_blob": "3172ca91ca2bbb3d16f6fbc4000f387bf4f4610c",
+      "new_blob": "35ab676de59301f229206b1ebbeae5eab41c784b",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "优先检查核心修改。"
+    },
+    {
+      "path": "web/package-lock.json",
+      "change": "added",
+      "added": 8866,
+      "removed": 0,
+      "patch_sha256": "7bd449c636bf705530759f7c5a3b964a2c77e62835b9cccd77566d71a7725a1d",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "c83fc6bf381b0b0b7cfe86cfb05c7c327a4c7f22",
+      "role": "lockfile",
+      "scope": "possibly_unrelated",
+      "method": "fold",
+      "model_input": "metadata_only",
+      "analysis": "succeeded",
+      "reason": "作者将其列为独立维护事项，需确认是否一起交付。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "hermes"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "possibly_unrelated",
+      "topic": "确认是否单独交付",
+      "paths": [
+        ".codegraph/.gitignore",
+        "web/package-lock.json"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "no_explicit_issue",
+      "paths": [],
+      "observation": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s2",
+      "rule": "new_nested_lockfile",
+      "paths": [
+        "web/package-lock.json"
+      ],
+      "observation": "子目录新增 npm 锁文件，请确认独立管理依赖的必要性。",
+      "priority": "high",
+      "request_evidence": true
+    },
+    {
+      "id": "s3",
+      "rule": "no_test_file",
+      "paths": [],
+      "observation": "本次清单未识别到测试文件。无法据此判断既有测试或执行结果。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s4",
+      "rule": "multiple_roots",
+      "paths": [],
+      "observation": "改动分布在 3 个顶层位置，需区分目的与交付范围。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s5",
+      "rule": "independent_changes",
+      "paths": [
+        ".codegraph/.gitignore",
+        "web/package-lock.json"
+      ],
+      "observation": "描述提及多项独立改动，请确认是否需要分开交付。",
+      "priority": "check",
+      "request_evidence": false
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "EvidenceRecord",
+      "schema_version": "1.0",
+      "id": "ev-s2",
+      "snapshot": {
+        "repo": "NousResearch/hermes-agent",
+        "pr": 38321,
+        "base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+        "head_sha": "efccb700188240ee5fe69a861786f537146fdb9c",
+        "merge_base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+        "metadata_sha256": "8609c5740a83c7ace93692c3d206f1c91ad10902b44f64504ee57df7901be879"
+      },
+      "run_id": "6faab51b578b42e899007d9a49f77abd",
+      "source": "agent",
+      "signal_id": "s2",
+      "verdict": "unverified",
+      "citations": [],
+      "claim": "基准提交的根 package.json 将 web 显式列为 workspace。",
+      "stop_reason": "insufficient_evidence",
+      "rejected_count": 0,
+      "limits": {
+        "model_calls": 3,
+        "tool_calls": 4,
+        "input_tokens": 8000,
+        "output_tokens": 1200,
+        "elapsed_ms": 30000
+      },
+      "trace": [
+        {
+          "tool": "read_file",
+          "args": {
+            "side": "base",
+            "path": "package.json",
+            "start_line": 1,
+            "end_line": 16
+          },
+          "read_id": "r1"
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "tool_calls": 1,
+        "input_tokens": 544,
+        "output_tokens": 14,
+        "elapsed_ms": 594,
+        "metering": "reported"
+      }
+    }
+  ],
+  "warnings": [
+    "web/package-lock.json: file API omitted patch, verified the raw diff against captured sources",
+    "s2 证据未核实：insufficient_evidence"
+  ],
+  "agent_limits": {
+    "model_calls": 6,
+    "tool_calls": 10,
+    "input_tokens": 18000,
+    "output_tokens": 2400,
+    "elapsed_ms": 90000
+  },
+  "usage": {
+    "model_calls": 3,
+    "tool_calls": 1,
+    "input_tokens": 1403,
+    "output_tokens": 44,
+    "elapsed_ms": 5125,
+    "metering": "reported"
+  },
+  "model_id": "ollama/qwen2.5:3b"
+}

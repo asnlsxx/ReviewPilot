@@ -1,0 +1,495 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "738f55fe81724fe7b587d7ca126969b2",
+  "snapshot": {
+    "repo": "pallets/click",
+    "pr": 2622,
+    "base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+    "head_sha": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+    "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+    "metadata_sha256": "ccb32e3f6a70ca5bd4b30532191f004876470480a6abbefb905db43c61dccb7b"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m3.5",
+  "engine_source_sha256": "2c5cfd11012c24f6074f2ff6812da7e6f486bb2276ea51195e85b540a277c6f6",
+  "routing": {
+    "dispute": {
+      "policy": "auto",
+      "status": "not_needed",
+      "paths": [],
+      "evidence_ids": []
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 0,
+          "input_tokens": 1553,
+          "output_tokens": 117,
+          "elapsed_ms": 1375,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      }
+    ]
+  },
+  "compression": {
+    "representatives": {},
+    "reused": [],
+    "incremental": {
+      "mode": "full_replan",
+      "previous_head_sha": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+      "metadata_changed": true,
+      "intent": {
+        "title": "6fe07c43aea84446ed9b0c48995e5327ea7e01d7cb4da9c3f30dbc9d236465a5",
+        "lines": [
+          "b555228902341ce6d8de",
+          "ca2e98d71da3647ac930",
+          "3973e022e93220f9212c",
+          "2b887dffbd5675228c26",
+          "f4b034d9b672df278cf6",
+          "5ea4d76a0eb4fb238f8c",
+          "5d5b9de6d9b95f3e0c95",
+          "7715d501d6e1e92d35ae",
+          "d4f46faef786a7c205b1",
+          "e84c7f89a0d7fef12b66",
+          "893172e5fbaa6675dd3e",
+          "a41ed877764a29e4ef0b",
+          "c56a78b8f2a565e005a1",
+          "a724836012c5d76e3428"
+        ],
+        "limited": false
+      },
+      "origins": {},
+      "invalidated": {},
+      "reused_diff_bytes": 0,
+      "changed_paths": [
+        "CHANGES.rst",
+        "docs/api.rst",
+        "src/click/types.py"
+      ],
+      "submitted_files": [
+        "CHANGES.rst",
+        "docs/api.rst",
+        "src/click/types.py",
+        "tests/test_types.py"
+      ],
+      "pending_request_count": 6,
+      "context_truncated": false,
+      "fallback_reason": null
+    },
+    "total_diff_bytes": 2463,
+    "repeated_diff_bytes_omitted": 0
+  },
+  "expected_files": 4,
+  "inventory": "complete",
+  "files": [
+    {
+      "path": "CHANGES.rst",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "032bf19e41d058ba5bde58bc80282c39ae54e7a55a1de52f7c345df3f0a06cc7",
+      "acquisition": "complete",
+      "old_blob": "495eb2a55b5f80d6480147734e5c1e7f3354e72f",
+      "new_blob": "387f84fe36fe62a76be4ebf68a4949b0d4459dbc",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "变更日志说明新增可自定义无效选项提示的方法，服务于该功能。"
+    },
+    {
+      "path": "docs/api.rst",
+      "change": "modified",
+      "added": 1,
+      "removed": 0,
+      "patch_sha256": "a74247cc2042a1ec3deee945359ba4dbc5b29d22dcd50fb0a48000b0a16f3d5f",
+      "acquisition": "complete",
+      "old_blob": "09efd033cbcdce184d3c7ecfec9a097e9f44f7bf",
+      "new_blob": "7c070e8eab10e7124f34fe1b1a9539db2b8791fa",
+      "role": "docs",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "API 文档为选项类型补充成员展示，便于查阅新方法。"
+    },
+    {
+      "path": "src/click/types.py",
+      "change": "modified",
+      "added": 14,
+      "removed": 9,
+      "patch_sha256": "ee45227cd8d5f9d845bd77355ed5804511db72cb94cfa6371bf155be2bcda4af",
+      "acquisition": "complete",
+      "old_blob": "2195f3a9b3aa5103c94d9d9e03e73251343547ce",
+      "new_blob": "354c7e381701af621b2e46353f1c8c929cee5f0d",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "核心改动是把无效选项报错抽成可覆写的公开方法，需检查原有报错行为是否保持不变。"
+    },
+    {
+      "path": "tests/test_types.py",
+      "change": "modified",
+      "added": 6,
+      "removed": 0,
+      "patch_sha256": "70b7b9c9b2394600063ac1f5b4f2a01f48faafdc1e9abe9e2f4748fa9c2a3b5c",
+      "acquisition": "complete",
+      "old_blob": "79068e18961646fde63770b312d8523e187e1c2d",
+      "new_blob": "667953a4775116d6acc05cd178f9485a50cbe3c9",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "测试验证新方法返回的无效选项提示文本，直接覆盖该功能。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "src/click/types.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "supporting",
+      "topic": "核对配套修改",
+      "paths": [
+        "CHANGES.rst",
+        "docs/api.rst",
+        "tests/test_types.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "multiple_roots",
+      "paths": [],
+      "observation": "改动分布在 4 个顶层位置，需区分目的与交付范围。",
+      "priority": "info",
+      "request_evidence": false
+    }
+  ],
+  "evidence": [],
+  "warnings": [],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 1553,
+    "output_tokens": 117,
+    "elapsed_ms": 1453,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "alerts": [
+    {
+      "level": "info",
+      "code": "multiple_roots",
+      "message": "改动分布在 4 个顶层位置，需区分目的与交付范围。",
+      "paths": []
+    }
+  ],
+  "readiness": "ready",
+  "review_summary": "共 4 个文件，折叠 0 个，建议抽样 0 个。模型未收到完整补丁的文件有 0 个。\n先看 `src/click/types.py`。核心改动是把无效选项报错抽成可覆写的公开方法，需检查原有报错行为是否保持不变。",
+  "draft": [],
+  "iteration": {
+    "repo": "pallets/click",
+    "pr": 2622,
+    "head_sha": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+    "run_id": "738f55fe81724fe7b587d7ca126969b2",
+    "previous_head_sha": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+    "revision": 2,
+    "states": [
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "738f55fe81724fe7b587d7ca126969b2",
+        "snapshot": {
+          "repo": "pallets/click",
+          "pr": 2622,
+          "base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "head_sha": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "metadata_sha256": "ccb32e3f6a70ca5bd4b30532191f004876470480a6abbefb905db43c61dccb7b"
+        },
+        "path": "CHANGES.rst",
+        "revision": 2,
+        "status": "stale",
+        "basis": {
+          "old_blob": "495eb2a55b5f80d6480147734e5c1e7f3354e72f",
+          "new_blob": "387f84fe36fe62a76be4ebf68a4949b0d4459dbc",
+          "patch_sha256": "032bf19e41d058ba5bde58bc80282c39ae54e7a55a1de52f7c345df3f0a06cc7",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "文件路径、内容或补丁已变化，或缺少完整指纹。",
+        "previous_status": "reviewed"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "738f55fe81724fe7b587d7ca126969b2",
+        "snapshot": {
+          "repo": "pallets/click",
+          "pr": 2622,
+          "base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "head_sha": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "metadata_sha256": "ccb32e3f6a70ca5bd4b30532191f004876470480a6abbefb905db43c61dccb7b"
+        },
+        "path": "docs/api.rst",
+        "revision": 2,
+        "status": "pending",
+        "basis": {
+          "old_blob": "09efd033cbcdce184d3c7ecfec9a097e9f44f7bf",
+          "new_blob": "7c070e8eab10e7124f34fe1b1a9539db2b8791fa",
+          "patch_sha256": "a74247cc2042a1ec3deee945359ba4dbc5b29d22dcd50fb0a48000b0a16f3d5f",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "738f55fe81724fe7b587d7ca126969b2",
+        "snapshot": {
+          "repo": "pallets/click",
+          "pr": 2622,
+          "base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "head_sha": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "metadata_sha256": "ccb32e3f6a70ca5bd4b30532191f004876470480a6abbefb905db43c61dccb7b"
+        },
+        "path": "src/click/types.py",
+        "revision": 2,
+        "status": "stale",
+        "basis": {
+          "old_blob": "2195f3a9b3aa5103c94d9d9e03e73251343547ce",
+          "new_blob": "354c7e381701af621b2e46353f1c8c929cee5f0d",
+          "patch_sha256": "ee45227cd8d5f9d845bd77355ed5804511db72cb94cfa6371bf155be2bcda4af",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "文件路径、内容或补丁已变化，或缺少完整指纹。",
+        "previous_status": "needs_evidence"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "738f55fe81724fe7b587d7ca126969b2",
+        "snapshot": {
+          "repo": "pallets/click",
+          "pr": 2622,
+          "base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "head_sha": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "metadata_sha256": "ccb32e3f6a70ca5bd4b30532191f004876470480a6abbefb905db43c61dccb7b"
+        },
+        "path": "tests/test_types.py",
+        "revision": 2,
+        "status": "reviewed",
+        "basis": {
+          "old_blob": "79068e18961646fde63770b312d8523e187e1c2d",
+          "new_blob": "667953a4775116d6acc05cd178f9485a50cbe3c9",
+          "patch_sha256": "70b7b9c9b2394600063ac1f5b4f2a01f48faafdc1e9abe9e2f4748fa9c2a3b5c",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "保留上一版本的人工决定。",
+        "previous_status": "reviewed"
+      }
+    ],
+    "changes": {
+      "added": [
+        "docs/api.rst"
+      ],
+      "removed": [
+        "src/click.egg-info/PKG-INFO",
+        "src/click.egg-info/SOURCES.txt",
+        "src/click.egg-info/dependency_links.txt",
+        "src/click.egg-info/requires.txt",
+        "src/click.egg-info/top_level.txt"
+      ],
+      "modified": [
+        "CHANGES.rst",
+        "src/click/types.py"
+      ],
+      "unchanged": [
+        "tests/test_types.py"
+      ],
+      "stale": [
+        "CHANGES.rst",
+        "src/click/types.py"
+      ],
+      "inherited": [
+        "tests/test_types.py"
+      ]
+    },
+    "requests": [
+      {
+        "id": "remove-1",
+        "kind": "remove_change",
+        "path": "src/click.egg-info/PKG-INFO",
+        "original_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "checked_head": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+        "status": "resolved",
+        "citations": [],
+        "inventory_proof": {
+          "commit_sha": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "expected_files": 4,
+          "inventory_sha256": "63459b2220ea2fc1b73b1b26848fea246ff0625d5c16caca55903e7e200a5b48",
+          "absent_path": "src/click.egg-info/PKG-INFO"
+        },
+        "reason": "同一基线的完整改动清单已无该路径及其重命名记录。"
+      },
+      {
+        "id": "remove-2",
+        "kind": "remove_change",
+        "path": "src/click.egg-info/SOURCES.txt",
+        "original_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "checked_head": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+        "status": "resolved",
+        "citations": [],
+        "inventory_proof": {
+          "commit_sha": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "expected_files": 4,
+          "inventory_sha256": "63459b2220ea2fc1b73b1b26848fea246ff0625d5c16caca55903e7e200a5b48",
+          "absent_path": "src/click.egg-info/SOURCES.txt"
+        },
+        "reason": "同一基线的完整改动清单已无该路径及其重命名记录。"
+      },
+      {
+        "id": "remove-3",
+        "kind": "remove_change",
+        "path": "src/click.egg-info/dependency_links.txt",
+        "original_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "checked_head": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+        "status": "resolved",
+        "citations": [],
+        "inventory_proof": {
+          "commit_sha": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "expected_files": 4,
+          "inventory_sha256": "63459b2220ea2fc1b73b1b26848fea246ff0625d5c16caca55903e7e200a5b48",
+          "absent_path": "src/click.egg-info/dependency_links.txt"
+        },
+        "reason": "同一基线的完整改动清单已无该路径及其重命名记录。"
+      },
+      {
+        "id": "remove-4",
+        "kind": "remove_change",
+        "path": "src/click.egg-info/requires.txt",
+        "original_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "checked_head": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+        "status": "resolved",
+        "citations": [],
+        "inventory_proof": {
+          "commit_sha": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "expected_files": 4,
+          "inventory_sha256": "63459b2220ea2fc1b73b1b26848fea246ff0625d5c16caca55903e7e200a5b48",
+          "absent_path": "src/click.egg-info/requires.txt"
+        },
+        "reason": "同一基线的完整改动清单已无该路径及其重命名记录。"
+      },
+      {
+        "id": "remove-5",
+        "kind": "remove_change",
+        "path": "src/click.egg-info/top_level.txt",
+        "original_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "checked_head": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+        "status": "resolved",
+        "citations": [],
+        "inventory_proof": {
+          "commit_sha": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+          "merge_base_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+          "expected_files": 4,
+          "inventory_sha256": "63459b2220ea2fc1b73b1b26848fea246ff0625d5c16caca55903e7e200a5b48",
+          "absent_path": "src/click.egg-info/top_level.txt"
+        },
+        "reason": "同一基线的完整改动清单已无该路径及其重命名记录。"
+      },
+      {
+        "id": "document-version",
+        "kind": "change_text",
+        "path": "src/click/types.py",
+        "contains": ".. versionadded::",
+        "original_head": "7a5d8bea18f4a69a96c86bdc5315e148d8a13b5f",
+        "checked_head": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+        "status": "resolved",
+        "citations": [
+          {
+            "path": "src/click/types.py",
+            "side": "head",
+            "start_line": 314,
+            "end_line": 314,
+            "read_id": "r1",
+            "excerpt": "        .. versionadded:: 8.2",
+            "commit_sha": "eddbc6ce3d70735abc4553ef33d64d816bd8e38d",
+            "blob_sha": "354c7e381701af621b2e46353f1c8c929cee5f0d",
+            "verification": "exact_match"
+          }
+        ],
+        "reason": "目标文件新增了包含指定文本的变更行，已对照新版本原文。"
+      }
+    ],
+    "new_scope": []
+  },
+  "review_gate": "needs_context"
+}

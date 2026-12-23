@@ -1,0 +1,319 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "880ba65bd9e941239647040ff137d725",
+  "snapshot": {
+    "repo": "alyf-de/erpnext_datev",
+    "pr": 49,
+    "base_sha": "47fd7279c67a3e4971d80dde410fde04b27360fb",
+    "head_sha": "f626ffc282afc09db8f6f4bd4f2b74bd31196656",
+    "merge_base_sha": "47fd7279c67a3e4971d80dde410fde04b27360fb",
+    "metadata_sha256": "208f8b41d04dc96a82764d0b9182cadd007ad22693731dadd737691365f2cd13"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m3.5",
+  "engine_source_sha256": "2c5cfd11012c24f6074f2ff6812da7e6f486bb2276ea51195e85b540a277c6f6",
+  "routing": {
+    "dispute": {
+      "policy": "auto",
+      "status": "not_needed",
+      "paths": [],
+      "evidence_ids": []
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 0,
+          "input_tokens": 1568,
+          "output_tokens": 71,
+          "elapsed_ms": 938,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      }
+    ]
+  },
+  "compression": {
+    "representatives": {},
+    "reused": [],
+    "incremental": {
+      "mode": "initial",
+      "previous_head_sha": null,
+      "metadata_changed": false,
+      "intent": {
+        "title": "e365e65703c7618aaf215d7e332aea0931543a025a6d438dc2bd9f797ce55787",
+        "lines": [
+          "30ac03ff33731529441b",
+          "b1af7d8c0cfd62154d4f",
+          "105eb8bac78b15b675bc",
+          "c55b32e951829d969796",
+          "c509314d3c56d4eaa89f",
+          "a87e1ae71d19076e6277",
+          "4e25c6f4a7b44ec3765a"
+        ],
+        "limited": false
+      },
+      "origins": {},
+      "invalidated": {},
+      "reused_diff_bytes": 0,
+      "changed_paths": [],
+      "submitted_files": [
+        "erpnext_datev/erpnext_datev/doctype/datev_unternehmen_online_settings/datev_unternehmen_online_settings.py",
+        "erpnext_datev/erpnext_datev/doctype/datev_voucher_config/datev_voucher_config.py"
+      ],
+      "pending_request_count": 0,
+      "context_truncated": false,
+      "fallback_reason": null
+    },
+    "total_diff_bytes": 2810,
+    "repeated_diff_bytes_omitted": 0
+  },
+  "expected_files": 2,
+  "inventory": "complete",
+  "files": [
+    {
+      "path": "erpnext_datev/erpnext_datev/doctype/datev_unternehmen_online_settings/datev_unternehmen_online_settings.py",
+      "change": "modified",
+      "added": 25,
+      "removed": 0,
+      "patch_sha256": "3c4adde07c6b377ae2713f449d48c84f2477f2ff2797b4c951a9693cfc5b0a83",
+      "acquisition": "complete",
+      "old_blob": "f3358fc898f9bca9143fc3dc4b1718b2ef8bf29e",
+      "new_blob": "e6d6f4b25118fe38ba9ae602a2505091089b1c1a",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "该文件负责校验凭证配置中的筛选条件，但补丁残留冲突标记，需人工确认合并结果。"
+    },
+    {
+      "path": "erpnext_datev/erpnext_datev/doctype/datev_voucher_config/datev_voucher_config.py",
+      "change": "modified",
+      "added": 23,
+      "removed": 0,
+      "patch_sha256": "c78d8d5ba956872ed49f8d9d59ce1eb44c88cf6a802caec5e40e6a9bf64e04d4",
+      "acquisition": "complete",
+      "old_blob": "99b86c60e8945c04bef3d2cdac325e28012a5cf6",
+      "new_blob": "207c7e189621f0c4dfe1454564cf12efbc2d5e50",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "该文件实现按文档字段校验筛选条件，但补丁同样残留冲突标记并重复定义方法，需人工检查。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "erpnext_datev/erpnext_datev/doctype/datev_unternehmen_online_settings/datev_unternehmen_online_settings.py",
+        "erpnext_datev/erpnext_datev/doctype/datev_voucher_config/datev_voucher_config.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "no_explicit_issue",
+      "paths": [],
+      "observation": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s2",
+      "rule": "merge_markers",
+      "paths": [
+        "erpnext_datev/erpnext_datev/doctype/datev_unternehmen_online_settings/datev_unternehmen_online_settings.py"
+      ],
+      "observation": "新增行包含完整的合并冲突标记序列，请人工检查。",
+      "priority": "high",
+      "request_evidence": false
+    },
+    {
+      "id": "s3",
+      "rule": "merge_markers",
+      "paths": [
+        "erpnext_datev/erpnext_datev/doctype/datev_voucher_config/datev_voucher_config.py"
+      ],
+      "observation": "新增行包含完整的合并冲突标记序列，请人工检查。",
+      "priority": "high",
+      "request_evidence": false
+    },
+    {
+      "id": "s4",
+      "rule": "no_test_file",
+      "paths": [],
+      "observation": "按路径未识别到测试文件新增行。无法据此判断既有测试或执行结果。",
+      "priority": "info",
+      "request_evidence": false
+    }
+  ],
+  "evidence": [],
+  "warnings": [],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 1568,
+    "output_tokens": 71,
+    "elapsed_ms": 1032,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "alerts": [
+    {
+      "level": "info",
+      "code": "no_explicit_issue",
+      "message": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "paths": []
+    },
+    {
+      "level": "blocker",
+      "code": "merge_markers",
+      "message": "新增行包含完整的合并冲突标记序列，请人工检查。",
+      "paths": [
+        "erpnext_datev/erpnext_datev/doctype/datev_unternehmen_online_settings/datev_unternehmen_online_settings.py",
+        "erpnext_datev/erpnext_datev/doctype/datev_voucher_config/datev_voucher_config.py"
+      ]
+    },
+    {
+      "level": "check",
+      "code": "no_test_file",
+      "message": "按路径未识别到测试文件新增行。无法据此判断既有测试或执行结果。",
+      "paths": []
+    }
+  ],
+  "readiness": "rework",
+  "review_summary": "共 2 个文件，折叠 0 个，建议抽样 0 个。模型未收到完整补丁的文件有 0 个。\n先看 `erpnext_datev/erpnext_datev/doctype/datev_unternehmen_online_settings/datev_unternehmen_online_settings.py`。该文件负责校验凭证配置中的筛选条件，但补丁残留冲突标记，需人工确认合并结果。",
+  "draft": [
+    {
+      "paths": [
+        "erpnext_datev/erpnext_datev/doctype/datev_unternehmen_online_settings/datev_unternehmen_online_settings.py"
+      ],
+      "evidence_ids": [],
+      "text": "请核对 `erpnext_datev/erpnext_datev/doctype/datev_unternehmen_online_settings/datev_unternehmen_online_settings.py`。新增行包含完整的合并冲突标记序列，请人工检查。"
+    },
+    {
+      "paths": [
+        "erpnext_datev/erpnext_datev/doctype/datev_voucher_config/datev_voucher_config.py"
+      ],
+      "evidence_ids": [],
+      "text": "请核对 `erpnext_datev/erpnext_datev/doctype/datev_voucher_config/datev_voucher_config.py`。新增行包含完整的合并冲突标记序列，请人工检查。"
+    }
+  ],
+  "iteration": {
+    "repo": "alyf-de/erpnext_datev",
+    "pr": 49,
+    "head_sha": "f626ffc282afc09db8f6f4bd4f2b74bd31196656",
+    "run_id": "880ba65bd9e941239647040ff137d725",
+    "previous_head_sha": null,
+    "revision": 1,
+    "states": [
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "880ba65bd9e941239647040ff137d725",
+        "snapshot": {
+          "repo": "alyf-de/erpnext_datev",
+          "pr": 49,
+          "base_sha": "47fd7279c67a3e4971d80dde410fde04b27360fb",
+          "head_sha": "f626ffc282afc09db8f6f4bd4f2b74bd31196656",
+          "merge_base_sha": "47fd7279c67a3e4971d80dde410fde04b27360fb",
+          "metadata_sha256": "208f8b41d04dc96a82764d0b9182cadd007ad22693731dadd737691365f2cd13"
+        },
+        "path": "erpnext_datev/erpnext_datev/doctype/datev_unternehmen_online_settings/datev_unternehmen_online_settings.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "f3358fc898f9bca9143fc3dc4b1718b2ef8bf29e",
+          "new_blob": "e6d6f4b25118fe38ba9ae602a2505091089b1c1a",
+          "patch_sha256": "3c4adde07c6b377ae2713f449d48c84f2477f2ff2797b4c951a9693cfc5b0a83",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "880ba65bd9e941239647040ff137d725",
+        "snapshot": {
+          "repo": "alyf-de/erpnext_datev",
+          "pr": 49,
+          "base_sha": "47fd7279c67a3e4971d80dde410fde04b27360fb",
+          "head_sha": "f626ffc282afc09db8f6f4bd4f2b74bd31196656",
+          "merge_base_sha": "47fd7279c67a3e4971d80dde410fde04b27360fb",
+          "metadata_sha256": "208f8b41d04dc96a82764d0b9182cadd007ad22693731dadd737691365f2cd13"
+        },
+        "path": "erpnext_datev/erpnext_datev/doctype/datev_voucher_config/datev_voucher_config.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "99b86c60e8945c04bef3d2cdac325e28012a5cf6",
+          "new_blob": "207c7e189621f0c4dfe1454564cf12efbc2d5e50",
+          "patch_sha256": "c78d8d5ba956872ed49f8d9d59ce1eb44c88cf6a802caec5e40e6a9bf64e04d4",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      }
+    ],
+    "changes": {
+      "added": [
+        "erpnext_datev/erpnext_datev/doctype/datev_unternehmen_online_settings/datev_unternehmen_online_settings.py",
+        "erpnext_datev/erpnext_datev/doctype/datev_voucher_config/datev_voucher_config.py"
+      ],
+      "removed": [],
+      "modified": [],
+      "unchanged": [],
+      "stale": [],
+      "inherited": []
+    },
+    "requests": [],
+    "new_scope": []
+  },
+  "review_gate": "rework"
+}

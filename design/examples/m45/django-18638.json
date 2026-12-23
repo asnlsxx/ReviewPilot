@@ -1,0 +1,99 @@
+{
+  "pr_url": "https://github.com/django/django/pull/18638",
+  "job_id": "f129a53a20e44850b18d37cd8c8256dd",
+  "snapshot": {
+    "repo": "django/django",
+    "pr": 18638,
+    "base_sha": "6fe96639baf656db166997096bddec0f5c76fc65",
+    "head_sha": "45a4422e001471e25af8c2fcba6c47e456a4d664",
+    "merge_base_sha": "6fe96639baf656db166997096bddec0f5c76fc65",
+    "metadata_sha256": "6b205112c9e1e5489ef2ceba861fee2eb0712abdb8d7967f907922827c43e7fa"
+  },
+  "status": "completed",
+  "review_gate": "ready",
+  "inventory": "complete",
+  "files": 7,
+  "full_diff_files": 7,
+  "summary": "共 7 个文件，折叠 0 个，建议抽样 0 个。模型未收到完整补丁的文件有 0 个。\n先看 `django/contrib/gis/db/backends/spatialite/operations.py`。在 SpatiaLite 后端注册 ST_IsEmpty 并移除不支持标记，是本次功能的核心实现。",
+  "elapsed_seconds": 6.177,
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 3051,
+    "output_tokens": 212,
+    "elapsed_ms": 1640,
+    "metering": "reported"
+  },
+  "calls": [
+    {
+      "stage": "plan",
+      "model": "deepseek-flash",
+      "input_tokens": 3051,
+      "output_tokens": 212,
+      "elapsed_ms": 1359,
+      "metering": "reported"
+    }
+  ],
+  "events": [
+    {
+      "stage": "queued",
+      "at": "2026-12-23T13:38:58.683+00:00",
+      "detail": "任务已入队，等待本地工作进程。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "fetch",
+      "at": "2026-12-23T13:38:58.691+00:00",
+      "detail": "从 GitHub 获取公开 PR、分页文件清单与固定版本原文。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "validate",
+      "at": "2026-12-23T13:39:03.036+00:00",
+      "detail": "核对版本、文件数量和补丁完整性。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "preflight",
+      "at": "2026-12-23T13:39:03.078+00:00",
+      "detail": "检查声明、敏感配置、测试与目录分布。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "compress",
+      "at": "2026-12-23T13:39:03.095+00:00",
+      "detail": "归纳机械修改，选出代表样本和偏离文件。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "plan",
+      "at": "2026-12-23T13:39:03.209+00:00",
+      "detail": "Flash 正在分块规划文件范围与阅读顺序。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "investigate",
+      "at": "2026-12-23T13:39:04.583+00:00",
+      "detail": "筛选高价值疑点，按需调用受限只读工具。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "verify",
+      "at": "2026-12-23T13:39:04.590+00:00",
+      "detail": "汇总并校验原文引文、提交版本及证据绑定。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "reconcile",
+      "at": "2026-12-23T13:39:04.735+00:00",
+      "detail": "核对上一轮返工条件并保存审阅状态。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-23T13:39:04.860+00:00",
+      "detail": "审阅计划已保存。",
+      "expected_seconds": null
+    }
+  ]
+}

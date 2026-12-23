@@ -1,0 +1,68 @@
+{
+  "django": [
+    {
+      "name": "django-v1",
+      "folder": "m35/snapshots/django-django-19393/2e73fde2",
+      "capture_sha256": "e5c59a3dc08302ec2d14ab168fb74e30d7930762aa861636bd2b28db3e024aa1",
+      "recording_sha256": "94dd58608132323be12d9a459ccf616c9cd4cd311f8b941dc643663dea577b13"
+    },
+    {
+      "name": "django-v2",
+      "folder": "m35/snapshots/django-django-19393/d26990a2",
+      "capture_sha256": "215fbd03ece6603bee61333651b7f4b258dcee3f23d4b43a78e16dd8e19c7a96",
+      "recording_sha256": "e3027d33d55a7781e6e8db068beafa4ef3c8aaa4c63973231ade765cf739796e"
+    }
+  ],
+  "goose": [
+    {
+      "name": "goose",
+      "folder": "m35/snapshots/aaif-goose-goose-2702/0ad18dd6",
+      "capture_sha256": "70c2251a50c661f11f2cbe502193849576e427a5e9588e2827221b73d29b9a8b",
+      "recording_sha256": "a476a0d5a43993c76046c785d65fd080defbbc1dc8d2fdc6fa93fa63d038dbb9"
+    }
+  ],
+  "autogpt": [
+    {
+      "name": "autogpt",
+      "folder": "m35/snapshots/significant-gravitas-autogpt-11582/4f8cabb4",
+      "capture_sha256": "488db6b05bd306bb16b0a46570db8062be5898aab9a79d56f15634e0d42cb05b",
+      "recording_sha256": "07fe7d92c33d75aad2c2ce615382909f0c61190d2790eb3ee9ab7f901a7a25fd"
+    }
+  ],
+  "hermes": [
+    {
+      "name": "hermes",
+      "folder": "snapshots/hermes-38321/efccb700",
+      "capture_sha256": "02c539390628a033c103312db8b15c366fe50849b2c81b1c35635638223ad741",
+      "recording_sha256": "9552d425352f9a49d86514df74ed4a53ceb72a328566ac57dd70d4749af70883"
+    }
+  ],
+  "click": [
+    {
+      "name": "click-v1",
+      "folder": "snapshots/pallets-click-2622/7a5d8bea",
+      "capture_sha256": "498046e0042d86328743cc78bd97a85818e86897e34cce2188050a003424f334",
+      "recording_sha256": "b301feba075d7470413c136b9f4f42776af99ab56ff344f6193dbd175fa9c9a9"
+    },
+    {
+      "name": "click-v2",
+      "folder": "snapshots/pallets-click-2622/eddbc6ce",
+      "capture_sha256": "3da4cb072f971866fdda00bccb7c91e1b7c99818227fd2ee910f0801f02e014a",
+      "recording_sha256": "3bb086bb4a17bce4e5e8cfacc64577aeb60b640d62d68fd241dafc63abc6105f"
+    }
+  ],
+  "poetry": [
+    {
+      "name": "poetry-v1",
+      "folder": "snapshots/python-poetry-poetry-10801/842f1e16",
+      "capture_sha256": "f1f2f45fd1ea9d1dc3de69000f451ba1cc978d488181ce252c758db7f6d0130e",
+      "recording_sha256": "d8f9783038e0b1b6c793dea185fd299313401aae1748ec1e6633144b3672248f"
+    },
+    {
+      "name": "poetry-v2",
+      "folder": "snapshots/python-poetry-poetry-10801/cae24097",
+      "capture_sha256": "1e206dc64afb66a173b6b0a05f939547c660fc02a7de41fa650a953afcb9c415",
+      "recording_sha256": "4885acf02a74bae603b9c90b2c853d25f6f1e0c3bca8e6bec3f6aec19d22f157"
+    }
+  ]
+}

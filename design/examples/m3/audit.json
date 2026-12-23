@@ -1,0 +1,191 @@
+{
+  "engine": "babc1fdd1a09bc43036b2083e4f07da8fec8f519438f96cebeb8d026a6c2e9c8",
+  "pull_requests": 8,
+  "versions": 10,
+  "totals": {
+    "model_calls": 23,
+    "tool_calls": 5,
+    "input_tokens": 39715,
+    "output_tokens": 2922,
+    "files": 219,
+    "drafts": 5,
+    "supported": 4,
+    "tool_call": 2,
+    "citations": 4,
+    "verifier": 3
+  },
+  "ledger": {
+    "deepseek-flash": {
+      "model_calls": 20,
+      "tool_calls": 5,
+      "input_tokens": 37771,
+      "output_tokens": 2867,
+      "elapsed_ms": 26447
+    },
+    "deepseek-v4-pro": {
+      "model_calls": 3,
+      "tool_calls": 0,
+      "input_tokens": 1944,
+      "output_tokens": 55,
+      "elapsed_ms": 4390
+    }
+  },
+  "events": [
+    {
+      "plan": "dramatiq.json",
+      "gate": "ready",
+      "revision": 2,
+      "statuses": {
+        "reviewed": 4,
+        "accepted": 70,
+        "pending": 9
+      },
+      "exceptions": 4,
+      "inherited": [],
+      "stale": [],
+      "new_scope": [],
+      "requests": {}
+    },
+    {
+      "plan": "goose.json",
+      "gate": "needs_context",
+      "revision": 2,
+      "statuses": {
+        "pending": 44,
+        "reviewed": 4,
+        "accepted": 60
+      },
+      "exceptions": 4,
+      "inherited": [],
+      "stale": [],
+      "new_scope": [],
+      "requests": {}
+    },
+    {
+      "plan": "pydantic-14261.json",
+      "gate": "ready",
+      "revision": 1,
+      "statuses": {
+        "pending": 2
+      },
+      "exceptions": 0,
+      "inherited": [],
+      "stale": [],
+      "new_scope": [],
+      "requests": {}
+    },
+    {
+      "plan": "pydantic-14116.json",
+      "gate": "ready",
+      "revision": 1,
+      "statuses": {
+        "pending": 4
+      },
+      "exceptions": 0,
+      "inherited": [],
+      "stale": [],
+      "new_scope": [],
+      "requests": {}
+    },
+    {
+      "plan": "poetry-v1.json",
+      "gate": "needs_context",
+      "revision": 1,
+      "statuses": {
+        "reviewed": 1,
+        "needs_evidence": 1
+      },
+      "exceptions": 0,
+      "inherited": [],
+      "stale": [],
+      "new_scope": [],
+      "requests": {
+        "open": 1
+      }
+    },
+    {
+      "plan": "poetry-v2.json",
+      "gate": "needs_context",
+      "revision": 2,
+      "statuses": {
+        "reviewed": 1,
+        "stale": 1
+      },
+      "exceptions": 0,
+      "inherited": [
+        "src/poetry/publishing/uploader.py"
+      ],
+      "stale": [
+        "tests/publishing/test_uploader.py"
+      ],
+      "new_scope": [],
+      "requests": {
+        "resolved": 1
+      }
+    },
+    {
+      "plan": "click-v1.json",
+      "gate": "needs_context",
+      "revision": 1,
+      "statuses": {
+        "reviewed": 2,
+        "needs_evidence": 6
+      },
+      "exceptions": 0,
+      "inherited": [],
+      "stale": [],
+      "new_scope": [],
+      "requests": {
+        "open": 6
+      }
+    },
+    {
+      "plan": "click-v2.json",
+      "gate": "needs_context",
+      "revision": 2,
+      "statuses": {
+        "stale": 2,
+        "pending": 1,
+        "reviewed": 1
+      },
+      "exceptions": 0,
+      "inherited": [
+        "tests/test_types.py"
+      ],
+      "stale": [
+        "CHANGES.rst",
+        "src/click/types.py"
+      ],
+      "new_scope": [],
+      "requests": {
+        "resolved": 6
+      }
+    },
+    {
+      "plan": "pyperformance.json",
+      "gate": "needs_context",
+      "revision": 1,
+      "statuses": {
+        "pending": 3
+      },
+      "exceptions": 1,
+      "inherited": [],
+      "stale": [],
+      "new_scope": [],
+      "requests": {}
+    },
+    {
+      "plan": "hermes.json",
+      "gate": "needs_context",
+      "revision": 1,
+      "statuses": {
+        "pending": 3
+      },
+      "exceptions": 0,
+      "inherited": [],
+      "stale": [],
+      "new_scope": [],
+      "requests": {}
+    }
+  ]
+}

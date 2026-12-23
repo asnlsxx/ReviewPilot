@@ -1,0 +1,24 @@
+{
+  "kind": "ReviewState",
+  "schema_version": "1.0",
+  "run_id": "manual-hermes-38321-efccb700",
+  "snapshot": {
+    "repo": "NousResearch/hermes-agent",
+    "pr": 38321,
+    "base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+    "head_sha": "efccb700188240ee5fe69a861786f537146fdb9c",
+    "merge_base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+    "metadata_sha256": "8609c5740a83c7ace93692c3d206f1c91ad10902b44f64504ee57df7901be879"
+  },
+  "path": "hermes",
+  "revision": 1,
+  "status": "pending",
+  "basis": {
+    "old_blob": "3172ca91ca2bbb3d16f6fbc4000f387bf4f4610c",
+    "new_blob": "35ab676de59301f229206b1ebbeae5eab41c784b",
+    "patch_sha256": "4e6edba200af46287cd753a30d68a61ff8f14c096e458535597a83e2c10ee4e6",
+    "dependencies": {}
+  },
+  "evidence_ids": [],
+  "reason": "首次载入，等待人工审阅。"
+}

@@ -1,0 +1,282 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "f39ab590ffad48adad06752756c76146",
+  "snapshot": {
+    "repo": "python-poetry/poetry",
+    "pr": 10801,
+    "base_sha": "bef79371ba57a54be793cfe0b0b3acb6be3758e2",
+    "head_sha": "842f1e168478d3bae7b46ca7b7623f446b115900",
+    "merge_base_sha": "bef79371ba57a54be793cfe0b0b3acb6be3758e2",
+    "metadata_sha256": "9deed07a9d1be3210a247b6347fcc8a60fa25683ff2abc918ca7bbf1ce4d11ab"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m3.5",
+  "engine_source_sha256": "2c5cfd11012c24f6074f2ff6812da7e6f486bb2276ea51195e85b540a277c6f6",
+  "routing": {
+    "dispute": {
+      "policy": "auto",
+      "status": "not_needed",
+      "paths": [],
+      "evidence_ids": []
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 0,
+          "input_tokens": 1285,
+          "output_tokens": 66,
+          "elapsed_ms": 875,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      }
+    ]
+  },
+  "compression": {
+    "representatives": {},
+    "reused": [],
+    "incremental": {
+      "mode": "initial",
+      "previous_head_sha": null,
+      "metadata_changed": false,
+      "intent": {
+        "title": "ab5226ef0e34569c57fbf8e03adf744204cae4381ea8aabf822d6e9db478444f",
+        "lines": [
+          "593f5a58c0c50e8c17a0",
+          "f90c0e607f264bea0d58",
+          "1f9b7eac106246fc8793",
+          "38d272c8b589940011b0",
+          "800edf672e30e16bd11c"
+        ],
+        "limited": false
+      },
+      "origins": {},
+      "invalidated": {},
+      "reused_diff_bytes": 0,
+      "changed_paths": [],
+      "submitted_files": [
+        "src/poetry/publishing/uploader.py",
+        "tests/publishing/test_uploader.py"
+      ],
+      "pending_request_count": 0,
+      "context_truncated": false,
+      "fallback_reason": null
+    },
+    "total_diff_bytes": 2738,
+    "repeated_diff_bytes_omitted": 0
+  },
+  "expected_files": 2,
+  "inventory": "complete",
+  "files": [
+    {
+      "path": "src/poetry/publishing/uploader.py",
+      "change": "modified",
+      "added": 12,
+      "removed": 1,
+      "patch_sha256": "7317f1fb850ff5d6c615722aa2f2c27ded42048e696640649cf33aea59cb9f17",
+      "acquisition": "complete",
+      "old_blob": "979233f75cd1b636fe31d7e6583baa70d88de29d",
+      "new_blob": "edc67e400803edd125b0bf5287466a582d990c9d",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "修改上传失败后的注册与重试流程，并加入防止无限递归的保护，是本次修复的核心。"
+    },
+    {
+      "path": "tests/publishing/test_uploader.py",
+      "change": "modified",
+      "added": 23,
+      "removed": 0,
+      "patch_sha256": "03606e34e8402183ae53ea47a5da3e959b0968f58373874a095115c1081f3eab",
+      "acquisition": "complete",
+      "old_blob": "1ba2c91c800e4fc0d68fcffb2370c72f7c3117e9",
+      "new_blob": "55fdbdffa589379e5043e5b5ccf4f3311060b3a4",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增测试验证注册成功后重试上传及后续文件上传的请求顺序，直接覆盖核心修复。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "src/poetry/publishing/uploader.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "supporting",
+      "topic": "核对配套修改",
+      "paths": [
+        "tests/publishing/test_uploader.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "no_explicit_issue",
+      "paths": [],
+      "observation": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "priority": "info",
+      "request_evidence": false
+    }
+  ],
+  "evidence": [],
+  "warnings": [
+    "历史版本仅使用当时已有的提交说明和固定合并基点的比较结果，未采用最终 PR 描述。"
+  ],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 1285,
+    "output_tokens": 66,
+    "elapsed_ms": 952,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "alerts": [
+    {
+      "level": "info",
+      "code": "no_explicit_issue",
+      "message": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "paths": []
+    }
+  ],
+  "readiness": "ready",
+  "review_summary": "共 2 个文件，折叠 0 个，建议抽样 0 个。模型未收到完整补丁的文件有 0 个。\n先看 `src/poetry/publishing/uploader.py`。修改上传失败后的注册与重试流程，并加入防止无限递归的保护，是本次修复的核心。",
+  "draft": [],
+  "iteration": {
+    "repo": "python-poetry/poetry",
+    "pr": 10801,
+    "head_sha": "842f1e168478d3bae7b46ca7b7623f446b115900",
+    "run_id": "f39ab590ffad48adad06752756c76146",
+    "previous_head_sha": null,
+    "revision": 1,
+    "states": [
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "f39ab590ffad48adad06752756c76146",
+        "snapshot": {
+          "repo": "python-poetry/poetry",
+          "pr": 10801,
+          "base_sha": "bef79371ba57a54be793cfe0b0b3acb6be3758e2",
+          "head_sha": "842f1e168478d3bae7b46ca7b7623f446b115900",
+          "merge_base_sha": "bef79371ba57a54be793cfe0b0b3acb6be3758e2",
+          "metadata_sha256": "9deed07a9d1be3210a247b6347fcc8a60fa25683ff2abc918ca7bbf1ce4d11ab"
+        },
+        "path": "src/poetry/publishing/uploader.py",
+        "revision": 1,
+        "status": "reviewed",
+        "basis": {
+          "old_blob": "979233f75cd1b636fe31d7e6583baa70d88de29d",
+          "new_blob": "edc67e400803edd125b0bf5287466a582d990c9d",
+          "patch_sha256": "7317f1fb850ff5d6c615722aa2f2c27ded42048e696640649cf33aea59cb9f17",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "本轮人工决定。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "f39ab590ffad48adad06752756c76146",
+        "snapshot": {
+          "repo": "python-poetry/poetry",
+          "pr": 10801,
+          "base_sha": "bef79371ba57a54be793cfe0b0b3acb6be3758e2",
+          "head_sha": "842f1e168478d3bae7b46ca7b7623f446b115900",
+          "merge_base_sha": "bef79371ba57a54be793cfe0b0b3acb6be3758e2",
+          "metadata_sha256": "9deed07a9d1be3210a247b6347fcc8a60fa25683ff2abc918ca7bbf1ce4d11ab"
+        },
+        "path": "tests/publishing/test_uploader.py",
+        "revision": 1,
+        "status": "needs_evidence",
+        "basis": {
+          "old_blob": "1ba2c91c800e4fc0d68fcffb2370c72f7c3117e9",
+          "new_blob": "55fdbdffa589379e5043e5b5ccf4f3311060b3a4",
+          "patch_sha256": "03606e34e8402183ae53ea47a5da3e959b0968f58373874a095115c1081f3eab",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "本轮人工决定。"
+      }
+    ],
+    "changes": {
+      "added": [
+        "src/poetry/publishing/uploader.py",
+        "tests/publishing/test_uploader.py"
+      ],
+      "removed": [],
+      "modified": [],
+      "unchanged": [],
+      "stale": [],
+      "inherited": []
+    },
+    "requests": [
+      {
+        "id": "retry-only-once",
+        "kind": "add_test",
+        "path": "tests/publishing/test_uploader.py",
+        "test_path": "tests/publishing/test_uploader.py",
+        "contains": "assert len(http.calls) == 3",
+        "original_head": "842f1e168478d3bae7b46ca7b7623f446b115900",
+        "checked_head": "842f1e168478d3bae7b46ca7b7623f446b115900",
+        "status": "open",
+        "citations": [],
+        "reason": "返工项已由人确认，等待新的提交。"
+      }
+    ],
+    "new_scope": []
+  },
+  "review_gate": "needs_context"
+}

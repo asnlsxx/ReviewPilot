@@ -1,0 +1,255 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "3a8002d4d79249fb8788dff0e8e9a06a",
+  "snapshot": {
+    "repo": "elastic/fleet-server",
+    "pr": 8415,
+    "base_sha": "14298d131e51f599c36792c5494c75e091015c78",
+    "head_sha": "f0c6a1f22584117d5f4d6fd65c6d546a425588f2",
+    "merge_base_sha": "14298d131e51f599c36792c5494c75e091015c78",
+    "metadata_sha256": "9f88d65d64c237097eb68b23c1e7c6dc56cdfec86f1e094028d5f6c49dce0645"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m3.5",
+  "engine_source_sha256": "2c5cfd11012c24f6074f2ff6812da7e6f486bb2276ea51195e85b540a277c6f6",
+  "routing": {
+    "dispute": {
+      "policy": "auto",
+      "status": "not_needed",
+      "paths": [],
+      "evidence_ids": []
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 0,
+          "input_tokens": 1350,
+          "output_tokens": 39,
+          "elapsed_ms": 765,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      }
+    ]
+  },
+  "compression": {
+    "representatives": {},
+    "reused": [],
+    "incremental": {
+      "mode": "initial",
+      "previous_head_sha": null,
+      "metadata_changed": false,
+      "intent": {
+        "title": "131a1fe7dd37f9d8772a767dd05584651d4111e7c7bcd90e4e33329994383a33",
+        "lines": [
+          "374a402e462845791f0c",
+          "25b3237bea8ad101570d",
+          "ad415a50be3826ec159f",
+          "66a18a7546ec8389297e",
+          "86e94f68efc5248456f1",
+          "d45116e1157bf06720fb",
+          "2fa3a879fe91dfcf4566",
+          "5e1c41d1def32f22e4fd",
+          "c1640ccd9abb9f4b48a4",
+          "c3392da22db20622b716",
+          "f130a45d9ffb7ec597a9",
+          "c59240c184c721756d35",
+          "106278a3bebdd27c18f5",
+          "e1a6a4944f970b3d85c7",
+          "7b7fa01e5bf9736d9b32",
+          "762b5a6b3e31d899a5f1",
+          "821e0a741cf0c30f2cb1",
+          "426b8b03c7ce782b97b2",
+          "48a19a429e37d2ac1e72",
+          "1fda20136c96e9b670a4"
+        ],
+        "limited": false
+      },
+      "origins": {},
+      "invalidated": {},
+      "reused_diff_bytes": 0,
+      "changed_paths": [],
+      "submitted_files": [
+        ".buildkite/pipeline.yml"
+      ],
+      "pending_request_count": 0,
+      "context_truncated": false,
+      "fallback_reason": null
+    },
+    "total_diff_bytes": 942,
+    "repeated_diff_bytes_omitted": 0
+  },
+  "expected_files": 1,
+  "inventory": "complete",
+  "files": [
+    {
+      "path": ".buildkite/pipeline.yml",
+      "change": "modified",
+      "added": 5,
+      "removed": 0,
+      "patch_sha256": "314315e144548489606789a4dd119812928625ccb1e1fdee674e65f2c0035769",
+      "acquisition": "complete",
+      "old_blob": "8149c0f91523ca4d80e6743262854172fe1ae14d",
+      "new_blob": "11bb138c53125847b8a7f70d04886ce57c189b7d",
+      "role": "config",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "该改动直接更新持续集成使用的虚拟机镜像版本，但文件中残留了合并冲突标记，需人工确认最终保留的镜像配置。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        ".buildkite/pipeline.yml"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "no_explicit_issue",
+      "paths": [],
+      "observation": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s2",
+      "rule": "merge_markers",
+      "paths": [
+        ".buildkite/pipeline.yml"
+      ],
+      "observation": "新增行包含完整的合并冲突标记序列，请人工检查。",
+      "priority": "high",
+      "request_evidence": false
+    }
+  ],
+  "evidence": [],
+  "warnings": [],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 1350,
+    "output_tokens": 39,
+    "elapsed_ms": 859,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "alerts": [
+    {
+      "level": "info",
+      "code": "no_explicit_issue",
+      "message": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "paths": []
+    },
+    {
+      "level": "blocker",
+      "code": "merge_markers",
+      "message": "新增行包含完整的合并冲突标记序列，请人工检查。",
+      "paths": [
+        ".buildkite/pipeline.yml"
+      ]
+    }
+  ],
+  "readiness": "rework",
+  "review_summary": "共 1 个文件，折叠 0 个，建议抽样 0 个。模型未收到完整补丁的文件有 0 个。\n先看 `.buildkite/pipeline.yml`。该改动直接更新持续集成使用的虚拟机镜像版本，但文件中残留了合并冲突标记，需人工确认最终保留的镜像配置。",
+  "draft": [
+    {
+      "paths": [
+        ".buildkite/pipeline.yml"
+      ],
+      "evidence_ids": [],
+      "text": "请核对 `.buildkite/pipeline.yml`。新增行包含完整的合并冲突标记序列，请人工检查。"
+    }
+  ],
+  "iteration": {
+    "repo": "elastic/fleet-server",
+    "pr": 8415,
+    "head_sha": "f0c6a1f22584117d5f4d6fd65c6d546a425588f2",
+    "run_id": "3a8002d4d79249fb8788dff0e8e9a06a",
+    "previous_head_sha": null,
+    "revision": 1,
+    "states": [
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "3a8002d4d79249fb8788dff0e8e9a06a",
+        "snapshot": {
+          "repo": "elastic/fleet-server",
+          "pr": 8415,
+          "base_sha": "14298d131e51f599c36792c5494c75e091015c78",
+          "head_sha": "f0c6a1f22584117d5f4d6fd65c6d546a425588f2",
+          "merge_base_sha": "14298d131e51f599c36792c5494c75e091015c78",
+          "metadata_sha256": "9f88d65d64c237097eb68b23c1e7c6dc56cdfec86f1e094028d5f6c49dce0645"
+        },
+        "path": ".buildkite/pipeline.yml",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "8149c0f91523ca4d80e6743262854172fe1ae14d",
+          "new_blob": "11bb138c53125847b8a7f70d04886ce57c189b7d",
+          "patch_sha256": "314315e144548489606789a4dd119812928625ccb1e1fdee674e65f2c0035769",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      }
+    ],
+    "changes": {
+      "added": [
+        ".buildkite/pipeline.yml"
+      ],
+      "removed": [],
+      "modified": [],
+      "unchanged": [],
+      "stale": [],
+      "inherited": []
+    },
+    "requests": [],
+    "new_scope": []
+  },
+  "review_gate": "rework"
+}

@@ -4,6 +4,17 @@ skpro/
 .lsp/
 .vscode/
 .env
+.env.*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+.reviewpilot/
+*.pfx
+*.pem
+*.key
+**/.secrets.toml
 .venv/
 venv/
 pr_agent/settings/.secrets.toml

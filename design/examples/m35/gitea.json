@@ -1,0 +1,247 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "27e49dad1c244c4ebd38b7411a16c858",
+  "snapshot": {
+    "repo": "go-gitea/gitea",
+    "pr": 34105,
+    "base_sha": "55a69ae4c63ee8551eadb161cb901ba0a2a2e194",
+    "head_sha": "6506b5ab216ed2a2fd4ace7a57d2a62174f9d918",
+    "merge_base_sha": "55a69ae4c63ee8551eadb161cb901ba0a2a2e194",
+    "metadata_sha256": "80963f5ff904262a8f459129ec46af3feec9684625e937a655e4c7820517bef3"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m3.5",
+  "engine_source_sha256": "2c5cfd11012c24f6074f2ff6812da7e6f486bb2276ea51195e85b540a277c6f6",
+  "routing": {
+    "dispute": {
+      "policy": "auto",
+      "status": "not_needed",
+      "paths": [],
+      "evidence_ids": []
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 0,
+          "input_tokens": 1130,
+          "output_tokens": 63,
+          "elapsed_ms": 844,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      }
+    ]
+  },
+  "compression": {
+    "representatives": {},
+    "reused": [],
+    "incremental": {
+      "mode": "initial",
+      "previous_head_sha": null,
+      "metadata_changed": false,
+      "intent": {
+        "title": "10d28dd9691941f7af8a0ac1065a50beec0c2f7af51448b9863fe64ead4a883f",
+        "lines": [
+          "2c50d0b29a5807c1d92d"
+        ],
+        "limited": false
+      },
+      "origins": {},
+      "invalidated": {},
+      "reused_diff_bytes": 0,
+      "changed_paths": [],
+      "submitted_files": [
+        "routers/web/repo/view_home.go",
+        "tests/integration/links_test.go"
+      ],
+      "pending_request_count": 0,
+      "context_truncated": false,
+      "fallback_reason": null
+    },
+    "total_diff_bytes": 2057,
+    "repeated_diff_bytes_omitted": 0
+  },
+  "expected_files": 2,
+  "inventory": "complete",
+  "files": [
+    {
+      "path": "routers/web/repo/view_home.go",
+      "change": "modified",
+      "added": 14,
+      "removed": 1,
+      "patch_sha256": "b6e09fd68ed070c8267557e497739fe516839736df0e8d1ec347840ac45b694d",
+      "acquisition": "complete",
+      "old_blob": "3561db91010edde98c91e5bf0eff367d27b933b0",
+      "new_blob": "f69336a014524260845f268153e757747651f134",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增在源码路径带 raw 参数时跳转到原始文件地址的逻辑，正是标题所述功能。"
+    },
+    {
+      "path": "tests/integration/links_test.go",
+      "change": "modified",
+      "added": 1,
+      "removed": 0,
+      "patch_sha256": "546ff1ef17a89964d251960f332d35bc490b484f36bbc61561b1cda861fe5e4c",
+      "acquisition": "complete",
+      "old_blob": "5197601bbfde8e05da067e09fc77f1b18ff9c52f",
+      "new_blob": "ec59e147d2a11a2ef377ce7d03459d3fed33c18e",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "集成测试验证带 raw 参数时跳转到原始路径，直接覆盖该新行为。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "routers/web/repo/view_home.go"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "supporting",
+      "topic": "核对配套修改",
+      "paths": [
+        "tests/integration/links_test.go"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [],
+  "evidence": [],
+  "warnings": [],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 1130,
+    "output_tokens": 63,
+    "elapsed_ms": 1047,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "alerts": [],
+  "readiness": "ready",
+  "review_summary": "共 2 个文件，折叠 0 个，建议抽样 0 个。模型未收到完整补丁的文件有 0 个。\n先看 `routers/web/repo/view_home.go`。新增在源码路径带 raw 参数时跳转到原始文件地址的逻辑，正是标题所述功能。",
+  "draft": [],
+  "iteration": {
+    "repo": "go-gitea/gitea",
+    "pr": 34105,
+    "head_sha": "6506b5ab216ed2a2fd4ace7a57d2a62174f9d918",
+    "run_id": "27e49dad1c244c4ebd38b7411a16c858",
+    "previous_head_sha": null,
+    "revision": 1,
+    "states": [
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "27e49dad1c244c4ebd38b7411a16c858",
+        "snapshot": {
+          "repo": "go-gitea/gitea",
+          "pr": 34105,
+          "base_sha": "55a69ae4c63ee8551eadb161cb901ba0a2a2e194",
+          "head_sha": "6506b5ab216ed2a2fd4ace7a57d2a62174f9d918",
+          "merge_base_sha": "55a69ae4c63ee8551eadb161cb901ba0a2a2e194",
+          "metadata_sha256": "80963f5ff904262a8f459129ec46af3feec9684625e937a655e4c7820517bef3"
+        },
+        "path": "routers/web/repo/view_home.go",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "3561db91010edde98c91e5bf0eff367d27b933b0",
+          "new_blob": "f69336a014524260845f268153e757747651f134",
+          "patch_sha256": "b6e09fd68ed070c8267557e497739fe516839736df0e8d1ec347840ac45b694d",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "27e49dad1c244c4ebd38b7411a16c858",
+        "snapshot": {
+          "repo": "go-gitea/gitea",
+          "pr": 34105,
+          "base_sha": "55a69ae4c63ee8551eadb161cb901ba0a2a2e194",
+          "head_sha": "6506b5ab216ed2a2fd4ace7a57d2a62174f9d918",
+          "merge_base_sha": "55a69ae4c63ee8551eadb161cb901ba0a2a2e194",
+          "metadata_sha256": "80963f5ff904262a8f459129ec46af3feec9684625e937a655e4c7820517bef3"
+        },
+        "path": "tests/integration/links_test.go",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "5197601bbfde8e05da067e09fc77f1b18ff9c52f",
+          "new_blob": "ec59e147d2a11a2ef377ce7d03459d3fed33c18e",
+          "patch_sha256": "546ff1ef17a89964d251960f332d35bc490b484f36bbc61561b1cda861fe5e4c",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      }
+    ],
+    "changes": {
+      "added": [
+        "routers/web/repo/view_home.go",
+        "tests/integration/links_test.go"
+      ],
+      "removed": [],
+      "modified": [],
+      "unchanged": [],
+      "stale": [],
+      "inherited": []
+    },
+    "requests": [],
+    "new_scope": []
+  },
+  "review_gate": "ready"
+}

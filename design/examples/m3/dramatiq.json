@@ -1,0 +1,4022 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+  "snapshot": {
+    "repo": "Bogdanp/dramatiq",
+    "pr": 737,
+    "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+    "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+    "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+    "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m3.0-dev",
+  "engine_source_sha256": "babc1fdd1a09bc43036b2083e4f07da8fec8f519438f96cebeb8d026a6c2e9c8",
+  "routing": {
+    "dispute": {
+      "policy": "auto",
+      "status": "informational",
+      "paths": [
+        "dramatiq/__init__.py",
+        "dramatiq/asyncio.py"
+      ],
+      "evidence_ids": [],
+      "reason": "bulk_outlier",
+      "focus": "formatting",
+      "stop_reason": "complete"
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 2,
+          "tool_calls": 0,
+          "input_tokens": 4207,
+          "output_tokens": 371,
+          "elapsed_ms": 3546,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 0,
+          "input_tokens": 766,
+          "output_tokens": 19,
+          "elapsed_ms": 1609,
+          "metering": "reported"
+        }
+      }
+    ]
+  },
+  "compression": {
+    "representatives": {
+      "dramatiq/__main__.py": "dramatiq/__init__.py",
+      "dramatiq/brokers/rabbitmq.py": "dramatiq/__init__.py",
+      "dramatiq/brokers/redis.py": "dramatiq/__init__.py",
+      "dramatiq/brokers/stub.py": "dramatiq/__init__.py",
+      "dramatiq/common.py": "dramatiq/__init__.py",
+      "dramatiq/encoder.py": "dramatiq/__init__.py",
+      "dramatiq/errors.py": "dramatiq/__init__.py",
+      "dramatiq/generic.py": "dramatiq/__init__.py",
+      "dramatiq/logging.py": "dramatiq/__init__.py",
+      "dramatiq/middleware/__init__.py": "dramatiq/__init__.py",
+      "dramatiq/middleware/age_limit.py": "dramatiq/__init__.py",
+      "dramatiq/middleware/callbacks.py": "dramatiq/__init__.py",
+      "dramatiq/middleware/group_callbacks.py": "dramatiq/__init__.py",
+      "dramatiq/middleware/pipelines.py": "dramatiq/__init__.py",
+      "dramatiq/middleware/prometheus.py": "dramatiq/__init__.py",
+      "dramatiq/middleware/retries.py": "dramatiq/__init__.py",
+      "dramatiq/middleware/shutdown.py": "dramatiq/__init__.py",
+      "dramatiq/middleware/threading.py": "dramatiq/__init__.py",
+      "dramatiq/middleware/time_limit.py": "dramatiq/__init__.py",
+      "dramatiq/rate_limits/__init__.py": "dramatiq/__init__.py",
+      "dramatiq/rate_limits/backends/__init__.py": "dramatiq/__init__.py",
+      "dramatiq/rate_limits/backends/memcached.py": "dramatiq/__init__.py",
+      "dramatiq/rate_limits/backends/redis.py": "dramatiq/__init__.py",
+      "dramatiq/rate_limits/backends/stub.py": "dramatiq/__init__.py",
+      "dramatiq/rate_limits/bucket.py": "dramatiq/__init__.py",
+      "dramatiq/rate_limits/concurrent.py": "dramatiq/__init__.py",
+      "dramatiq/rate_limits/rate_limiter.py": "dramatiq/__init__.py",
+      "dramatiq/rate_limits/window.py": "dramatiq/__init__.py",
+      "dramatiq/results/__init__.py": "dramatiq/__init__.py",
+      "dramatiq/results/backend.py": "dramatiq/__init__.py",
+      "dramatiq/results/backends/__init__.py": "dramatiq/__init__.py",
+      "dramatiq/results/backends/memcached.py": "dramatiq/__init__.py",
+      "dramatiq/results/backends/redis.py": "dramatiq/__init__.py",
+      "dramatiq/results/backends/stub.py": "dramatiq/__init__.py",
+      "dramatiq/results/errors.py": "dramatiq/__init__.py",
+      "dramatiq/results/middleware.py": "dramatiq/__init__.py",
+      "dramatiq/results/result.py": "dramatiq/__init__.py",
+      "dramatiq/threading.py": "dramatiq/__init__.py",
+      "dramatiq/watcher.py": "dramatiq/__init__.py",
+      "dramatiq/cli.py": "dramatiq/canteen.py",
+      "dramatiq/compat.py": "dramatiq/canteen.py",
+      "dramatiq/rate_limits/backend.py": "dramatiq/middleware/middleware.py",
+      "dramatiq/rate_limits/barrier.py": "dramatiq/middleware/middleware.py",
+      "tests/benchmarks/test_redis_cli.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/common.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/conftest.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/middleware/test_prometheus.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/middleware/test_retries.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/middleware/test_shutdown.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/middleware/test_threading.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/middleware/test_time_limit.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_actors.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_barrier.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_bucket_rate_limiter.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_callbacks.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_canteen.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_cli.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_common.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_composition.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_concurrent_rate_limiter.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_encoders.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_generic_actors.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_messages.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_pidfile.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_redis.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_results.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_stub_broker.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_watch.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_window_rate_limiter.py": "tests/benchmarks/test_rabbitmq_cli.py",
+      "tests/test_worker.py": "tests/benchmarks/test_rabbitmq_cli.py"
+    },
+    "reused": [],
+    "total_diff_bytes": 36513,
+    "repeated_diff_bytes_omitted": 26621
+  },
+  "expected_files": 83,
+  "inventory": "complete",
+  "files": [
+    {
+      "path": "dramatiq/__init__.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "e8fd1762f4bb505122eec60fee70c53d0f22b4d19bae2ef98b6c0d77942d934f",
+      "acquisition": "complete",
+      "old_blob": "16417503585abee93e8eed32a7fbf7af369ac672",
+      "new_blob": "bcf5c121d86f169848f230ece5b4f8bc08645384",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "包入口加入延迟注解，是全局统一注解写法的一部分。"
+    },
+    {
+      "path": "dramatiq/__main__.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "3bd89b7ff96d3e9202c3fde4c80dee274f41aa3997e74d899740843dba681b8a",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "d27969b23944c5c82c7f5844184440a9b4415260",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/asyncio.py",
+      "change": "modified",
+      "added": 4,
+      "removed": 2,
+      "patch_sha256": "388bf7f89a7268702fad8f5454406843d15d2e5cb720e1f12dac9d146005de27",
+      "acquisition": "complete",
+      "old_blob": "60c225a002b3ca32fbccadaf427fe26804210a7f",
+      "new_blob": "35b0a186bbd6473382b3ec36d27ffe7e8d3ff305",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "为类型注解启用延迟求值并去掉字符串引号，属于本次统一注解写法的核心改动。"
+    },
+    {
+      "path": "dramatiq/brokers/rabbitmq.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "e0d5d196308a8f6c892893bd0b2e1a4d244620d3b95bb138dae9e7a945ff42ac",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "3c06e4028f2edcef37c1c55c9fd78a0e2d82b650",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/brokers/redis.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "5584320ee7e3f3951129d2026af4981a543c9c5548d065fa6aa24b69e5ba1cf5",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "9444345ed8353ef1017bddca6d3b43ee494278dc",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/brokers/stub.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "8d39f98ce11c10d64ee50a3c4d4d84442e6c6298c39bbd5a09f76390fefcffe5",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "b8a3a854ee9946ed98d3431d3d10994064de0f08",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/canteen.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 1,
+      "patch_sha256": "735bab519d9bd59db897c354441217b7852978fba74169e9f318040afed55d91",
+      "acquisition": "complete",
+      "old_blob": "a74137b4de88d3b79e2fa463532d341487081189",
+      "new_blob": "e026305c9a0253fa98f15dc8a7d2c4c02d6a56ce",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "模块加入延迟注解并调整注释与导入间距，服务同一目标。"
+    },
+    {
+      "path": "dramatiq/cli.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 1,
+      "patch_sha256": "ae1cd204eaf072b045ecabc7c6f26fc401a21d8691e2b8127cd2b623b954accd",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "a56e54768757c46a54928acc24e7245176d31e5e",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/common.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "f94d7f1d20448435c694c2b7519dc55a3084173212403d88523d9b04142e4926",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "a37b34f9660dc659f15dc9102f7d58417d495155",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/compat.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 1,
+      "patch_sha256": "7e2ce312f162f419cc6fbcbcc04612f273627c2cebfb3b7e1c411afd0715d118",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "b83856fd02db2dad9bc7175deaaa78ffe4a4ddcc",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/encoder.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "d1db9b5d06a6bc1d57dbfb58ece62e6c963e456d2f6ec5e94254c92d261bd7a0",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "c5b911a3228fd795868107d0b16743f01988946e",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/errors.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "42eb2395848e2f6e26f8f94231d83dac73640a9a84fe2da64cbb8fc8c1d5b7ca",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "bc8a0fcf1f6b4e90f150facfc3a8e437f4143fd9",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/generic.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "013187574359338223e788a0ddc8cdf73a110ade35cea96c014d7448cea862be",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "a1314cfef3e9c39d1b027c74af07902987d0fc16",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/logging.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "4830ba141d0eba463d911cb0f84b729808f934a35276cea671e6708254634545",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "f6df1906570a30f86e16ad76b4c5c9f3c104e690",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/message.py",
+      "change": "modified",
+      "added": 6,
+      "removed": 4,
+      "patch_sha256": "9042438d66c1076ecb0dfb21b1f548ddc3fb1d0d41c49df8c07cc8246d4ff6f9",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "5e72a67efc27a02bb99ed4f78913eb9972511392",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "消息类启用延迟注解并去掉返回类型中的字符串引号，是核心改动。"
+    },
+    {
+      "path": "dramatiq/middleware/__init__.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "2191b8e4cab1d99b47f5ae79b8569f334dd971c5d49091fb985a7f13dae07e1c",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "453c3673182a77f67a9d618afb7e29d0f371e597",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/middleware/age_limit.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "1534cba864540895cec3c1003fa018f041fb07b9115d24c35502e8aa9edf955a",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "eacc3aa443f56d90b48dcf3d109acca5a0d6b515",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/middleware/callbacks.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "534684cfedd8064a3ef5389c6be11ba8e03d4f14cceb9479ab39af9a7002c70f",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "dc74c4e668e459a3bf4beb9ea98722a3eb5daed4",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/middleware/current_message.py",
+      "change": "modified",
+      "added": 4,
+      "removed": 2,
+      "patch_sha256": "de1dc1fe638c44f226e45422ee22d1d5eed4fc2af5b2acd2871cf2789df0b03e",
+      "acquisition": "complete",
+      "old_blob": "d6c1a7a9c38379c55e65c43f747868d185f576bb",
+      "new_blob": "838ac3109d9386b5c555498bc2d2155c24020f31",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "同样启用延迟注解并简化当前消息的类型标注，直接服务本次目标。"
+    },
+    {
+      "path": "dramatiq/middleware/group_callbacks.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "76c880a34ab545d68d13be26635779a4b4197dd31cf16244aea79de9c82c397f",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "341d988951e744277847d2162aea22e9fe58f45d",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/middleware/middleware.py",
+      "change": "modified",
+      "added": 3,
+      "removed": 0,
+      "patch_sha256": "126bcd52359e0a37f501bd4f09abd20431228e7576b734c27773a9adf07ff016",
+      "acquisition": "complete",
+      "old_blob": "437bf6e9d22f387f9f27580e5ff5d9039bf244ce",
+      "new_blob": "758a60c8ce3544bf5c2b8ece3ffa41963dfd6947",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "中间件基类加入延迟注解，属于统一注解改动。"
+    },
+    {
+      "path": "dramatiq/middleware/pipelines.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "05a056f361c2f1eb1261d5c0f1b5b42135adafd86548004558583a15e08a74e8",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "96bea689fda9b31ac2e8042b2b20d80f036aa21a",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/middleware/prometheus.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "57167f5b8afeacd5c73ecfe255627f18e40926b4c1e6e96e225757b4011dc478",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "7945a25179e6f03cba42bb9a292e4d57842d9fed",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/middleware/retries.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "e906c8b0d4d9cf4761486f7fac9c0b424db8899f522d5fd8db9104d99eee35f2",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "f4554593be0209046d58c37d05f0a9c93c38aa40",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/middleware/shutdown.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "62729758fed8916f6633fdf80deff6d7166ae81b75fed3ef0a0550b17b541591",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "368bd141bfcd0837330130ed756371095d77a9a7",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/middleware/threading.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "e960004efaa8ed06d794b2938450090d4b15c96cfe7ce715c61b8d4803c03ada",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "c58929207a20b4b1d09fe052aea6ef6cfc5fe6c4",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/middleware/time_limit.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "0be67f830f4e41581e663a7e6faca1450c514856231fb3259deab653ed2952c3",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "42dfafada4711f16eaa55292b4ac3b6845324b88",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/rate_limits/__init__.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "61973e89a360dd2eaad2a66c81b5407999f44d27f80ac0148995ed47473259e4",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "0d1fd8d493888a3f653c672434018ef7e803d201",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/rate_limits/backend.py",
+      "change": "modified",
+      "added": 3,
+      "removed": 0,
+      "patch_sha256": "9d83e11874c178e7088a599fa1d1f7355e5e092a791550d871be7cbac8fe146b",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "63b1feadba5a2e104455c1d19472e0c4dc3e0c89",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/rate_limits/backends/__init__.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "0a3ba49dd979724693985eb93381d4e0a4180005571d9b802d74614562499c21",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "49071f22c3cc640eb83e4d1b1f1261ae5d2a554b",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/rate_limits/backends/memcached.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "8737161f8c4a9a587fcf71b9c75da03fe76cc21f1f075d33a5a1c977640e4849",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "691f5b556a4d9cfacaf0b9fb2c81723ecb849030",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/rate_limits/backends/redis.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "3d0a68838d9fbafea68a20c77a3de02e61fdc84a99e67930ff0011049038ae69",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "7c0f10b09f4f80b611ca5f58dce99d2ad337bc70",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/rate_limits/backends/stub.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "b2fcb7d3dfca8fa35301999ff7bc3603fffdd7e9a1ab52e58849e236beb0c1da",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "a5fb7002650ed1d15785fb8d1bc9cdc12b82fccf",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/rate_limits/barrier.py",
+      "change": "modified",
+      "added": 3,
+      "removed": 0,
+      "patch_sha256": "dd76ab3dd2b0504d8673e56a11830bb0500614e207e1cf05e454f01856dfa2e9",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "28d56e1aaa15fd8164beec1b4d9cafbf97cbacde",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/rate_limits/bucket.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "0adcbfd102299f68bd6936e6b32cea88ce2d893c8304fc8b102d82af5aada859",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "70646d75e93d370c71c035f24e87dfededb60191",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/rate_limits/concurrent.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "a55f66ed52daa32062234d1c787d5001d5e7e322383f94adeb2edc5421b8de3c",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "7ea2f38252993164fc0a76eefbc5457476cc9bd5",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/rate_limits/rate_limiter.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "60ecaa25d246236f5a745b2cd468f926ffa465e30d4d2fbd48db5fb70296a18e",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "0962bb5ad4d38ede1303ddd4f7d6dae8bd0eb315",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/rate_limits/window.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "f895016bf421013d4b48b44a91c9dcd6e66aa38540668be14c7539d3816801dc",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "af159d040f8637decfe47d7f43c1d61bbc75cd62",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/results/__init__.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "a70f791c39f2ef08d2f32f51b4a223b2ba25eb2aeb80836c3cd66db8ebd35fe5",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "b615c34fb553e3f416644dd549ac91d1981c95e3",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/results/backend.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "563b3096104907bbfb699964e0342ecc9f3535246888186bde46d5945ff30164",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "c969fd786c96201e75ba295c8968228e1fadc693",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/results/backends/__init__.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "4836581cc6bcffb350f24acb00083e61c7421f1c60d1a296002ddbad0aa4a02a",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "29e273257308f33638c05ac1ffc0db1a5f6961f0",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/results/backends/memcached.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "88fa411eeefc99f4baf7fb071b8e9bd04430a1ff8514c2e874d34abba910f2cc",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "d079d3d4546cd0a27e57c983ffc0ff7201ff6468",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/results/backends/redis.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "27033d301625ca5829afbe8d43193ba87dda01d85acd257d67a8c2ec50412d9a",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "bd9e127728e885953ecf3ad4767179d758ab1908",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/results/backends/stub.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "91fdc162bdee1cfb82bd7b6b1828a380c483e94a553ab4b7ecd4c7f53dfdf663",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "fc2aadc9f396131272278cf29b2bc161b84f64f1",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/results/errors.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "19e2dca576d774263ef255f6bb108c737e0f4fb0f8936513939cfe17c505a36d",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "9355f23dc7d50c336a4a6d3b21c9eb035117a9e5",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/results/middleware.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "e07fcdbe49284cc1e6810a1c46ee37836c3ae6e51bfcd734847cb78e65a2ac7c",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "3ce5ef83771a9aa9d111aa0a15b5a0a87250a8ff",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/results/result.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "b9e1edc97cd143f5d60b3e1d2aff0516557006677644ba396a101a98e0036f9b",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "be886b54ea42468b18638e386d8fd8ac4bcaaaca",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/threading.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "29fe72cd87c575bcf217f5924214485f697b6d48454882da0c4e7adc04f6b860",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "a26fd698248fa51fee3773a25752d4df23bd39a3",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/watcher.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "227f0d967fa9bdb889d88c88fded74fddb332ca8012ab35c20fd3b940802f9c4",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "2833524aaf51e2c3d0a46324592f03b03326860d",
+      "role": "source",
+      "scope": "core",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "dramatiq/worker.py",
+      "change": "modified",
+      "added": 6,
+      "removed": 4,
+      "patch_sha256": "94e435efc7aecc05efcc0a9b7755429d0be403f50d679edda4aa708a39f4a3ab",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "7e41bae33369638114ad641769432223d6d235a7",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "工作线程相关类型标注去掉引号并启用延迟注解，直接服务目标。"
+    },
+    {
+      "path": "setup.cfg",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "05f3a696c0754cc1ddfd692e3a22cf4ee405ed1facca64f9430d27e653dfd7b0",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "9e3bda0a985473d745c63dbd094a99b34925da28",
+      "role": "source",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "配置让导入排序工具自动添加延迟注解，支撑统一注解与测试目录检查。"
+    },
+    {
+      "path": "tests/benchmarks/test_rabbitmq_cli.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "c04e232902c3dd1cddf825e69382de6729eaa9bf568fc4c02f6bcd372c5e8a69",
+      "acquisition": "complete",
+      "old_blob": "cb7e6d2fd4b701269c96d21ea19a0d63cdd1e3dc",
+      "new_blob": "2a4ff83a7c29b6f73ebb1e93598ea6fb95976e3e",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "基准测试文件加入延迟注解，配合统一写法。"
+    },
+    {
+      "path": "tests/benchmarks/test_redis_cli.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "b17845ed46d60401326916a34e79d903a278e0033d88a1725286a1e6a324580b",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "9567e5cb51d423792a1fc891423998bacdbe6e39",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/common.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "d15dd731e7b2c124b5d7dd34139a7629bc79c04392cec953be09202ccfb5a79a",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "52b22ea4a7016fe5116b42605d522d325e80f063",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/conftest.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "4cdb396ea176b2eb85e9c5f98eb66c25e2f68ce068374d6288bee8ce09e130a8",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "74fc7273c4b5551f8bf83a8c958cd74d785ee96a",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/middleware/test_asyncio.py",
+      "change": "modified",
+      "added": 5,
+      "removed": 2,
+      "patch_sha256": "c9ce6ec1918ed9b1a20f14e1a2c91d609f6fff33f980d6c3470375b300d8b939",
+      "acquisition": "complete",
+      "old_blob": "d49f7d93ca5276899c9991e0eaca5f15bbbeb320",
+      "new_blob": "246a68758a9744a2de6bcff6c2e764932e2df48c",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "测试文件加入延迟注解并整理导入顺序，属于配套改动。"
+    },
+    {
+      "path": "tests/middleware/test_prometheus.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "c4bc9d8d029b59bf909e4cfe0762a07c4e004d0328fcaf819244357116cb6b28",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "6aa2ca22e39061eac4fb44db4de28a15896adcbd",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/middleware/test_retries.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "7683aa0e32127ee20c3dae1fa6897088cbed39e9bca1b25199721d3100a53731",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "74a0e10e677354d0e23898094407457ba5697c3a",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/middleware/test_shutdown.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "cc3ac459f97c551d3e94f771f0bf2d95dd6022987b31ccd5572a7f628d2b10bb",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "bcb31415caeaef012570462e031d562e525740d7",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/middleware/test_threading.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "b5f6c73bc6220eb653e500094303709bdccb72fdbcda270614c9d30ae75031c5",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "bce3ca4e0d479c8219c62fe1261bc4a1e93f716f",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/middleware/test_time_limit.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "75a17e3b82a45802e94b6ce06bd7a785dd6d136410f2384ff919ce3dfc91cc5e",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "2c1861002b7dd23b1740656bf55ee8e19b7dcc8d",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_actors.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "beccf214cbe4750a6d8e8cd4a4511274a311dc408ecc4d13b5cec6a1f13765ba",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "035120474f4f22036803fa622c51de00718bc4dc",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_barrier.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "231b2a4bb9ad05be49add328bd7c0aa6a53972bbf8fdd30328807d7dc3eb03b2",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "9192c0f244b5a92e204773d11e2b306fc0ce9fc2",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_broker.py",
+      "change": "modified",
+      "added": 3,
+      "removed": 0,
+      "patch_sha256": "2014a13de118a641a59960bcca24706d2fffaab232ff08222a892139b7c55e05",
+      "acquisition": "complete",
+      "old_blob": "8ce0e14a1e0dcd26ea13e2ac487c1c31645d1c39",
+      "new_blob": "a59bdd08bddfd22eb5565e0657b7bc19fcb3ee7d",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "测试文件加入延迟注解并调整导入分组，配合统一注解与导入排序。"
+    },
+    {
+      "path": "tests/test_bucket_rate_limiter.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "301ecd88c5993b967e4a3436272871381f97462a7cfa8b2f06ee7694eeaa960a",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "81e0856370bdb9afc890738ca8da19547db6b1e8",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_callbacks.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "f899785452426ce7707d5c79ea3130e36f0900af94cb588d38f9daaf41e27222",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "1675c8d3cb08c6035911aa32649c88d06f12c470",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_canteen.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "977f7c0afec1ee34fad883e1bd3f8ea7aaf7c362d4d951ef840e96f387231473",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "92c70934a6de09c33fcb104c6c266c4e273a0915",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "1002fb93923bc2c2a23b5e38067f5ea1f3e31b3e06d29a578e62b19d8c0d1dd1",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "1ceaffba67c4dd4b539ba9bbc86f0507785b35e9",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_common.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "71ed74fe6bd0c2b70d388d848d12d63cec6fbd45f15313b687ef60ba1da6715c",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "c4527ec58cf69d21af86c2321078565079364102",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_composition.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "1edccc64dbfc944d669a40c36e50caafafc06b2a31532153e4d39fe205b3c936",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "afc4238298108137fa7c3fc4539e8a9eb44d7f82",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_concurrent_rate_limiter.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "e6706ee21c56e5cfc7938114ca08c04d39bede8856b59d69a64b069ab88d2b7c",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "74977d3a1f436a17f6faea0b25bf33d1560abbd6",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_encoders.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "b4f5ae7e4dae9979ebafb7247abc6271575f8d54219ddcf5c20305ec2704b43d",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "a11f690a2f6c77a2e466d63f096e298c7efe0921",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_generic_actors.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "cad32d42ae437907707b9689166d45cd7220f2d21fbce041d0e4b21fc5ce7cca",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "e59d5651fe21f137eb468314d949090398552986",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_messages.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "c41dfd6b7a0d4cf6f6a19e32274989ee1fcd93b4b528e7d58fff710f4e49e86d",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "c0838ab53d4b8a3b872095888a4e5edc78124b26",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_pidfile.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "f1b5e04b1a4e9653cc1a83667ff47376b7e5657e23177d92d3d4771217898970",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "af3089b13633c334d6867504dae06611a9b80f1c",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_rabbitmq.py",
+      "change": "modified",
+      "added": 3,
+      "removed": 1,
+      "patch_sha256": "20979ae8cf4c4d7d70bb76af088b5da5e3abbf13e71f1774f76e872d8899a006",
+      "acquisition": "complete",
+      "old_blob": "667beb6fec5e714df68e991d4fc175afe0cce4f0",
+      "new_blob": "162132528264449270194120ae77fad570f589bc",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "测试文件加入延迟注解并重排导入，属于配套的格式统一。"
+    },
+    {
+      "path": "tests/test_redis.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "a93412c783b1faa675677a3f3469329916ff77b8cd265679a87981d05a23da2b",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "7ca445f688e91e0e7cd92926e9ef18b8bf12c788",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_results.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "5b558c205b966c7592bbe62459a1a11d0921e0f4f33f154c683bdbe007f7db17",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "0d7116f4bd3b1d843210cbb8a6fb2eba6f42f28f",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_stub_broker.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "3b53cd87ef2af36acf7c3d2d7b597a45479e2e14cedce2110985cab9e0ffb9d7",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "43979dab5e5f00d7d936a0feb3e2f1c4897687a0",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_watch.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "cd505966e78bff849962edc1e2a937e0a2f295618130d2dd6fa5dd6e34ef05f2",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "c81561cccc30d0a1bc0dd071691f66b42e4bd127",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_window_rate_limiter.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "139e55e6faa583ade5eac3c495a5c08fbde2cda5a6303d9010297bc04ce7cdf8",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "7196b18327a44bcc777f899af82de53abd4bf430",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tests/test_worker.py",
+      "change": "modified",
+      "added": 2,
+      "removed": 0,
+      "patch_sha256": "812e589241f6bc72bd420c45dd59dbce9f1dd6ed04f6bf3a896cda72f47bd18b",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "e573c3897d1e46a91c1781e207758bd9999dca10",
+      "role": "test",
+      "scope": "supporting",
+      "method": "sample",
+      "model_input": "none",
+      "analysis": "not_run",
+      "reason": "按相同增删行归入代表组。模型未单独读取，请人工确认抽样。"
+    },
+    {
+      "path": "tox.ini",
+      "change": "modified",
+      "added": 1,
+      "removed": 1,
+      "patch_sha256": "f7cbf570d2fe2ba710b2f43e57414dfc7f10da39ed719eaf8a13ae34c009f7d8",
+      "acquisition": "complete",
+      "old_blob": null,
+      "new_blob": "923741e7695cd845a43520cf6a9148bfa8ba4d7f",
+      "role": "config",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "在持续集成配置中把测试目录纳入导入排序检查，服务于统一代码风格的目标，需确认测试目录现有导入是否已全部符合排序规则。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "dramatiq/message.py",
+        "dramatiq/worker.py"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "pattern-dd7e7e4d5bbebb06",
+      "topic": "优先检查核心修改 · 40 份增删行完全相同，2 份另含 4 行改动。先亲审样本和偏离项。",
+      "paths": [
+        "dramatiq/__init__.py",
+        "dramatiq/asyncio.py",
+        "dramatiq/middleware/current_message.py",
+        "dramatiq/__main__.py",
+        "dramatiq/brokers/rabbitmq.py",
+        "dramatiq/brokers/redis.py",
+        "dramatiq/brokers/stub.py",
+        "dramatiq/common.py",
+        "dramatiq/encoder.py",
+        "dramatiq/errors.py",
+        "dramatiq/generic.py",
+        "dramatiq/logging.py",
+        "dramatiq/middleware/__init__.py",
+        "dramatiq/middleware/age_limit.py",
+        "dramatiq/middleware/callbacks.py",
+        "dramatiq/middleware/group_callbacks.py",
+        "dramatiq/middleware/pipelines.py",
+        "dramatiq/middleware/prometheus.py",
+        "dramatiq/middleware/retries.py",
+        "dramatiq/middleware/shutdown.py",
+        "dramatiq/middleware/threading.py",
+        "dramatiq/middleware/time_limit.py",
+        "dramatiq/rate_limits/__init__.py",
+        "dramatiq/rate_limits/backends/__init__.py",
+        "dramatiq/rate_limits/backends/memcached.py",
+        "dramatiq/rate_limits/backends/redis.py",
+        "dramatiq/rate_limits/backends/stub.py",
+        "dramatiq/rate_limits/bucket.py",
+        "dramatiq/rate_limits/concurrent.py",
+        "dramatiq/rate_limits/rate_limiter.py",
+        "dramatiq/rate_limits/window.py",
+        "dramatiq/results/__init__.py",
+        "dramatiq/results/backend.py",
+        "dramatiq/results/backends/__init__.py",
+        "dramatiq/results/backends/memcached.py",
+        "dramatiq/results/backends/redis.py",
+        "dramatiq/results/backends/stub.py",
+        "dramatiq/results/errors.py",
+        "dramatiq/results/middleware.py",
+        "dramatiq/results/result.py",
+        "dramatiq/threading.py",
+        "dramatiq/watcher.py"
+      ],
+      "samples": [
+        "dramatiq/__init__.py"
+      ],
+      "exceptions": [
+        "dramatiq/asyncio.py",
+        "dramatiq/middleware/current_message.py"
+      ]
+    },
+    {
+      "id": "pattern-70e6a8d212477d33",
+      "topic": "优先检查核心修改 · 3 份增删行完全相同。先亲审代表样本。",
+      "paths": [
+        "dramatiq/canteen.py",
+        "dramatiq/cli.py",
+        "dramatiq/compat.py"
+      ],
+      "samples": [
+        "dramatiq/canteen.py"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "pattern-4a70b61d14352d31",
+      "topic": "优先检查核心修改 · 3 份增删行完全相同。先亲审代表样本。",
+      "paths": [
+        "dramatiq/middleware/middleware.py",
+        "dramatiq/rate_limits/backend.py",
+        "dramatiq/rate_limits/barrier.py"
+      ],
+      "samples": [
+        "dramatiq/middleware/middleware.py"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "supporting",
+      "topic": "核对配套修改",
+      "paths": [
+        "setup.cfg",
+        "tests/middleware/test_asyncio.py",
+        "tox.ini"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "pattern-78ad27cc18da334a",
+      "topic": "核对配套修改 · 28 份增删行完全相同，1 份另含 1 行改动，1 份另含 2 行改动。先亲审样本和偏离项。",
+      "paths": [
+        "tests/benchmarks/test_rabbitmq_cli.py",
+        "tests/test_broker.py",
+        "tests/test_rabbitmq.py",
+        "tests/benchmarks/test_redis_cli.py",
+        "tests/common.py",
+        "tests/conftest.py",
+        "tests/middleware/test_prometheus.py",
+        "tests/middleware/test_retries.py",
+        "tests/middleware/test_shutdown.py",
+        "tests/middleware/test_threading.py",
+        "tests/middleware/test_time_limit.py",
+        "tests/test_actors.py",
+        "tests/test_barrier.py",
+        "tests/test_bucket_rate_limiter.py",
+        "tests/test_callbacks.py",
+        "tests/test_canteen.py",
+        "tests/test_cli.py",
+        "tests/test_common.py",
+        "tests/test_composition.py",
+        "tests/test_concurrent_rate_limiter.py",
+        "tests/test_encoders.py",
+        "tests/test_generic_actors.py",
+        "tests/test_messages.py",
+        "tests/test_pidfile.py",
+        "tests/test_redis.py",
+        "tests/test_results.py",
+        "tests/test_stub_broker.py",
+        "tests/test_watch.py",
+        "tests/test_window_rate_limiter.py",
+        "tests/test_worker.py"
+      ],
+      "samples": [
+        "tests/benchmarks/test_rabbitmq_cli.py"
+      ],
+      "exceptions": [
+        "tests/test_broker.py",
+        "tests/test_rabbitmq.py"
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "no_explicit_issue",
+      "paths": [],
+      "observation": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s2",
+      "rule": "multiple_roots",
+      "paths": [],
+      "observation": "改动分布在 3 个顶层位置，需区分目的与交付范围。",
+      "priority": "info",
+      "request_evidence": false
+    }
+  ],
+  "evidence": [],
+  "warnings": [],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 3,
+    "tool_calls": 0,
+    "input_tokens": 4973,
+    "output_tokens": 390,
+    "elapsed_ms": 5390,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "alerts": [
+    {
+      "level": "info",
+      "code": "no_explicit_issue",
+      "message": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "paths": []
+    },
+    {
+      "level": "info",
+      "code": "multiple_roots",
+      "message": "改动分布在 3 个顶层位置，需区分目的与交付范围。",
+      "paths": []
+    },
+    {
+      "level": "info",
+      "code": "pattern_exception",
+      "message": "与重复模式有差别，请逐份核对。",
+      "paths": [
+        "dramatiq/asyncio.py",
+        "dramatiq/middleware/current_message.py",
+        "tests/test_broker.py",
+        "tests/test_rabbitmq.py"
+      ]
+    }
+  ],
+  "readiness": "ready",
+  "review_summary": "共 83 个文件，折叠 0 个，建议抽样 70 个。模型未收到完整补丁的文件有 70 个。\n先看 `dramatiq/__init__.py`。包入口加入延迟注解，是全局统一注解写法的一部分。\n规划前省去 70 份重复补丁，共 26,621 字节。\nPro 复核 `dramatiq/__init__.py`、`dramatiq/asyncio.py`，仅供参考。\n优先检查核心修改 · 40 份增删行完全相同，2 份另含 4 行改动。先亲审样本和偏离项。代表文件为 `dramatiq/__init__.py`。\n以下文件与批量模式有差异，需单独审阅：`dramatiq/asyncio.py`、`dramatiq/middleware/current_message.py`。\n优先检查核心修改 · 3 份增删行完全相同。先亲审代表样本。代表文件为 `dramatiq/canteen.py`。\n优先检查核心修改 · 3 份增删行完全相同。先亲审代表样本。代表文件为 `dramatiq/middleware/middleware.py`。\n核对配套修改 · 28 份增删行完全相同，1 份另含 1 行改动，1 份另含 2 行改动。先亲审样本和偏离项。代表文件为 `tests/benchmarks/test_rabbitmq_cli.py`。\n以下文件与批量模式有差异，需单独审阅：`tests/test_broker.py`、`tests/test_rabbitmq.py`。",
+  "draft": [],
+  "iteration": {
+    "repo": "Bogdanp/dramatiq",
+    "pr": 737,
+    "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+    "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+    "previous_head_sha": null,
+    "revision": 1,
+    "states": [
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/__init__.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "16417503585abee93e8eed32a7fbf7af369ac672",
+          "new_blob": "bcf5c121d86f169848f230ece5b4f8bc08645384",
+          "patch_sha256": "e8fd1762f4bb505122eec60fee70c53d0f22b4d19bae2ef98b6c0d77942d934f",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/__main__.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "d27969b23944c5c82c7f5844184440a9b4415260",
+          "patch_sha256": "3bd89b7ff96d3e9202c3fde4c80dee274f41aa3997e74d899740843dba681b8a",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/asyncio.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "60c225a002b3ca32fbccadaf427fe26804210a7f",
+          "new_blob": "35b0a186bbd6473382b3ec36d27ffe7e8d3ff305",
+          "patch_sha256": "388bf7f89a7268702fad8f5454406843d15d2e5cb720e1f12dac9d146005de27",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/brokers/rabbitmq.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "3c06e4028f2edcef37c1c55c9fd78a0e2d82b650",
+          "patch_sha256": "e0d5d196308a8f6c892893bd0b2e1a4d244620d3b95bb138dae9e7a945ff42ac",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/brokers/redis.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "9444345ed8353ef1017bddca6d3b43ee494278dc",
+          "patch_sha256": "5584320ee7e3f3951129d2026af4981a543c9c5548d065fa6aa24b69e5ba1cf5",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/brokers/stub.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "b8a3a854ee9946ed98d3431d3d10994064de0f08",
+          "patch_sha256": "8d39f98ce11c10d64ee50a3c4d4d84442e6c6298c39bbd5a09f76390fefcffe5",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/canteen.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "a74137b4de88d3b79e2fa463532d341487081189",
+          "new_blob": "e026305c9a0253fa98f15dc8a7d2c4c02d6a56ce",
+          "patch_sha256": "735bab519d9bd59db897c354441217b7852978fba74169e9f318040afed55d91",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/cli.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "a56e54768757c46a54928acc24e7245176d31e5e",
+          "patch_sha256": "ae1cd204eaf072b045ecabc7c6f26fc401a21d8691e2b8127cd2b623b954accd",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "cd9ef320702c6912072f21f03f801d74b4d84c3ee5f760cb865f227f8b3c3396"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/common.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "a37b34f9660dc659f15dc9102f7d58417d495155",
+          "patch_sha256": "f94d7f1d20448435c694c2b7519dc55a3084173212403d88523d9b04142e4926",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/compat.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "b83856fd02db2dad9bc7175deaaa78ffe4a4ddcc",
+          "patch_sha256": "7e2ce312f162f419cc6fbcbcc04612f273627c2cebfb3b7e1c411afd0715d118",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "cd9ef320702c6912072f21f03f801d74b4d84c3ee5f760cb865f227f8b3c3396"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/encoder.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "c5b911a3228fd795868107d0b16743f01988946e",
+          "patch_sha256": "d1db9b5d06a6bc1d57dbfb58ece62e6c963e456d2f6ec5e94254c92d261bd7a0",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/errors.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "bc8a0fcf1f6b4e90f150facfc3a8e437f4143fd9",
+          "patch_sha256": "42eb2395848e2f6e26f8f94231d83dac73640a9a84fe2da64cbb8fc8c1d5b7ca",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/generic.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "a1314cfef3e9c39d1b027c74af07902987d0fc16",
+          "patch_sha256": "013187574359338223e788a0ddc8cdf73a110ade35cea96c014d7448cea862be",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/logging.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "f6df1906570a30f86e16ad76b4c5c9f3c104e690",
+          "patch_sha256": "4830ba141d0eba463d911cb0f84b729808f934a35276cea671e6708254634545",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/message.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "5e72a67efc27a02bb99ed4f78913eb9972511392",
+          "patch_sha256": "9042438d66c1076ecb0dfb21b1f548ddc3fb1d0d41c49df8c07cc8246d4ff6f9",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/middleware/__init__.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "453c3673182a77f67a9d618afb7e29d0f371e597",
+          "patch_sha256": "2191b8e4cab1d99b47f5ae79b8569f334dd971c5d49091fb985a7f13dae07e1c",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/middleware/age_limit.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "eacc3aa443f56d90b48dcf3d109acca5a0d6b515",
+          "patch_sha256": "1534cba864540895cec3c1003fa018f041fb07b9115d24c35502e8aa9edf955a",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/middleware/callbacks.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "dc74c4e668e459a3bf4beb9ea98722a3eb5daed4",
+          "patch_sha256": "534684cfedd8064a3ef5389c6be11ba8e03d4f14cceb9479ab39af9a7002c70f",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/middleware/current_message.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "d6c1a7a9c38379c55e65c43f747868d185f576bb",
+          "new_blob": "838ac3109d9386b5c555498bc2d2155c24020f31",
+          "patch_sha256": "de1dc1fe638c44f226e45422ee22d1d5eed4fc2af5b2acd2871cf2789df0b03e",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/middleware/group_callbacks.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "341d988951e744277847d2162aea22e9fe58f45d",
+          "patch_sha256": "76c880a34ab545d68d13be26635779a4b4197dd31cf16244aea79de9c82c397f",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/middleware/middleware.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "437bf6e9d22f387f9f27580e5ff5d9039bf244ce",
+          "new_blob": "758a60c8ce3544bf5c2b8ece3ffa41963dfd6947",
+          "patch_sha256": "126bcd52359e0a37f501bd4f09abd20431228e7576b734c27773a9adf07ff016",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/middleware/pipelines.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "96bea689fda9b31ac2e8042b2b20d80f036aa21a",
+          "patch_sha256": "05a056f361c2f1eb1261d5c0f1b5b42135adafd86548004558583a15e08a74e8",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/middleware/prometheus.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "7945a25179e6f03cba42bb9a292e4d57842d9fed",
+          "patch_sha256": "57167f5b8afeacd5c73ecfe255627f18e40926b4c1e6e96e225757b4011dc478",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/middleware/retries.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "f4554593be0209046d58c37d05f0a9c93c38aa40",
+          "patch_sha256": "e906c8b0d4d9cf4761486f7fac9c0b424db8899f522d5fd8db9104d99eee35f2",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/middleware/shutdown.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "368bd141bfcd0837330130ed756371095d77a9a7",
+          "patch_sha256": "62729758fed8916f6633fdf80deff6d7166ae81b75fed3ef0a0550b17b541591",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/middleware/threading.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "c58929207a20b4b1d09fe052aea6ef6cfc5fe6c4",
+          "patch_sha256": "e960004efaa8ed06d794b2938450090d4b15c96cfe7ce715c61b8d4803c03ada",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/middleware/time_limit.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "42dfafada4711f16eaa55292b4ac3b6845324b88",
+          "patch_sha256": "0be67f830f4e41581e663a7e6faca1450c514856231fb3259deab653ed2952c3",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/rate_limits/__init__.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "0d1fd8d493888a3f653c672434018ef7e803d201",
+          "patch_sha256": "61973e89a360dd2eaad2a66c81b5407999f44d27f80ac0148995ed47473259e4",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/rate_limits/backend.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "63b1feadba5a2e104455c1d19472e0c4dc3e0c89",
+          "patch_sha256": "9d83e11874c178e7088a599fa1d1f7355e5e092a791550d871be7cbac8fe146b",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "79c5c6e07c8e82203ad3c3b269aa05393f9b449f4ee6931d3a8934b220c80b5c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/rate_limits/backends/__init__.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "49071f22c3cc640eb83e4d1b1f1261ae5d2a554b",
+          "patch_sha256": "0a3ba49dd979724693985eb93381d4e0a4180005571d9b802d74614562499c21",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/rate_limits/backends/memcached.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "691f5b556a4d9cfacaf0b9fb2c81723ecb849030",
+          "patch_sha256": "8737161f8c4a9a587fcf71b9c75da03fe76cc21f1f075d33a5a1c977640e4849",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/rate_limits/backends/redis.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "7c0f10b09f4f80b611ca5f58dce99d2ad337bc70",
+          "patch_sha256": "3d0a68838d9fbafea68a20c77a3de02e61fdc84a99e67930ff0011049038ae69",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/rate_limits/backends/stub.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "a5fb7002650ed1d15785fb8d1bc9cdc12b82fccf",
+          "patch_sha256": "b2fcb7d3dfca8fa35301999ff7bc3603fffdd7e9a1ab52e58849e236beb0c1da",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/rate_limits/barrier.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "28d56e1aaa15fd8164beec1b4d9cafbf97cbacde",
+          "patch_sha256": "dd76ab3dd2b0504d8673e56a11830bb0500614e207e1cf05e454f01856dfa2e9",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "79c5c6e07c8e82203ad3c3b269aa05393f9b449f4ee6931d3a8934b220c80b5c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/rate_limits/bucket.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "70646d75e93d370c71c035f24e87dfededb60191",
+          "patch_sha256": "0adcbfd102299f68bd6936e6b32cea88ce2d893c8304fc8b102d82af5aada859",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/rate_limits/concurrent.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "7ea2f38252993164fc0a76eefbc5457476cc9bd5",
+          "patch_sha256": "a55f66ed52daa32062234d1c787d5001d5e7e322383f94adeb2edc5421b8de3c",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/rate_limits/rate_limiter.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "0962bb5ad4d38ede1303ddd4f7d6dae8bd0eb315",
+          "patch_sha256": "60ecaa25d246236f5a745b2cd468f926ffa465e30d4d2fbd48db5fb70296a18e",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/rate_limits/window.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "af159d040f8637decfe47d7f43c1d61bbc75cd62",
+          "patch_sha256": "f895016bf421013d4b48b44a91c9dcd6e66aa38540668be14c7539d3816801dc",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/results/__init__.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "b615c34fb553e3f416644dd549ac91d1981c95e3",
+          "patch_sha256": "a70f791c39f2ef08d2f32f51b4a223b2ba25eb2aeb80836c3cd66db8ebd35fe5",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/results/backend.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "c969fd786c96201e75ba295c8968228e1fadc693",
+          "patch_sha256": "563b3096104907bbfb699964e0342ecc9f3535246888186bde46d5945ff30164",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/results/backends/__init__.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "29e273257308f33638c05ac1ffc0db1a5f6961f0",
+          "patch_sha256": "4836581cc6bcffb350f24acb00083e61c7421f1c60d1a296002ddbad0aa4a02a",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/results/backends/memcached.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "d079d3d4546cd0a27e57c983ffc0ff7201ff6468",
+          "patch_sha256": "88fa411eeefc99f4baf7fb071b8e9bd04430a1ff8514c2e874d34abba910f2cc",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/results/backends/redis.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "bd9e127728e885953ecf3ad4767179d758ab1908",
+          "patch_sha256": "27033d301625ca5829afbe8d43193ba87dda01d85acd257d67a8c2ec50412d9a",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/results/backends/stub.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "fc2aadc9f396131272278cf29b2bc161b84f64f1",
+          "patch_sha256": "91fdc162bdee1cfb82bd7b6b1828a380c483e94a553ab4b7ecd4c7f53dfdf663",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/results/errors.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "9355f23dc7d50c336a4a6d3b21c9eb035117a9e5",
+          "patch_sha256": "19e2dca576d774263ef255f6bb108c737e0f4fb0f8936513939cfe17c505a36d",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/results/middleware.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "3ce5ef83771a9aa9d111aa0a15b5a0a87250a8ff",
+          "patch_sha256": "e07fcdbe49284cc1e6810a1c46ee37836c3ae6e51bfcd734847cb78e65a2ac7c",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/results/result.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "be886b54ea42468b18638e386d8fd8ac4bcaaaca",
+          "patch_sha256": "b9e1edc97cd143f5d60b3e1d2aff0516557006677644ba396a101a98e0036f9b",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/threading.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "a26fd698248fa51fee3773a25752d4df23bd39a3",
+          "patch_sha256": "29fe72cd87c575bcf217f5924214485f697b6d48454882da0c4e7adc04f6b860",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/watcher.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "2833524aaf51e2c3d0a46324592f03b03326860d",
+          "patch_sha256": "227f0d967fa9bdb889d88c88fded74fddb332ca8012ab35c20fd3b940802f9c4",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "07665227998ca1e082a69f1073e17628c2c63c3f67f4bdd51e230a5ee2e4591c"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "dramatiq/worker.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "7e41bae33369638114ad641769432223d6d235a7",
+          "patch_sha256": "94e435efc7aecc05efcc0a9b7755429d0be403f50d679edda4aa708a39f4a3ab",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "setup.cfg",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "9e3bda0a985473d745c63dbd094a99b34925da28",
+          "patch_sha256": "05f3a696c0754cc1ddfd692e3a22cf4ee405ed1facca64f9430d27e653dfd7b0",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/benchmarks/test_rabbitmq_cli.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "cb7e6d2fd4b701269c96d21ea19a0d63cdd1e3dc",
+          "new_blob": "2a4ff83a7c29b6f73ebb1e93598ea6fb95976e3e",
+          "patch_sha256": "c04e232902c3dd1cddf825e69382de6729eaa9bf568fc4c02f6bcd372c5e8a69",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/benchmarks/test_redis_cli.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "9567e5cb51d423792a1fc891423998bacdbe6e39",
+          "patch_sha256": "b17845ed46d60401326916a34e79d903a278e0033d88a1725286a1e6a324580b",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/common.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "52b22ea4a7016fe5116b42605d522d325e80f063",
+          "patch_sha256": "d15dd731e7b2c124b5d7dd34139a7629bc79c04392cec953be09202ccfb5a79a",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/conftest.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "74fc7273c4b5551f8bf83a8c958cd74d785ee96a",
+          "patch_sha256": "4cdb396ea176b2eb85e9c5f98eb66c25e2f68ce068374d6288bee8ce09e130a8",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/middleware/test_asyncio.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "d49f7d93ca5276899c9991e0eaca5f15bbbeb320",
+          "new_blob": "246a68758a9744a2de6bcff6c2e764932e2df48c",
+          "patch_sha256": "c9ce6ec1918ed9b1a20f14e1a2c91d609f6fff33f980d6c3470375b300d8b939",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/middleware/test_prometheus.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "6aa2ca22e39061eac4fb44db4de28a15896adcbd",
+          "patch_sha256": "c4bc9d8d029b59bf909e4cfe0762a07c4e004d0328fcaf819244357116cb6b28",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/middleware/test_retries.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "74a0e10e677354d0e23898094407457ba5697c3a",
+          "patch_sha256": "7683aa0e32127ee20c3dae1fa6897088cbed39e9bca1b25199721d3100a53731",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/middleware/test_shutdown.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "bcb31415caeaef012570462e031d562e525740d7",
+          "patch_sha256": "cc3ac459f97c551d3e94f771f0bf2d95dd6022987b31ccd5572a7f628d2b10bb",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/middleware/test_threading.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "bce3ca4e0d479c8219c62fe1261bc4a1e93f716f",
+          "patch_sha256": "b5f6c73bc6220eb653e500094303709bdccb72fdbcda270614c9d30ae75031c5",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/middleware/test_time_limit.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "2c1861002b7dd23b1740656bf55ee8e19b7dcc8d",
+          "patch_sha256": "75a17e3b82a45802e94b6ce06bd7a785dd6d136410f2384ff919ce3dfc91cc5e",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_actors.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "035120474f4f22036803fa622c51de00718bc4dc",
+          "patch_sha256": "beccf214cbe4750a6d8e8cd4a4511274a311dc408ecc4d13b5cec6a1f13765ba",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_barrier.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "9192c0f244b5a92e204773d11e2b306fc0ce9fc2",
+          "patch_sha256": "231b2a4bb9ad05be49add328bd7c0aa6a53972bbf8fdd30328807d7dc3eb03b2",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_broker.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "8ce0e14a1e0dcd26ea13e2ac487c1c31645d1c39",
+          "new_blob": "a59bdd08bddfd22eb5565e0657b7bc19fcb3ee7d",
+          "patch_sha256": "2014a13de118a641a59960bcca24706d2fffaab232ff08222a892139b7c55e05",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_bucket_rate_limiter.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "81e0856370bdb9afc890738ca8da19547db6b1e8",
+          "patch_sha256": "301ecd88c5993b967e4a3436272871381f97462a7cfa8b2f06ee7694eeaa960a",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_callbacks.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "1675c8d3cb08c6035911aa32649c88d06f12c470",
+          "patch_sha256": "f899785452426ce7707d5c79ea3130e36f0900af94cb588d38f9daaf41e27222",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_canteen.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "92c70934a6de09c33fcb104c6c266c4e273a0915",
+          "patch_sha256": "977f7c0afec1ee34fad883e1bd3f8ea7aaf7c362d4d951ef840e96f387231473",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_cli.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "1ceaffba67c4dd4b539ba9bbc86f0507785b35e9",
+          "patch_sha256": "1002fb93923bc2c2a23b5e38067f5ea1f3e31b3e06d29a578e62b19d8c0d1dd1",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_common.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "c4527ec58cf69d21af86c2321078565079364102",
+          "patch_sha256": "71ed74fe6bd0c2b70d388d848d12d63cec6fbd45f15313b687ef60ba1da6715c",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_composition.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "afc4238298108137fa7c3fc4539e8a9eb44d7f82",
+          "patch_sha256": "1edccc64dbfc944d669a40c36e50caafafc06b2a31532153e4d39fe205b3c936",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_concurrent_rate_limiter.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "74977d3a1f436a17f6faea0b25bf33d1560abbd6",
+          "patch_sha256": "e6706ee21c56e5cfc7938114ca08c04d39bede8856b59d69a64b069ab88d2b7c",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_encoders.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "a11f690a2f6c77a2e466d63f096e298c7efe0921",
+          "patch_sha256": "b4f5ae7e4dae9979ebafb7247abc6271575f8d54219ddcf5c20305ec2704b43d",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_generic_actors.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "e59d5651fe21f137eb468314d949090398552986",
+          "patch_sha256": "cad32d42ae437907707b9689166d45cd7220f2d21fbce041d0e4b21fc5ce7cca",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_messages.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "c0838ab53d4b8a3b872095888a4e5edc78124b26",
+          "patch_sha256": "c41dfd6b7a0d4cf6f6a19e32274989ee1fcd93b4b528e7d58fff710f4e49e86d",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_pidfile.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "af3089b13633c334d6867504dae06611a9b80f1c",
+          "patch_sha256": "f1b5e04b1a4e9653cc1a83667ff47376b7e5657e23177d92d3d4771217898970",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_rabbitmq.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "667beb6fec5e714df68e991d4fc175afe0cce4f0",
+          "new_blob": "162132528264449270194120ae77fad570f589bc",
+          "patch_sha256": "20979ae8cf4c4d7d70bb76af088b5da5e3abbf13e71f1774f76e872d8899a006",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_redis.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "7ca445f688e91e0e7cd92926e9ef18b8bf12c788",
+          "patch_sha256": "a93412c783b1faa675677a3f3469329916ff77b8cd265679a87981d05a23da2b",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_results.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "0d7116f4bd3b1d843210cbb8a6fb2eba6f42f28f",
+          "patch_sha256": "5b558c205b966c7592bbe62459a1a11d0921e0f4f33f154c683bdbe007f7db17",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_stub_broker.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "43979dab5e5f00d7d936a0feb3e2f1c4897687a0",
+          "patch_sha256": "3b53cd87ef2af36acf7c3d2d7b597a45479e2e14cedce2110985cab9e0ffb9d7",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_watch.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "c81561cccc30d0a1bc0dd071691f66b42e4bd127",
+          "patch_sha256": "cd505966e78bff849962edc1e2a937e0a2f295618130d2dd6fa5dd6e34ef05f2",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_window_rate_limiter.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "7196b18327a44bcc777f899af82de53abd4bf430",
+          "patch_sha256": "139e55e6faa583ade5eac3c495a5c08fbde2cda5a6303d9010297bc04ce7cdf8",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tests/test_worker.py",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "e573c3897d1e46a91c1781e207758bd9999dca10",
+          "patch_sha256": "812e589241f6bc72bd420c45dd59dbce9f1dd6ed04f6bf3a896cda72f47bd18b",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          },
+          "sample_group_sha256": "f9a18a223ecb22fd75356cdbd41c78992438c0a511c61be6df8802145085d880"
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "9ce03f7f0ee54e9f8149c0322fa26fb8",
+        "snapshot": {
+          "repo": "Bogdanp/dramatiq",
+          "pr": 737,
+          "base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "head_sha": "c3f7fe422551fb10c2f869b99e7831e7e9df3630",
+          "merge_base_sha": "1b23e03fc6ba54d05e87938d8a08c92982236338",
+          "metadata_sha256": "b1daf84d71a410f6dfbd8c2318d6f80b1620418f553cb5e366cad5c785b72f73"
+        },
+        "path": "tox.ini",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": null,
+          "new_blob": "923741e7695cd845a43520cf6a9148bfa8ba4d7f",
+          "patch_sha256": "f7cbf570d2fe2ba710b2f43e57414dfc7f10da39ed719eaf8a13ae34c009f7d8",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      }
+    ],
+    "changes": {
+      "added": [
+        "dramatiq/__init__.py",
+        "dramatiq/__main__.py",
+        "dramatiq/asyncio.py",
+        "dramatiq/brokers/rabbitmq.py",
+        "dramatiq/brokers/redis.py",
+        "dramatiq/brokers/stub.py",
+        "dramatiq/canteen.py",
+        "dramatiq/cli.py",
+        "dramatiq/common.py",
+        "dramatiq/compat.py",
+        "dramatiq/encoder.py",
+        "dramatiq/errors.py",
+        "dramatiq/generic.py",
+        "dramatiq/logging.py",
+        "dramatiq/message.py",
+        "dramatiq/middleware/__init__.py",
+        "dramatiq/middleware/age_limit.py",
+        "dramatiq/middleware/callbacks.py",
+        "dramatiq/middleware/current_message.py",
+        "dramatiq/middleware/group_callbacks.py",
+        "dramatiq/middleware/middleware.py",
+        "dramatiq/middleware/pipelines.py",
+        "dramatiq/middleware/prometheus.py",
+        "dramatiq/middleware/retries.py",
+        "dramatiq/middleware/shutdown.py",
+        "dramatiq/middleware/threading.py",
+        "dramatiq/middleware/time_limit.py",
+        "dramatiq/rate_limits/__init__.py",
+        "dramatiq/rate_limits/backend.py",
+        "dramatiq/rate_limits/backends/__init__.py",
+        "dramatiq/rate_limits/backends/memcached.py",
+        "dramatiq/rate_limits/backends/redis.py",
+        "dramatiq/rate_limits/backends/stub.py",
+        "dramatiq/rate_limits/barrier.py",
+        "dramatiq/rate_limits/bucket.py",
+        "dramatiq/rate_limits/concurrent.py",
+        "dramatiq/rate_limits/rate_limiter.py",
+        "dramatiq/rate_limits/window.py",
+        "dramatiq/results/__init__.py",
+        "dramatiq/results/backend.py",
+        "dramatiq/results/backends/__init__.py",
+        "dramatiq/results/backends/memcached.py",
+        "dramatiq/results/backends/redis.py",
+        "dramatiq/results/backends/stub.py",
+        "dramatiq/results/errors.py",
+        "dramatiq/results/middleware.py",
+        "dramatiq/results/result.py",
+        "dramatiq/threading.py",
+        "dramatiq/watcher.py",
+        "dramatiq/worker.py",
+        "setup.cfg",
+        "tests/benchmarks/test_rabbitmq_cli.py",
+        "tests/benchmarks/test_redis_cli.py",
+        "tests/common.py",
+        "tests/conftest.py",
+        "tests/middleware/test_asyncio.py",
+        "tests/middleware/test_prometheus.py",
+        "tests/middleware/test_retries.py",
+        "tests/middleware/test_shutdown.py",
+        "tests/middleware/test_threading.py",
+        "tests/middleware/test_time_limit.py",
+        "tests/test_actors.py",
+        "tests/test_barrier.py",
+        "tests/test_broker.py",
+        "tests/test_bucket_rate_limiter.py",
+        "tests/test_callbacks.py",
+        "tests/test_canteen.py",
+        "tests/test_cli.py",
+        "tests/test_common.py",
+        "tests/test_composition.py",
+        "tests/test_concurrent_rate_limiter.py",
+        "tests/test_encoders.py",
+        "tests/test_generic_actors.py",
+        "tests/test_messages.py",
+        "tests/test_pidfile.py",
+        "tests/test_rabbitmq.py",
+        "tests/test_redis.py",
+        "tests/test_results.py",
+        "tests/test_stub_broker.py",
+        "tests/test_watch.py",
+        "tests/test_window_rate_limiter.py",
+        "tests/test_worker.py",
+        "tox.ini"
+      ],
+      "removed": [],
+      "modified": [],
+      "unchanged": [],
+      "stale": [],
+      "inherited": []
+    },
+    "requests": [],
+    "new_scope": []
+  },
+  "review_gate": "ready"
+}

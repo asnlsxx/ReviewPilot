@@ -1,254 +1,109 @@
+# ReviewPilot
 
+**A review workbench for large, AI-assisted pull requests.** Find the edit that breaks a pattern, check what the author claimed, and pick up where you left off after the next push.
 
-<br />
+[Live two-commit review](https://github.com/asnlsxx/reviewpilot-demo/pull/1) · [Tested control](https://github.com/asnlsxx/reviewpilot-demo/pull/2) · [Local setup](#run-locally) · [GitHub Actions](#run-in-github-actions) · [中文设计记录](design/README.md)
 
-<div align="center">
+In a 108-file cleanup, most edits look alike. One component also changes the type of a prop. ReviewPilot groups identical edits, keeps that outlier in the reading queue, and links the finding to both versions of the source. The reviewer decides whether to accept the batch.
 
+![ReviewPilot showing the Goose PR, representative files, the ChevronDown type change and verified source evidence](design/images/m46-goose.png)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/The-PR-Agent/pr-agent/main/docs/static/img/logo-dark.png" width="330">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/The-PR-Agent/pr-agent/main/docs/static/img/logo-light.png" width="330">
-  <img src="https://raw.githubusercontent.com/The-PR-Agent/pr-agent/main/docs/static/img/logo-light.png" alt="logo" width="330">
+| Review task | What to look for |
+| --- | --- |
+| [Pick up a revision](design/images/m46-django.png) | See which file judgments were reused, what the model read this time, and what you have personally reviewed. |
+| [Check a claim](design/images/m46-autogpt.png) | Compare the author's exact docs-only statement with the changed production code. [Coverage details](design/images/m46-coverage.png) put incomplete patches first. |
+| [Draft a response](design/images/m46-draft.png) | Select findings, edit a short English or Chinese comment and copy Markdown. The workbench keeps your edits local. |
 
-</picture>
-<br>
-The Original Open-Source PR Reviewer
-<br><br>
-<a href="https://github.com/The-PR-Agent/pr-agent/releases/latest">
-<img alt="Release" src="https://img.shields.io/github/v/release/The-PR-Agent/pr-agent?style=for-the-badge" height="20">
-</a>
-<a href="https://pypi.org/project/pr-agent/">
-<img alt="PyPI" src="https://img.shields.io/pypi/v/pr-agent?style=for-the-badge" height="20">
-</a>
-<a href="https://hub.docker.com/r/pragent/pr-agent">
-<img alt="Docker Hub" src="https://img.shields.io/badge/docker%20hub-pragent%2Fpr--agent-2496ED?style=for-the-badge&amp;logo=docker&amp;logoColor=white" height="20">
-</a>
-<a href="https://docs.pr-agent.ai/">
-<img alt="Documentation" src="https://img.shields.io/badge/docs-docs.pr--agent.ai-267bbd?style=for-the-badge" height="20">
-</a>
-<a href="https://codecov.io/gh/The-PR-Agent/pr-agent">
-<img alt="Coverage" src="https://img.shields.io/codecov/c/github/The-PR-Agent/pr-agent/main?style=for-the-badge" height="20">
-</a>
-<a href="https://github.com/The-PR-Agent/pr-agent/blob/main/LICENSE">
-<img alt="License" src="https://img.shields.io/github/license/The-PR-Agent/pr-agent?style=for-the-badge" height="20">
-</a>
-<a href="https://github.com/the-pr-agent/pr-agent/commits/main">
-<img alt="GitHub" src="https://img.shields.io/github/last-commit/the-pr-agent/pr-agent/main?style=for-the-badge" height="20">
-</a>
-<a href="https://github.com/The-PR-Agent/pr-agent/actions/workflows/build-and-test.yaml?query=branch%3Amain">
-<img alt="Build and test" src="https://img.shields.io/github/actions/workflow/status/The-PR-Agent/pr-agent/build-and-test.yaml?branch=main&amp;event=push&amp;style=for-the-badge" height="20">
-</a>
-</div>
+## How a review works
 
----
-
- This repository contains the open-source PR Agent Project.
- It is not the Qodo offering for open-source projects.
-
-PR-Agent is an open-source, AI-powered code review agent and a community-maintained legacy project of Qodo. It is distinct from Qodo's primary AI code review offering, which provides a feature-rich, context-aware experience. Qodo offers a free version for open-source projects and integrates seamlessly with GitHub, GitLab, Bitbucket, and Azure DevOps for high-quality automated reviews.
-
-
-## Sponsors
-
-PR-Agent is a community-maintained open-source project, with its ongoing development supported by our sponsors. If you'd like to support the project, consider [becoming a sponsor](https://github.com/sponsors/naorpeled).
-
-<p align="center">
-  <h3 align="center">🥇 Gold Sponsor</h3>
-</p>
-
-<p align="center">
-  <a target="_blank" href="https://www.qodo.ai/">
-    <img alt="Qodo — Gold sponsor" src="https://www.qodo.ai/wp-content/uploads/2025/03/qodo-logo.svg" width="150">
-  </a>
-</p>
-
-<p align="center">
-  <a target="_blank" href="https://www.qodo.ai/solutions/open-source/">Free version of Qodo for open-source projects</a>
-</p>
-
-
-## Table of Contents
-
-- [Getting Started](#getting-started)
-- [Why Use PR-Agent?](#why-use-pr-agent)
-- [Features](#features)
-- [See It in Action](#see-it-in-action)
-- [How It Works](#how-it-works)
-- [Data Privacy](#data-privacy)
-- [Contributing](#contributing)
-
-## Getting Started
-
-> [!NOTE]
-> **Docker Hub namespace migration.** Releases `0.34.2` and later are published under [`pragent/pr-agent`](https://hub.docker.com/r/pragent/pr-agent). Older releases (up to and including `v0.31`) remain available at the legacy [`codiumai/pr-agent`](https://hub.docker.com/r/codiumai/pr-agent) namespace as a frozen archive — no new images are pushed there. Update any pinned `image:` / `docker pull` / `uses: docker://` references when upgrading to `0.34.2+`.
-
-### 🚀 Quick Start for PR-Agent
-
-#### 1. GitHub Action (Recommended)
-
-Add automated PR reviews to your repository with a simple workflow file:
-
-```yaml
-# .github/workflows/pr-agent.yml
-name: PR Agent
-on:
-  pull_request:
-    # PR-Agent skips synchronize by default. Include it in github_action_config.pr_actions
-    # for auto commands, or enable github_action_config.handle_push_trigger for push_commands (takes precedence).
-    types: [opened, synchronize]
-jobs:
-  pr_agent_job:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      issues: write
-      pull-requests: write
-    steps:
-    - name: PR Agent action step
-      uses: the-pr-agent/pr-agent@main
-      env:
-        OPENAI_KEY: ${{ secrets.OPENAI_KEY }}
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-```
-[Full GitHub Action setup guide](https://docs.pr-agent.ai/installation/github/#run-as-a-github-action)
-
-#### 2. CLI Usage (Local Development)
-
-Run PR-Agent locally on your repository:
-
-```bash
-pip install "pr-agent[github]"
-export OPENAI__KEY=your_openai_key
-export GITHUB__USER_TOKEN=your_github_token
-pr-agent --pr_url https://github.com/owner/repo/pull/123 review
-```
-Git provider SDKs are optional extras: install the one for your provider ([list](https://docs.pr-agent.ai/installation/locally/#using-pip-package)), or `pr-agent[all]` for every integration.
-[Complete CLI setup guide](https://docs.pr-agent.ai/usage-guide/automations_and_usage/#local-repo-cli)
-
-#### 3. Other Platforms
-
-- [GitLab webhook setup](https://docs.pr-agent.ai/installation/gitlab/)
-- [BitBucket app installation](https://docs.pr-agent.ai/installation/bitbucket/)
-- [Azure DevOps setup](https://docs.pr-agent.ai/installation/azure/)
-
-## News and Updates
-
-Full notes for every release are on the [Releases page](https://github.com/the-pr-agent/pr-agent/releases).
-
-
-## Why Use PR-Agent?
-
-### 🎯 Built for Real Development Teams
-
-**Fast & Affordable**: Simple `/review` and `/ask` requests can use one LLM call; retries, fallbacks, and larger reviews may need more.
-
-**Handles Any PR Size**: Our [PR Compression strategy](https://docs.pr-agent.ai/core-abilities/compression_strategy/) effectively processes both small and large PRs
-
-**Highly Customizable**: JSON-based prompting allows easy customization of review categories and behavior via [configuration files](pr_agent/settings/configuration.toml)
-
-**Platform Agnostic**:
-- **Git Providers**: GitHub, GitLab, BitBucket, Azure DevOps, Gitea
-- **Deployment**: CLI, GitHub Actions, Docker, self-hosted, webhooks
-- **AI Models**: OpenAI GPT, Anthropic Claude, Google Gemini, DeepSeek, Mistral, and any other model reachable through LiteLLM (Azure OpenAI, AWS Bedrock, Vertex AI, Databricks, OpenRouter, Ollama, and more) — see [Changing a model](https://docs.pr-agent.ai/usage-guide/changing_a_model/)
-
-**Open Source Benefits**:
-- Full control over your data and infrastructure
-- Customize prompts and behavior for your team's needs
-- No vendor lock-in
-- Community-driven development
-
-## Features
-
-<div style="text-align:left;">
-
-See the current [feature and git provider support matrix](https://docs.pr-agent.ai/overview/supported_platforms/) in the PR-Agent documentation.
-
-⚠️ `/help_docs` is temporarily disabled since `v0.36.1` pending a fix for a credential-exposure issue ([#2445](https://github.com/the-pr-agent/pr-agent/issues/2445)).
-
-[//]: # (- Support for additional git providers is described in [here]&#40;./docs/Full_environments.md&#41;)
-___
-
-## See It in Action
-
-</div>
-<h4><a href="https://github.com/the-pr-agent/pr-agent/pull/530">/describe</a></h4>
-<div align="center">
-<p float="center">
-<img src="https://raw.githubusercontent.com/The-PR-Agent/pr-agent/main/docs/static/img/describe_new_short_main.png" width="512">
-</p>
-</div>
-<hr>
-
-<h4><a href="https://github.com/the-pr-agent/pr-agent/pull/732#issuecomment-1975099151">/review</a></h4>
-<div align="center">
-<p float="center">
-<kbd>
-<img src="https://raw.githubusercontent.com/The-PR-Agent/pr-agent/main/docs/static/img/review_new_short_main.png" width="512">
-</kbd>
-</p>
-</div>
-<hr>
-
-After v0.50.0, `/improve` was folded into `/review` rather than generating standalone code suggestions. See [fixes and committable suggestions](https://docs.pr-agent.ai/commands/review/#fixes-and-committable-suggestions) for the new behavior, or the [v0.50.0 documentation](https://github.com/The-PR-Agent/pr-agent/blob/v0.50.0/docs/docs/tools/improve.mdx) for the previous behavior.
-
-<hr>
-
-### Usage Examples
-
-PR-Agent commands run as a comment on a PR or from the CLI. A few common ones:
-
-```bash
-# Comment on a PR (GitHub/GitLab/Bitbucket/…):
-/describe
-/review
-/ask "What does this PR change?" # free-text Q&A about the PR
-
-# Issue-scoped commands run on an issue instead of a PR:
-/similar_issue # find similar issues in the repository
-
-# Or locally via the CLI:
-pr-agent --pr_url <PR_URL> review
-pr-agent --issue_url <ISSUE_URL> similar_issue
+```mermaid
+flowchart TD
+  A["Public GitHub PR · pinned base and head"] --> B["PR-Agent fork · CLI or trusted Action"]
+  B --> C["Preflight · inventory, claims and missing patches"]
+  C --> D["Group repeated edits · keep exceptions separate"]
+  D --> E["Flash · plan only what still needs reading"]
+  E --> F{"Specific unresolved risk?"}
+  F -->|Yes| G["Bounded read-only tools · optional Pro review"]
+  F -->|No| H["Validate references and coverage"]
+  G --> H
+  H --> I["ReviewPlan · file decisions and follow-ups"]
+  I --> J["Local workbench or one GitHub card"]
+  J -->|Next head| K["Recheck requests and invalidate changed files"]
+  K --> D
 ```
 
-See the [Commands docs](https://docs.pr-agent.ai/commands/#usage-examples) for the full list of commands with example commands, and each command's page for screenshots and options.
+| Project | Design choice in ReviewPilot | Boundary |
+| --- | --- | --- |
+| [PR-Agent](https://github.com/The-PR-Agent/pr-agent/tree/v0.51.0) | Fork at `v0.51.0`. Preserve the CLI, configuration and diff utilities. Add a separate `review_plan` command. | The original `review` remains available. The root Action now runs the pinned ReviewPilot checkout. |
+| [SlopGuard](https://github.com/Blue-B/slopguard) | Use observable signals such as a docs-only promise contradicted by source edits. | No AI-authorship score or automatic closure. |
+| [Fowlcon](https://github.com/block/fowlcon) | Show representative edits and exceptions before human batch acceptance. | Group at file level. No automatic splitting or dependency guarantees. |
+| [Shippie](https://github.com/mattzcarey/shippie) | Investigate specific claims with bounded, read-only snapshot tools. | No shell, writes or arbitrary repository execution. Verify citations before display. |
 
-<hr>
+## Compared with upstream PR-Agent
 
-## How It Works
+| Workflow | Upstream `/review` | ReviewPilot `review_plan` |
+| --- | --- | --- |
+| Main output | Review feedback and findings | A file-by-file reading plan, evidence and editable requests |
+| Repeated changes | Inspect the prepared diff | Review a representative before accepting eligible peers. Exceptions stay pending. |
+| New commits | Supports incremental review of new changes | Also carries forward individual decisions and rechecks explicit follow-ups against new evidence |
+| Coverage | Reports diff limitations | Separates direct reads, reuse, sampling, planned folds and gaps from human progress |
+| Delivery | Provider integrations and review comments | Local workbench, importable JSON and an opt-in GitHub card updated in place |
 
-The following diagram illustrates PR-Agent commands and their flow:
+## Follow a live review
 
-![PR-Agent Commands](https://raw.githubusercontent.com/The-PR-Agent/pr-agent/main/docs/static/img/diagram-v0.9.png)
+[Parcel Relay](https://github.com/asnlsxx/reviewpilot-demo) is a small Python application with a SQLite delivery inbox and a browser viewer. These are staged, reproducible PRs running on GitHub Actions. They are excluded from the independent benchmark.
 
-## Data Privacy
+1. [Carrier replay fix · PR #1](https://github.com/asnlsxx/reviewpilot-demo/pull/1) pairs a deduplication fix with 18 renderer edits. Check the changed refund signature, second lockfile and missing regression cases. The next commit addresses three [predeclared reviewer requests](https://github.com/asnlsxx/reviewpilot-demo/blob/main/review/requests.json). A second plan on that same head measures the cost of a full replan.
+2. [Time-zone fix · PR #2](https://github.com/asnlsxx/reviewpilot-demo/pull/2) changes the delay calculation and adds regression tests. Check how much feedback a focused change receives.
 
-### Self-hosted PR-Agent
+[Workflow and run history](https://github.com/asnlsxx/reviewpilot-demo/actions/workflows/reviewpilot.yml) · [How the demo is wired](docs/actions/README.md)
 
-- If you host PR-Agent with your OpenAI API key, it is between you and OpenAI. You can read their API data privacy policy here:
-https://openai.com/enterprise-privacy
+## Run locally
 
-## Contributing
+Requires Git, Python 3.12, [uv](https://docs.astral.sh/uv/) and Node.js 22.14+ with npm.
 
-To contribute to the project, get started by reading our [Contributing Guide](https://github.com/the-pr-agent/pr-agent/blob/main/CONTRIBUTING.md).
+```sh
+git clone https://github.com/asnlsxx/ReviewPilot.git
+cd ReviewPilot
+uv sync --locked --python 3.12
+```
 
-For local verification, run `PYTHONPATH=. uv run pytest` from the repository root; it discovers the unit-test suite under `tests/unittest` by default. End-to-end tests under `tests/e2e_tests` require provider credentials and should be invoked explicitly, for example `PYTHONPATH=. uv run pytest tests/e2e_tests/test_github_app.py`.
+**Windows** — Run `.\start-reviewpilot.cmd` to build the frontend and start the local service. **macOS / Linux** — Run the following from the checkout.
 
+```sh
+npm ci --prefix web
+npm run build --prefix web
+uv run --locked python -m uvicorn pr_agent.reviewpilot.api:app --host 127.0.0.1 --port 8765 --workers 1
+```
 
-## Big News for PR-Agent
+Open [localhost:8765](http://127.0.0.1:8765). Keep the workbench on loopback. The current UI is in Chinese, with English and Chinese review drafts.
 
-PR-Agent has a new home!
+**Try a saved review without model charges.** Download and extract the entire `reviewpilot-<head SHA>` artifact linked from a demo card. From the checkout, run the command below with the actual path and digest shown on that card. Refresh History. The second revision bundle includes the preceding review. Only import artifacts from trusted runs.
 
-After years of building this tool alongside the community, Qodo has donated PR-Agent to the open-source community - and we couldn't be more excited about what comes next.
+```sh
+uv run --locked python -m pr_agent.reviewpilot.import_plan PATH/review-plan.json --sha256 PLAN_SHA256
+```
 
-The project now lives in the PR-Agent org on GitHub, is fully community-owned, and is open for contributions and additional maintainers.
+Historical case studies include reports and screenshots. Large source captures and private workbench databases are excluded from Git. A fresh checkout can import the demo or analyze a public PR directly.
 
-What else changed:
-- Docs moved to - [docs.pr-agent.ai](https://docs.pr-agent.ai/)
-- Qodo Merge (Qodo 1.0), the hosted URL, which was the enterprise version of PR-Agent, has been rebranded and evolved into Qodo (Qodo 2.0), a full AI code review platform.
+**Live analysis** sends PR text and selected code to DeepSeek. Set `DEEPSEEK_API_KEY` in your local environment and optionally supply a read-only `GITHUB_TOKEN` for rate limits. Use `--rules-only` for a local rules pass without model calls. Fetching a PR URL still contacts GitHub.
 
-## ❤️ Community
+```sh
+uv run --locked pr-agent --pr_url https://github.com/asnlsxx/reviewpilot-demo/pull/2 --json-output plan.json review_plan
+```
 
-This open-source release remains here as a community contribution from Qodo — the origin of modern AI-powered code collaboration. We’re proud to share it and inspire developers worldwide.
+## Run in GitHub Actions
 
-The project now has its first external maintainer, Naor ([@naorpeled](https://github.com/naorpeled)), and is currently in the process of being donated to an open-source foundation.
+Copy the [caller workflow](docs/actions/reviewpilot.yml) to `.github/workflows/reviewpilot.yml` in a public personal repository. Set the Actions variable `REVIEWPILOT_SHA` to a reviewed 40-character commit from this fork and set `DEEPSEEK_API_KEY` as an Actions secret. The workflow uses GitHub's ephemeral token. It checks out only the pinned engine in the review job. The sample accepts only same-repository PRs opened and updated by the owner.
+
+The [composite action](action.yaml) runs the local Python package and verifies the recorded engine SHA. Portable captures and a paid full-replan comparison are both opt-in. Read the [trust and retention notes](docs/actions/README.md) before enabling either.
+
+## Evaluation and limits
+
+[Evaluation protocol](design/evaluation.md) · [Recorded case studies](docs/milestones/m46.md) · [JSON contract](design/contracts/reviewpilot.v1.schema.json)
+
+The independent study will compare rules alone, a general model, configured upstream PR-Agent and ReviewPilot. No independent scores are available yet. Token differences in the demo apply to that revision alone. A verified quote proves the text exists at the cited revision. Test assertions in a patch and passing test runs are reported separately.
+
+## License
+
+[MIT](LICENSE). This fork preserves The PR Agent's notice and history. See [provenance and scope](docs/PROVENANCE.md) for the design references and historical scan boundary.

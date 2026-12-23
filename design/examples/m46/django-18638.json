@@ -1,0 +1,150 @@
+{
+  "pr_url": "https://github.com/django/django/pull/18638",
+  "snapshot": {
+    "repo": "django/django",
+    "pr": 18638,
+    "base_sha": "6fe96639baf656db166997096bddec0f5c76fc65",
+    "head_sha": "45a4422e001471e25af8c2fcba6c47e456a4d664",
+    "merge_base_sha": "6fe96639baf656db166997096bddec0f5c76fc65",
+    "metadata_sha256": "6b205112c9e1e5489ef2ceba861fee2eb0712abdb8d7967f907922827c43e7fa"
+  },
+  "policy_version": "m4.6",
+  "engine_source_sha256": "de8ddcebdcaf81d6210595835cc0a494c2517db7fa56328014ffa5b8b7028118",
+  "status": "completed",
+  "review_gate": "ready",
+  "inventory": "complete",
+  "coverage": {
+    "complete": true,
+    "total": 7,
+    "covered": 7,
+    "counts": {
+      "full": 7,
+      "reused": 0,
+      "sampled": 0,
+      "folded": 0,
+      "uncovered": 0
+    },
+    "by_path": {
+      "django/contrib/gis/db/backends/spatialite/operations.py": "full",
+      "django/contrib/gis/db/models/functions.py": "full",
+      "docs/ref/contrib/gis/db-api.txt": "full",
+      "docs/ref/contrib/gis/functions.txt": "full",
+      "docs/ref/contrib/gis/geoquerysets.txt": "full",
+      "docs/releases/6.1.txt": "full",
+      "tests/gis_tests/geoapp/test_functions.py": "full"
+    }
+  },
+  "summary": "覆盖 7/7 个文件 · 精读 7\n先看 `django/contrib/gis/db/backends/spatialite/operations.py`。为 SpatiaLite 注册 ST_IsEmpty 并解除该函数的不支持标记。",
+  "file_summaries": [
+    {
+      "path": "django/contrib/gis/db/backends/spatialite/operations.py",
+      "summary": "为 SpatiaLite 注册 ST_IsEmpty 并解除该函数的不支持标记。"
+    },
+    {
+      "path": "django/contrib/gis/db/models/functions.py",
+      "summary": "在 SQLite 上把空几何判断的 -1 结果转为 NULL，保证空值语义正确。"
+    },
+    {
+      "path": "docs/ref/contrib/gis/db-api.txt",
+      "summary": "更新数据库支持矩阵，说明 SpatiaLite 已支持该查询与函数。"
+    },
+    {
+      "path": "docs/ref/contrib/gis/functions.txt",
+      "summary": "补充函数文档中的 SpatiaLite 可用性及版本变更说明。"
+    },
+    {
+      "path": "docs/ref/contrib/gis/geoquerysets.txt",
+      "summary": "补充查询集文档中的 SpatiaLite 可用性及版本变更说明。"
+    },
+    {
+      "path": "docs/releases/6.1.txt",
+      "summary": "在发布说明中记录 SpatiaLite 新增支持。"
+    },
+    {
+      "path": "tests/gis_tests/geoapp/test_functions.py",
+      "summary": "新增空值场景测试，验证空几何判断在空字段上的行为。"
+    }
+  ],
+  "draft_items": 0,
+  "elapsed_seconds": 6.884,
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 3093,
+    "output_tokens": 205,
+    "elapsed_ms": 2297,
+    "metering": "reported"
+  },
+  "calls": [
+    {
+      "stage": "plan",
+      "model": "deepseek-flash",
+      "input_tokens": 3093,
+      "output_tokens": 205,
+      "elapsed_ms": 2139,
+      "metering": "reported"
+    }
+  ],
+  "events": [
+    {
+      "stage": "queued",
+      "at": "2026-12-23T14:24:45.970+00:00",
+      "detail": "任务已入队，等待本地工作进程。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "fetch",
+      "at": "2026-12-23T14:24:45.976+00:00",
+      "detail": "从 GitHub 获取公开 PR、分页文件清单与固定版本原文。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "validate",
+      "at": "2026-12-23T14:24:50.426+00:00",
+      "detail": "核对版本、文件数量和补丁完整性。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "preflight",
+      "at": "2026-12-23T14:24:50.448+00:00",
+      "detail": "检查声明、敏感配置、测试与目录分布。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "compress",
+      "at": "2026-12-23T14:24:50.458+00:00",
+      "detail": "归纳机械修改，选出代表样本和偏离文件。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "plan",
+      "at": "2026-12-23T14:24:50.503+00:00",
+      "detail": "Flash 正在分块规划文件范围与阅读顺序。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "investigate",
+      "at": "2026-12-23T14:24:52.657+00:00",
+      "detail": "筛选高价值疑点，按需调用受限只读工具。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "verify",
+      "at": "2026-12-23T14:24:52.661+00:00",
+      "detail": "汇总并校验原文引文、提交版本及证据绑定。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "reconcile",
+      "at": "2026-12-23T14:24:52.772+00:00",
+      "detail": "核对上一轮返工条件并保存审阅状态。",
+      "expected_seconds": null
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-23T14:24:52.854+00:00",
+      "detail": "审阅计划已保存。",
+      "expected_seconds": null
+    }
+  ]
+}

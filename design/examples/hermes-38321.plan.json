@@ -1,0 +1,199 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "manual-hermes-38321-efccb700",
+  "snapshot": {
+    "repo": "NousResearch/hermes-agent",
+    "pr": 38321,
+    "base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+    "head_sha": "efccb700188240ee5fe69a861786f537146fdb9c",
+    "merge_base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+    "metadata_sha256": "8609c5740a83c7ace93692c3d206f1c91ad10902b44f64504ee57df7901be879"
+  },
+  "mode": "manual_reference",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "design-v1",
+  "expected_files": 3,
+  "inventory": "complete",
+  "readiness": "needs_context",
+  "files": [
+    {
+      "path": "hermes",
+      "change": "modified",
+      "old_blob": "3172ca91ca2bbb3d16f6fbc4000f387bf4f4610c",
+      "new_blob": "35ab676de59301f229206b1ebbeae5eab41c784b",
+      "patch_sha256": "4e6edba200af46287cd753a30d68a61ff8f14c096e458535597a83e2c10ee4e6",
+      "added": 11,
+      "removed": 0,
+      "acquisition": "complete",
+      "model_input": "none",
+      "analysis": "not_run",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "reason": "启动器新增解释器选择和重新执行逻辑。"
+    },
+    {
+      "path": "web/package-lock.json",
+      "change": "added",
+      "old_blob": null,
+      "new_blob": "c83fc6bf381b0b0b7cfe86cfb05c7c327a4c7f22",
+      "patch_sha256": "7bd449c636bf705530759f7c5a3b964a2c77e62835b9cccd77566d71a7725a1d",
+      "added": 8866,
+      "removed": 0,
+      "acquisition": "complete",
+      "model_input": "none",
+      "analysis": "not_run",
+      "role": "lockfile",
+      "scope": "possibly_unrelated",
+      "method": "fold",
+      "reason": "文件列表没有 patch，完整 Diff 能还原新增内容。保留独立锁文件的范围疑点。"
+    },
+    {
+      "path": ".codegraph/.gitignore",
+      "change": "added",
+      "old_blob": null,
+      "new_blob": "9de0f16903244799c6529171c5a94c4db49d2945",
+      "patch_sha256": "bce7b980bedf5d647a11ecd146bc4bc94dc4a6220362749c3ce854a3ecef19b2",
+      "added": 16,
+      "removed": 0,
+      "acquisition": "complete",
+      "model_input": "none",
+      "analysis": "not_run",
+      "role": "config",
+      "scope": "possibly_unrelated",
+      "method": "inspect",
+      "reason": "本地工具忽略配置被作者列为独立改动，是否一起交付待确认。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "topic": "先检查启动器行为",
+      "paths": [
+        "hermes"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "g2",
+      "topic": "核对工作区依赖管理",
+      "paths": [
+        "web/package-lock.json"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "g3",
+      "topic": "确认本地工具配置的范围",
+      "paths": [
+        ".codegraph/.gitignore"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s-lock",
+      "rule": "new_nested_lockfile",
+      "paths": [
+        "web/package-lock.json"
+      ],
+      "observation": "子目录新增锁文件，需确认是否要单独管理依赖。",
+      "priority": "high",
+      "request_evidence": true
+    },
+    {
+      "id": "s-scope",
+      "rule": "independent_changes",
+      "paths": [
+        "web/package-lock.json",
+        ".codegraph/.gitignore"
+      ],
+      "observation": "PR 主动披露三个独立改动，需确认拆分意愿。",
+      "priority": "check",
+      "request_evidence": false
+    },
+    {
+      "id": "s-test",
+      "rule": "test_plan_only",
+      "paths": [
+        "hermes"
+      ],
+      "observation": "描述中有验证计划，改动清单未发现测试文件。现有测试及执行结果未知。",
+      "priority": "info",
+      "request_evidence": false
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "EvidenceRecord",
+      "schema_version": "1.0",
+      "run_id": "manual-hermes-38321-efccb700",
+      "snapshot": {
+        "repo": "NousResearch/hermes-agent",
+        "pr": 38321,
+        "base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+        "head_sha": "efccb700188240ee5fe69a861786f537146fdb9c",
+        "merge_base_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+        "metadata_sha256": "8609c5740a83c7ace93692c3d206f1c91ad10902b44f64504ee57df7901be879"
+      },
+      "id": "ev-workspaces",
+      "source": "manual_reference",
+      "signal_id": "s-lock",
+      "claim": "基准提交的根 package.json 把 web 列为 workspace。",
+      "verdict": "supported",
+      "stop_reason": "complete",
+      "citations": [
+        {
+          "read_id": "manual:base-package.json:6-11",
+          "side": "base",
+          "commit_sha": "ecac659d7da3b95c9f518e5038ee29fd77bb040a",
+          "path": "package.json",
+          "blob_sha": "41bb08a41a2cd5d9caa4f7ef3e4fc83a1935ceb9",
+          "start_line": 6,
+          "end_line": 11,
+          "excerpt": "  \"workspaces\": [\n    \"apps/*\",\n    \"ui-tui\",\n    \"ui-tui/packages/*\",\n    \"web\"\n  ],",
+          "verification": "exact_match"
+        }
+      ],
+      "rejected_count": 0,
+      "limits": {
+        "model_calls": 3,
+        "tool_calls": 4,
+        "input_tokens": 8000,
+        "output_tokens": 1200,
+        "elapsed_ms": 30000
+      },
+      "usage": {
+        "model_calls": 0,
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_ms": 0,
+        "metering": "not_run"
+      }
+    }
+  ],
+  "warnings": [
+    "人工参考样例。没有运行 ReviewPilot 或调用模型，不得进入评测结果。"
+  ],
+  "agent_limits": {
+    "model_calls": 6,
+    "tool_calls": 10,
+    "input_tokens": 18000,
+    "output_tokens": 2400,
+    "elapsed_ms": 90000
+  },
+  "usage": {
+    "model_calls": 0,
+    "tool_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "elapsed_ms": 0,
+    "metering": "not_run"
+  }
+}

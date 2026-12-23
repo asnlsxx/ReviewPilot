@@ -1,0 +1,32 @@
+{
+  "django": {
+    "repo": "django/django",
+    "head": "d26990a2ca839ee995d4fa7661192315968f150a",
+    "total_checks": 0,
+    "checks": {},
+    "total_statuses": 0,
+    "statuses": {}
+  },
+  "gitea": {
+    "repo": "go-gitea/gitea",
+    "head": "6506b5ab216ed2a2fd4ace7a57d2a62174f9d918",
+    "total_checks": 0,
+    "checks": {},
+    "total_statuses": 0,
+    "statuses": {}
+  },
+  "zod": {
+    "repo": "colinhacks/zod",
+    "head": "0f237159725efe6d736d0f16e73d64224595398b",
+    "total_checks": 7,
+    "checks": {
+      "skipped": 1,
+      "success": 5,
+      "neutral": 1
+    },
+    "total_statuses": 1,
+    "statuses": {
+      "success": 1
+    }
+  }
+}

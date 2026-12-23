@@ -1,0 +1,36 @@
+[
+  {
+    "plan": "dramatiq.json",
+    "after": "dramatiq.decisions.json"
+  },
+  {
+    "plan": "goose.json",
+    "after": "goose.decisions.json"
+  },
+  {
+    "plan": "pydantic-14261.json"
+  },
+  {
+    "plan": "pydantic-14116.json"
+  },
+  {
+    "plan": "poetry-v1.json",
+    "decisions": "poetry-v1.decisions.json"
+  },
+  {
+    "plan": "poetry-v2.json"
+  },
+  {
+    "plan": "click-v1.json",
+    "decisions": "click-v1.decisions.json"
+  },
+  {
+    "plan": "click-v2.json"
+  },
+  {
+    "plan": "pyperformance.json"
+  },
+  {
+    "plan": "hermes.json"
+  }
+]

@@ -1,0 +1,291 @@
+{
+  "kind": "ReviewPlan",
+  "schema_version": "1.0",
+  "run_id": "1f935cc4a2054e5db96abd1a5b82cbb3",
+  "snapshot": {
+    "repo": "colinhacks/zod",
+    "pr": 6849,
+    "base_sha": "e3309646b9165cffa3e0af305d9c01f6167bc2da",
+    "head_sha": "0f237159725efe6d736d0f16e73d64224595398b",
+    "merge_base_sha": "e3309646b9165cffa3e0af305d9c01f6167bc2da",
+    "metadata_sha256": "f7704c8376d2d5182f18be2d0d71727f7900755141edc656076cacf7d216b7ab"
+  },
+  "mode": "replay",
+  "engine_sha": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "policy_version": "m3.5",
+  "engine_source_sha256": "2c5cfd11012c24f6074f2ff6812da7e6f486bb2276ea51195e85b540a277c6f6",
+  "routing": {
+    "dispute": {
+      "policy": "auto",
+      "status": "not_needed",
+      "paths": [],
+      "evidence_ids": []
+    },
+    "ledger": [
+      {
+        "stage": "plan",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 1,
+          "tool_calls": 0,
+          "input_tokens": 902,
+          "output_tokens": 81,
+          "elapsed_ms": 702,
+          "metering": "reported"
+        }
+      },
+      {
+        "stage": "investigate",
+        "model": "deepseek-flash",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      },
+      {
+        "stage": "arbitrate",
+        "model": "deepseek-v4-pro",
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "elapsed_ms": 0,
+          "metering": "not_run"
+        }
+      }
+    ]
+  },
+  "compression": {
+    "representatives": {},
+    "reused": [],
+    "incremental": {
+      "mode": "initial",
+      "previous_head_sha": null,
+      "metadata_changed": false,
+      "intent": {
+        "title": "049a7478af074f59cbc1ceaf73143e59bbe00e8e4f65784491664f71e5c0ef2f",
+        "lines": [
+          "fcea940d811842a39df1"
+        ],
+        "limited": false
+      },
+      "origins": {},
+      "invalidated": {},
+      "reused_diff_bytes": 0,
+      "changed_paths": [],
+      "submitted_files": [
+        "packages/zod/src/v4/classic/tests/catch.test.ts",
+        "packages/zod/src/v4/core/util.ts"
+      ],
+      "pending_request_count": 0,
+      "context_truncated": false,
+      "fallback_reason": null
+    },
+    "total_diff_bytes": 1121,
+    "repeated_diff_bytes_omitted": 0
+  },
+  "expected_files": 2,
+  "inventory": "complete",
+  "files": [
+    {
+      "path": "packages/zod/src/v4/classic/tests/catch.test.ts",
+      "change": "modified",
+      "added": 17,
+      "removed": 0,
+      "patch_sha256": "3894eae70be614f057d0eca169df5aaeed4e1076452a597916ab011eb3e0cb3a",
+      "acquisition": "complete",
+      "old_blob": "dd53c441448eab4aef3a38e95195ced1b6d34b64",
+      "new_blob": "99e6c7fc5cf65e99166e156bcc46e3009a3715d8",
+      "role": "test",
+      "scope": "supporting",
+      "method": "inspect",
+      "model_input": "full_diff",
+      "analysis": "succeeded",
+      "reason": "新增测试验证每次解析失败时返回的常量兜底值会被复制，直接服务于本次修复目标。"
+    },
+    {
+      "path": "packages/zod/src/v4/core/util.ts",
+      "change": "modified",
+      "added": 2,
+      "removed": 2,
+      "patch_sha256": null,
+      "acquisition": "missing",
+      "old_blob": "563806c3d8d5953c7e6b7d6f20cac892fd411121",
+      "new_blob": "f0359c99fe78fc535d8a64fadd8b5ad132940b1c",
+      "role": "source",
+      "scope": "core",
+      "method": "inspect",
+      "model_input": "metadata_only",
+      "analysis": "succeeded",
+      "reason": "优先检查核心修改。仅按元数据判断。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "topic": "优先检查核心修改",
+      "paths": [
+        "packages/zod/src/v4/core/util.ts"
+      ],
+      "samples": [],
+      "exceptions": []
+    },
+    {
+      "id": "supporting",
+      "topic": "核对配套修改",
+      "paths": [
+        "packages/zod/src/v4/classic/tests/catch.test.ts"
+      ],
+      "samples": [],
+      "exceptions": []
+    }
+  ],
+  "signals": [
+    {
+      "id": "s1",
+      "rule": "no_explicit_issue",
+      "paths": [],
+      "observation": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "priority": "info",
+      "request_evidence": false
+    },
+    {
+      "id": "s2",
+      "rule": "incomplete_patch",
+      "paths": [
+        "packages/zod/src/v4/core/util.ts"
+      ],
+      "observation": "未获得完整文本变更。",
+      "priority": "check",
+      "request_evidence": false
+    }
+  ],
+  "evidence": [],
+  "warnings": [
+    "packages/zod/src/v4/core/util.ts: diff missing"
+  ],
+  "agent_limits": {
+    "model_calls": 10,
+    "tool_calls": 12,
+    "input_tokens": 65000,
+    "output_tokens": 4000,
+    "elapsed_ms": 120000
+  },
+  "usage": {
+    "model_calls": 1,
+    "tool_calls": 0,
+    "input_tokens": 902,
+    "output_tokens": 81,
+    "elapsed_ms": 780,
+    "metering": "reported"
+  },
+  "model_id": "deepseek-flash",
+  "alerts": [
+    {
+      "level": "info",
+      "code": "no_explicit_issue",
+      "message": "标题及描述未识别到显式关联 Issue，未查询 GitHub 侧栏。",
+      "paths": []
+    },
+    {
+      "level": "info",
+      "code": "incomplete_patch",
+      "message": "未获得完整文本变更。",
+      "paths": [
+        "packages/zod/src/v4/core/util.ts"
+      ]
+    },
+    {
+      "level": "check",
+      "code": "limited_coverage",
+      "message": "存在未读、截断或分析失败的必读项。",
+      "paths": [
+        "packages/zod/src/v4/core/util.ts"
+      ]
+    }
+  ],
+  "readiness": "unknown",
+  "review_summary": "共 2 个文件，折叠 0 个，建议抽样 0 个。模型未收到完整补丁的文件有 1 个。\n先看 `packages/zod/src/v4/core/util.ts`。优先检查核心修改。仅按元数据判断。",
+  "draft": [],
+  "iteration": {
+    "repo": "colinhacks/zod",
+    "pr": 6849,
+    "head_sha": "0f237159725efe6d736d0f16e73d64224595398b",
+    "run_id": "1f935cc4a2054e5db96abd1a5b82cbb3",
+    "previous_head_sha": null,
+    "revision": 1,
+    "states": [
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1f935cc4a2054e5db96abd1a5b82cbb3",
+        "snapshot": {
+          "repo": "colinhacks/zod",
+          "pr": 6849,
+          "base_sha": "e3309646b9165cffa3e0af305d9c01f6167bc2da",
+          "head_sha": "0f237159725efe6d736d0f16e73d64224595398b",
+          "merge_base_sha": "e3309646b9165cffa3e0af305d9c01f6167bc2da",
+          "metadata_sha256": "f7704c8376d2d5182f18be2d0d71727f7900755141edc656076cacf7d216b7ab"
+        },
+        "path": "packages/zod/src/v4/classic/tests/catch.test.ts",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "dd53c441448eab4aef3a38e95195ced1b6d34b64",
+          "new_blob": "99e6c7fc5cf65e99166e156bcc46e3009a3715d8",
+          "patch_sha256": "3894eae70be614f057d0eca169df5aaeed4e1076452a597916ab011eb3e0cb3a",
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      },
+      {
+        "kind": "ReviewState",
+        "schema_version": "1.0",
+        "run_id": "1f935cc4a2054e5db96abd1a5b82cbb3",
+        "snapshot": {
+          "repo": "colinhacks/zod",
+          "pr": 6849,
+          "base_sha": "e3309646b9165cffa3e0af305d9c01f6167bc2da",
+          "head_sha": "0f237159725efe6d736d0f16e73d64224595398b",
+          "merge_base_sha": "e3309646b9165cffa3e0af305d9c01f6167bc2da",
+          "metadata_sha256": "f7704c8376d2d5182f18be2d0d71727f7900755141edc656076cacf7d216b7ab"
+        },
+        "path": "packages/zod/src/v4/core/util.ts",
+        "revision": 1,
+        "status": "pending",
+        "basis": {
+          "old_blob": "563806c3d8d5953c7e6b7d6f20cac892fd411121",
+          "new_blob": "f0359c99fe78fc535d8a64fadd8b5ad132940b1c",
+          "patch_sha256": null,
+          "dependencies": {
+            "scope": "f8d9a80af3b79c0e63f54cb2140df8adbe7bc15a3c62cbd4c401130409be9e4c"
+          }
+        },
+        "evidence_ids": [],
+        "reason": "新文件待审。"
+      }
+    ],
+    "changes": {
+      "added": [
+        "packages/zod/src/v4/classic/tests/catch.test.ts",
+        "packages/zod/src/v4/core/util.ts"
+      ],
+      "removed": [],
+      "modified": [],
+      "unchanged": [],
+      "stale": [],
+      "inherited": []
+    },
+    "requests": [],
+    "new_scope": []
+  },
+  "review_gate": "unknown"
+}
