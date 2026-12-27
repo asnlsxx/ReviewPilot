@@ -127,10 +127,18 @@ async def _stage(path, temp, source=None, checksum=None):
 def _verify(plan, artifact, old, previous, origins, *, full=False):
     """Reconstruct immutable decisions against the recorded parent, not the user's later annotations."""
     snap = artifact.snapshot
-    _require(plan["policy_version"] == "m4.6" and "iteration" in plan, "Unsupported review plan")
+    _require(plan["policy_version"] in {"m4.6", "v2"} and "iteration" in plan, "Unsupported review plan")
     audit(plan, snap)
     files = _check_input(snap, plan)
     rows, signals = preflight(snap)
+    if plan["policy_version"] == "v2" and not any(s["rule"] == "instruction_like_text" for s in signals):
+        from pr_agent.reviewpilot.behavior import planned_signal
+        from pr_agent.reviewpilot.deepseek import MODELS
+
+        if plan.get("model_id") in MODELS:
+            extra = planned_signal(snap, plan["files"], signals)
+            if extra:
+                signals.append(extra)
     _require(signals == plan["signals"] and all(f["role"] == files[f["path"]]["role"] for f in rows),
              "Different preflight facts")
     copy = dict(plan)
@@ -150,7 +158,7 @@ def _verify(plan, artifact, old, previous, origins, *, full=False):
         peers = {p: g["samples"][0] for g in groups for p in g["paths"] if index[p]["method"] == "sample"}
         _require(peers == stats["representatives"], "Different mechanical sampling")
         _, _, expected = prepare(snap, rows, plan["model_id"], plan["engine_source_sha256"],
-                                 old, previous, peers, full_replan=full)
+                                 old, previous, peers, full_replan=full, hints=stats.get("change_index"))
         inc = stats["incremental"]
         _require(all(expected[k] == inc[k] for k in expected if k != "submitted_files"), "Invalid cache provenance")
         _require(set(inc["submitted_files"]) == {p for p, f in files.items() if f["model_input"] != "none"},

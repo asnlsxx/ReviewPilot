@@ -148,7 +148,7 @@ def _unchanged(item, old, snapshot):
     return all(item.get(k) == old.get(k) for k in _FINGERPRINT)
 
 
-def prepare(snapshot, files, model, engine, previous, iteration, peers, *, full_replan=False):
+def prepare(snapshot, files, model, engine, previous, iteration, peers, *, full_replan=False, hints=None):
     """Return planning inputs, safe compact context, and a per-path cache audit."""
     current = snapshot.identity
     prior_id = previous["snapshot"] if previous else {}
@@ -191,7 +191,7 @@ def prepare(snapshot, files, model, engine, previous, iteration, peers, *, full_
             stats["changed_paths"].append(path)
         if path in peers:
             continue
-        if changed:
+        if changed or (hints is not None and hints.get(path) != previous["compression"].get("change_index", {}).get(path)):
             selected.append(item)
             continue
         origin = _origin(prior, previous)

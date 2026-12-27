@@ -23,9 +23,10 @@ from pr_agent.reviewpilot.deepseek import DEFAULT_MODEL, call_observer
 from pr_agent.reviewpilot.github_fetch import GitHubFetchError, fetch_public_pr, parse_pr_url
 from pr_agent.reviewpilot.pipeline import ROOT, build_plan, with_iteration
 from pr_agent.reviewpilot.preview import claim_excerpt, diff_preview, source_preview
+from pr_agent.reviewpilot.routing import manual_review
 from pr_agent.reviewpilot.runtime import degraded_run
 from pr_agent.reviewpilot.snapshot import _json, load_snapshot
-from pr_agent.reviewpilot.store import ReviewStore
+from pr_agent.reviewpilot.store import ReviewStore, _check_input
 from pr_agent.reviewpilot.workbench import JobStore
 
 PREFIX = "/api/v1"
@@ -45,6 +46,12 @@ class Start(Input):
 class Decision(Input):
     path: str = Field(max_length=1024)
     status: Literal["pending", "reviewed", "accepted", "needs_evidence"]
+
+
+class SecondOpinion(Input):
+    head_sha: str = Field(pattern=r"^[0-9a-f]{40}$")
+    path: str = Field(min_length=1, max_length=512)
+    confirm_pro: bool
 
 
 class Rework(Input):
@@ -206,7 +213,30 @@ def create_app(root: Path | None = None, *, seed=True):
                         coverage=plan_coverage(current, verified=False),
                         comments=dict(language="en", items=[], facts={}))
         return dict(current, workspace=workspace, claim_excerpt=claim_excerpt(directory, current, snapshot),
+                    manual_reviews=jobs.opinions(job_id, current["run_id"]),
                     snapshot_verified=True, coverage=plan_coverage(current), comments=comments)
+
+    @app.post(PREFIX + "/jobs/{job_id}/second-opinion")
+    async def second_opinion(job_id: str, body: SecondOpinion):
+        if not body.confirm_pro:
+            raise HTTPException(422, "confirmation_required")
+        if worker.locked():
+            raise HTTPException(409, "review_busy")
+        async with worker:
+            current, directory, *_ = data(job_id)
+            if current["snapshot"]["head_sha"] != body.head_sha:
+                raise HTTPException(409, "stale_revision")
+            try:
+                snapshot = await asyncio.to_thread(load_snapshot, directory)
+                _check_input(snapshot, current)
+                previous = jobs.opinions(job_id, current["run_id"])
+                for row in reversed(previous):
+                    if row["path"] == body.path and row["dispute"]["status"] in {"check", "informational"}:
+                        return row
+                result = await manual_review(snapshot, current, body.path)
+                return jobs.add_opinion(job_id, current["run_id"], body.path, result)
+            except (ValueError, OSError, KeyError, TypeError):
+                raise HTTPException(422, "opinion_unavailable") from None
 
     @app.post(PREFIX + "/jobs/{job_id}/decisions")
     async def decisions(job_id: str, body: Decisions):
@@ -257,7 +287,9 @@ def create_app(root: Path | None = None, *, seed=True):
     def source(job_id: str, path: str, side: str, start_line: int, end_line: int):
         current, directory, *_ = data(job_id)
         try:
-            return source_preview(directory, current, path=path, side=side, start_line=start_line, end_line=end_line)
+            manual = [row["dispute"] for row in jobs.opinions(job_id, current["run_id"])]
+            return source_preview(directory, current, path=path, side=side, start_line=start_line, end_line=end_line,
+                                  manual=manual)
         except KeyError:
             raise HTTPException(404, "unknown_citation") from None
         except ValueError:

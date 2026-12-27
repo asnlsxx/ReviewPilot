@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -41,8 +42,8 @@ def inference(monkeypatch):
         requests.append((model, messages))
         meter.reserve(model_calls=1, input_tokens=50, output_tokens=10)
         meter.finish(reserved=(50, 10), actual=(50, 10))
-        if model == "deepseek-v4-pro":
-            assert reasoning is True
+        if reasoning:
+            assert model == deepseek.DEFAULT_MODEL
             raise Stop("timeout")
         if tools:
             if messages[-1]["role"] == "tool":
@@ -66,7 +67,8 @@ async def test_100_peers_preserve_coverage_and_budget(monkeypatch, inference):
     paths = [f"demo/module{i:03}.py" for i in range(101)]
     snap = make_snapshot(paths, {paths[-1]: "import new_name\nrun_extra()"})
     plan = await run(monkeypatch, snap)
-    assert [model for model, _ in inference] == ["deepseek-flash", "deepseek-v4-pro"]
+    assert [model for model, _ in inference] == ["deepseek-flash", "deepseek-flash"]
+    assert plan["routing"]["ledger"][-1]["model"] == "deepseek-flash"
     assert {f["path"] for f in json.loads(inference[0][1][1]["content"])["files"]} == {paths[0], paths[-1]}
     assert plan["groups"][0]["exceptions"] == [paths[-1]]
     assert len(plan["compression"]["representatives"]) == 99
@@ -77,6 +79,54 @@ async def test_100_peers_preserve_coverage_and_budget(monkeypatch, inference):
     plan["usage"]["input_tokens"] += 1
     with pytest.raises(ValueError, match="ledger"):
         pipeline.validate_plan(plan)
+
+
+async def test_risk_isolation_is_replayable_and_only_safe_peers_accept(monkeypatch, inference, tmp_path):
+    from pr_agent.reviewpilot.api import Decision, check_samples
+    from pr_agent.reviewpilot.import_plan import _verify
+    from pr_agent.reviewpilot.store import ReviewStore
+
+    risky, lead, peer, other, outlier = paths = ["auth.py", "b.py", "c.py", "d.py", "extra.py"]
+    snap = make_snapshot(paths, {outlier: "import new_name\nvalidate()"})
+    db = tmp_path / "states.sqlite3"
+    plan = await run(monkeypatch, snap, route="single", db=db)
+    assert {row["path"] for row in json.loads(inference[0][1][1]["content"])["files"]} == {lead, risky, outlier}
+    assert plan["compression"]["representatives"] == {peer: lead, other: lead}
+    pattern, = (g for g in plan["groups"] if g["samples"])
+    assert pattern["samples"] == [lead] and pattern["exceptions"] == [outlier] and risky not in pattern["paths"]
+    _verify(plan, SimpleNamespace(snapshot=snap, decisions=None), {}, {}, {})
+
+    accept = [Decision(path=p, status="accepted") for p in (peer, other)]
+    with pytest.raises(ValueError, match="not_eligible"):
+        check_samples(plan, [Decision(path=lead, status="reviewed"), *accept])
+    store = ReviewStore(db)
+    save = dict(head_sha=snap.identity["head_sha"], states=[dict(path=lead, status="reviewed")], requests=[])
+    plan["iteration"] = store.record(snap, plan, save)
+    check_samples(plan, accept)
+    for path in (risky, outlier, lead):
+        with pytest.raises(ValueError, match="not_eligible"):
+            check_samples(plan, [*accept, Decision(path=path, status="accepted")])
+        with pytest.raises(ValueError, match="sample-eligible"):
+            store.record(snap, plan, dict(save, states=[dict(path=path, status="accepted")]))
+    iteration = store.record(snap, plan, dict(save, states=[row.model_dump() for row in accept]))
+    assert {s["path"] for s in iteration["states"] if s["status"] == "accepted"} == {peer, other}
+
+
+async def test_failed_representative_cannot_unlock_or_credit_omitted_peers(monkeypatch, tmp_path):
+    from pr_agent.reviewpilot.coverage import plan_coverage
+    from pr_agent.reviewpilot.import_plan import _verify
+
+    async def timeout(*args, **kwargs):
+        raise Stop("timeout")
+
+    monkeypatch.setattr(deepseek, "chat", timeout)
+    snap = make_snapshot(["auth.py", "b.py", "c.py", "d.py"])
+    plan = await run(monkeypatch, snap, route="single", db=tmp_path / "states.sqlite3")
+    # Preserve the original submission map for offline reconstruction, even on failure.
+    assert plan["compression"]["representatives"] == {"c.py": "b.py", "d.py": "b.py"}
+    assert all(f["method"] == "inspect" for f in plan["files"])
+    assert plan_coverage(plan)["counts"]["sampled"] == 0
+    _verify(plan, SimpleNamespace(snapshot=snap, decisions=None), {}, {}, {})
 
 
 async def test_single_policy_does_not_escalate(monkeypatch, inference):

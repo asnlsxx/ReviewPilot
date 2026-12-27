@@ -2,11 +2,14 @@
 
 from collections import defaultdict
 
+from pr_agent.reviewpilot.coverage import plan_coverage
+
 
 def calibrate(plan, *, active):
     alerts = []
     by_signal = {ev["signal_id"]: ev for ev in plan["evidence"]}
     files = plan["files"]
+    legacy = plan.get("policy_version") == "m4.6"
 
     def add(level, code, paths, message):
         alerts.append(dict(level=level, code=code, paths=list(paths), message=message))
@@ -14,6 +17,17 @@ def calibrate(plan, *, active):
     for signal in plan["signals"]:
         rule, paths = signal["rule"], signal["paths"]
         record = by_signal.get(signal["id"])
+        if rule == "behavior_test":
+            behavior = (record or {}).get("behavior", {})
+            bound = (record and record["verdict"] == "supported" and record["citations"]
+                     and behavior.get("source_read_ids") and behavior.get("scenario"))
+            if bound and behavior["status"] == "gap":
+                add("check", "test_gap", paths, "请补充或指出这项回归测试：" + behavior["scenario"])
+            elif bound and behavior["status"] == "covered" and behavior.get("test_read_ids"):
+                add("info", "behavior_covered", paths, "已定位相关断言：" + behavior["scenario"])
+            else:
+                add("check", "behavior_unverified", paths, signal["observation"])
+            continue
         level = "info"
         if rule in {"merge_markers", "docs_contract"}:
             level = "blocker"
@@ -26,8 +40,10 @@ def calibrate(plan, *, active):
             level = "check"
         elif rule == "independent_changes" and paths:
             level = "check"
-        elif rule == "no_test_file" and sum(f["added"] + f["removed"] for f in files
-                                          if f["role"] == "source" and f["method"] == "inspect") >= 20:
+        elif legacy and rule == "no_test_file" and sum(
+            f["added"] + f["removed"] for f in files if f["role"] == "source" and f["method"] == "inspect"
+        ) >= 20:
+            # Preserve the frozen gate when a user imports an existing m4.6 artifact.
             level = "check"
         message = signal["observation"]
         if rule == "test_claim" and level == "info":
@@ -47,11 +63,17 @@ def calibrate(plan, *, active):
         add("check", "dispute", dispute["paths"], "二次核对后仍需人工判断。" if dispute["status"] == "check"
             else "争议项未核实，保留人工核对。")
 
-    excluded = set(plan["compression"]["reused"])
-    unseen = [f["path"] for f in files if f["acquisition"] != "complete" or f["analysis"] == "failed"
-              or (f["path"] not in excluded and f["method"] == "inspect"
-                  and (f["analysis"] != "succeeded" or f["model_input"] != "full_diff"))]
-    if unseen:
+    if legacy:
+        excluded = set(plan["compression"]["reused"])
+        unseen = [f["path"] for f in files if f["acquisition"] != "complete" or f["analysis"] == "failed"
+                  or (f["path"] not in excluded and f["method"] == "inspect"
+                      and (f["analysis"] != "succeeded" or f["model_input"] != "full_diff"))]
+        limited = bool(unseen)
+    else:
+        coverage = plan_coverage(plan)
+        unseen = [p for p, status in coverage["by_path"].items() if status == "uncovered"]
+        limited = not coverage["complete"]
+    if limited:
         add("check", "limited_coverage", unseen, "存在未读、截断或分析失败的必读项。")
     unclear = [f["path"] for f in files if f["scope"] == "unknown" and f["method"] == "inspect"]
     if unclear and active:

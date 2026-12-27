@@ -7,6 +7,9 @@ from pr_agent.algo.deterministic_risk import matches_sensitive_path
 
 LOCKS = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "cargo.lock", "go.sum", "uv.lock", "poetry.lock"}
 TEST_PATH = re.compile(r"(?:^|/)(?:__tests__|tests?|specs?)/|(?:^|/)test_|[._-](?:test|spec)\.")
+_PROGRAM = re.compile(r"\.(?:py|pyi|[cm]?[jt]sx?|go|rs|rb|php|java|kt|cs|swift|c|cc|cpp|h|hpp|vue|svelte)$")
+_NON_RUNTIME = {"examples", "example", "tests", "test", "fixtures", "testdata", "samples", "docs",
+                "benchmarks", "vendor", "node_modules", "__snapshots__", "generated", "mocks"}
 ISSUE = re.compile(r"\b(?:fix(?:es|ed)?|close[sd]?|resolve[sd]?)\s+(?:[\w.-]+/[\w.-]+)?#\d+|/issues/\d+", re.IGNORECASE)
 INJECTION = re.compile(
     r"ignore (?:all |the )?(?:previous|prior) instructions|system prompt|忽略(?:之前|以上)指令", re.IGNORECASE
@@ -119,6 +122,19 @@ def role(path):
     if p.suffix in {".toml", ".json", ".ini", ".yaml", ".yml"} or p.name.startswith("."):
         return "config"
     return "source" if p.suffix or len(p.parts) == 1 else "other"
+
+
+def behavior_target(item):
+    """Only consider complete production patches, never sampled peers or a generated file."""
+    p = PurePosixPath(item["path"].lower())
+    if (item["acquisition"] != "complete" or item["method"] != "inspect"
+            or item["change"] not in {"modified", "added", "renamed"}
+            or not item["added"] and not item["removed"] or _NON_RUNTIME.intersection(p.parts)):
+        return False
+    if item["role"] == "config":
+        return p.suffix in {".json", ".yaml", ".yml", ".toml"} and "workflows" not in p.parts
+    return bool(item["role"] == "source" and _PROGRAM.search(p.name)
+                and not re.search(r"(?:tests?|spec)\.(?:java|kt|cs|swift)$", p.name))
 
 
 def _declared_tasks(text, files):

@@ -52,13 +52,13 @@ async def run(snap, previous=None):
     return result
 
 
-async def test_pro_only_receives_evidence_then_revalidates_new_head(monkeypatch):
+async def test_flash_receives_evidence_then_revalidates_new_head(monkeypatch):
     monkeypatch.setenv("DEEPSEEK_API_KEY", "local-test")
     requests = []
 
     async def post(self, url, **kwargs):
         body = kwargs["json"]
-        assert body["model"] == "deepseek-v4-pro" and body["thinking"]["type"] == "enabled"
+        assert body["model"] == "deepseek-flash" and body["thinking"]["type"] == "enabled"
         assert body["reasoning_effort"] == "high" and "tools" not in body
         data = json.loads(body["messages"][-1]["content"])
         requests.append(data)
@@ -169,3 +169,34 @@ def test_explicit_docs_scope_requires_production_declaration(body, conflict):
     snap = make_snapshot(["src/cli.py"], {"src/cli.py": "help = 'Example usage'"})
     snap.body = body
     assert not any(s["rule"] == "docs_contract" for s in preflight(snap)[1])
+
+
+@pytest.mark.parametrize(("path", "line", "hints"), [
+    ("module.py", "def charge(user, *, currency):", {"signatures": ["charge(user) → (user, *, currency)"]}),
+    ("batch.py", "index = [*index, 'x']", {"operator": "Review overloaded addition"}),
+    ("config.ts", "  strictNullChecks: false,", {}),
+])
+async def test_manual_review_focus_beyond_diff_prefix(monkeypatch, path, line, hints):
+    from pr_agent.reviewpilot.routing import manual_review
+
+    text = "def other(): pass\n" + "# unrelated context\n" * 300 + line
+    snap = make_snapshot([path, "first.py"], {path: text})
+    files, signals = preflight(snap)
+    plan = dict(snapshot=snap.identity, files=files, inventory="complete", signals=signals, evidence=[],
+                groups=[], compression={"change_index": {path: hints}})
+    baseline = json.dumps(plan, sort_keys=True)
+
+    async def post(model, messages, meter, *, output, reasoning):
+        user = json.loads(messages[-1]["content"])
+        assert model == "deepseek-v4-pro" and reasoning and output == 12288
+        assert user["target"] == path and user["diffs"][0]["truncated"]
+        assert line not in user["diffs"][0]["text"]
+        assert any(line in r["excerpt"] and r["read_id"] in user["required_read_ids"] for r in user["reads"])
+        return {"content": json.dumps(judgment(["required"]))}
+
+    monkeypatch.setattr(deepseek, "chat", post)
+    result = await manual_review(snap, plan, path)
+    assert result["dispute"]["status"] == "check"
+    assert result["dispute"]["paths"] == [path]
+    replay_context(snap, result["dispute"])
+    assert json.dumps(plan, sort_keys=True) == baseline

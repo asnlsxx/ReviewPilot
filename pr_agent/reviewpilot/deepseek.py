@@ -18,10 +18,12 @@ MODELS = {DEFAULT_MODEL, "deepseek-v4-pro"}
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 # Request-local, numeric telemetry only. Never forward prompts, headers or response content.
 call_observer = ContextVar("reviewpilot_call_observer", default=None)
+request_stage = ContextVar("reviewpilot_request_stage", default=None)
 
 # Budget includes tool schemas, all repeated messages and failed attempts.
 PLAN_LIMITS = dict(model_calls=13, tool_calls=0, input_tokens=110000, output_tokens=17600, elapsed_ms=240000)
 DISPUTE_LIMITS = dict(model_calls=1, tool_calls=12, input_tokens=24000, output_tokens=6144, elapsed_ms=120000)
+MANUAL_LIMITS = dict(DISPUTE_LIMITS, output_tokens=12288, elapsed_ms=180000)
 TASK_LIMITS = dict(model_calls=4, tool_calls=5, input_tokens=28000, output_tokens=1600, elapsed_ms=45000)
 AGENT_LIMITS = dict(model_calls=10, tool_calls=12, input_tokens=65000, output_tokens=4000, elapsed_ms=120000)
 
@@ -59,7 +61,19 @@ def encode(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 
 
-async def chat(model, messages, meter: Meter, *, tools=None, output=384, reasoning=False):
+async def chat(model, messages, meter: Meter, *, tools=None, output=384, reasoning=False, stage=None):
+    """Tag the local call, including any experimental transport. Never send our stage to the provider."""
+    stage = stage or ("arbitrate" if reasoning else "investigate" if tools else "plan")
+    if stage not in {"arbitrate", "investigate", "plan"}:
+        raise ValueError("Unknown inference stage")
+    token = request_stage.set(stage)
+    try:
+        return await _chat(model, messages, meter, tools=tools, output=output, reasoning=reasoning)
+    finally:
+        request_stage.reset(token)
+
+
+async def _chat(model, messages, meter: Meter, *, tools, output, reasoning):
     """Return only the assistant message. Stop with a safe code on provider or budget failure."""
     if model not in MODELS:
         raise Stop("model_error")
@@ -77,7 +91,7 @@ async def chat(model, messages, meter: Meter, *, tools=None, output=384, reasoni
     meter.reserve(model_calls=1, input_tokens=inputs, output_tokens=output)
     actual = None
     observe = call_observer.get()
-    stage = "arbitrate" if reasoning else "investigate" if tools else "plan"
+    stage = request_stage.get()
     if observe:
         observe(stage, None)
     started = time.monotonic()
@@ -99,6 +113,8 @@ async def chat(model, messages, meter: Meter, *, tools=None, output=384, reasoni
         if meter.remaining() <= 0:
             raise Stop("timeout")
         choice = result["choices"][0]
+        if choice["finish_reason"] == "length":
+            raise Stop("budget")
         if choice["finish_reason"] not in {"stop", "tool_calls"} or not isinstance(choice["message"], dict):
             raise Stop("model_error")
         if result.get("model", model) != model:

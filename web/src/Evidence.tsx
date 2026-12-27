@@ -33,6 +33,8 @@ import {
   type Citation,
   type Context,
   type Job,
+  type Opinion,
+  type Plan,
   type Read,
   type Source,
 } from './types'
@@ -81,6 +83,10 @@ const focus: Record<string, string> = {
   uncertain: '影响待确认',
 }
 const risks: Record<string, string> = { high: '高风险', medium: '中风险', low: '低风险', unknown: '风险未定' }
+function disputeLabel(plan: Plan) {
+  const model = plan.routing.ledger.find((row) => row.stage === 'arbitrate')?.model
+  return model?.endsWith('-pro') ? 'Pro' : 'Flash'
+}
 const metering: Record<string, string> = {
   reported: '服务商回报',
   estimated: '本地估算',
@@ -235,7 +241,8 @@ function Ledger({ ctx: { plan, job }, close }: { ctx: Context; close: () => void
     ...plan.evidence
       .filter((e) => e.trace.length)
       .map((e) => ({ title: e.claim || stopText(e.stop_reason), trace: e.trace })),
-    ...(pro.trace?.length ? [{ title: 'Pro 上下文取证', trace: pro.trace }] : []),
+    ...(pro.trace?.length ? [{ title: disputeLabel(plan) + ' 上下文取证', trace: pro.trace }] : []),
+    ...(plan.manual_reviews ?? []).map(r => ({ title: '手动 Pro · ' + r.path, trace: r.dispute.trace ?? [] })),
   ]
   return (
     <Modal title="模型用量与只读取证轨迹" close={close}>
@@ -266,8 +273,22 @@ function Ledger({ ctx: { plan, job }, close }: { ctx: Context; close: () => void
           ))}
         </div>
         {!!pro.reason && (
-          <p className="muted">升级依据 · {reasons[pro.reason] || '关键变更需要进一步核实'}</p>
+          <p className="muted">复核依据 · {reasons[pro.reason] || '关键变更需要进一步核实'}</p>
         )}
+        {!!plan.manual_reviews?.length && <>
+          <h3>手动 Pro 复核 <span>独立计费，未计入自动分析</span></h3>
+          <div className="usage-list">
+            {plan.manual_reviews.map(({ path, created_at, ledger }) => {
+              const { usage: u, model } = ledger[0]
+              return <div key={created_at + path}>
+                <div><b title={path}>{basename(path)}</b><span>{model}</span></div>
+                <div><span>{u.model_calls} 次推理 · {u.tool_calls} 次工具</span>
+                  <span>输入 {num(u.input_tokens)} · 输出 {num(u.output_tokens)} · {spent(u)}
+                    {u.metering === 'estimated' && '（估算）'}</span></div>
+              </div>
+            })}
+          </div>
+        </>}
         {job.calls?.length ? (
           <>
             <h3>逐次调用</h3>
@@ -380,7 +401,7 @@ function ProInsight({ ctx, citations }: { ctx: Context; citations: Citation[] })
   return (
     <section className="pro-proof">
       <h4>
-        <span>Pro</span> 重点核验
+        <span>{disputeLabel(plan)}</span> 重点核验
         {d.focus && <small>{focus[d.focus] || '影响待确认'}</small>}
         {unverified ? (
           <b className="amber">未核实</b>
@@ -416,7 +437,61 @@ function ProInsight({ ctx, citations }: { ctx: Context; citations: Citation[] })
   )
 }
 
-export function Evidence({ ctx }: { ctx: Context }) {
+type ManualProps = { ctx: Context; onManual: (review: Opinion) => void }
+
+function ManualOpinion({ ctx, onManual }: ManualProps) {
+  const { plan, file, job, notify } = ctx
+  const [confirm, setConfirm] = useState(false)
+  const [running, setRunning] = useState(false)
+  if (!plan.snapshot_verified || !plan.manual_reviews || file.acquisition !== 'complete') return null
+  const last = plan.manual_reviews.filter((row) => row.path === file.path).at(-1)
+  const d = last?.dispute
+  const refs = verified(plan, d?.citations)
+  const usage = last?.ledger[0].usage
+  const complete = (d?.status === 'check' || d?.status === 'informational') && refs.length > 0
+  async function request() {
+    if (running) return
+    setRunning(true)
+    setConfirm(false)
+    try {
+      const review = await api<Opinion>(jobPath(job.id) + '/second-opinion', {
+        head_sha: plan.snapshot.head_sha, path: file.path, confirm_pro: true,
+      })
+      onManual(review)
+      notify(basename(file.path) + ' · ' + (review.dispute.status === 'unverified' ? '未能核实' : '复核完成'))
+    } catch (e) {
+      notify((e as Error).message)
+    } finally {
+      setRunning(false)
+    }
+  }
+  return <div className="manual-opinion">
+    {d && usage && <>
+      <b>Pro 手动复核 · {complete ? (d.status === 'check' ? '建议核对' : '供参考') : '未核实'}</b>
+      <p>{complete ? [d.observation, d.next_step].join(' ') : stopText(d.stop_reason)}</p>
+      {complete && <details className="pro-details">
+        <summary><ChevronRight size={14}/>影响与证据边界</summary>
+        <p>{d.impact}</p><p>{d.uncertainty}</p>
+        {refs.map((ref) => <CitationRow key={ref.read_id} job={job} cite={ref} />)}
+      </details>}
+      <small>单独计费 · {usage.metering === 'estimated' && '约 '}{num(tokens(usage))} Tokens · {spent(usage)}</small>
+    </>}
+    {!complete && !running && <button className="text-link" onClick={() => setConfirm(true)}>
+      <Sparkles size={14} />{d ? '重试 Pro 复核' : '用 Pro 复核此文件'}
+    </button>}
+    {running && <span role="status"><LoaderCircle size={14} className="spin" /> 复核中，最长约 3 分钟</span>}
+    {confirm && <Modal title="单独使用 DeepSeek Pro" close={() => setConfirm(false)}>
+      <div className="manual-confirm">
+        <code>{file.path}</code>
+        <p>将当前快照中的改动和相关上下文发送给 DeepSeek，最多调用一次 Pro。单独计费，不会修改原审阅结果或进度。</p>
+        <button className="text-link" onClick={() => setConfirm(false)}>取消</button>
+        <button className="btn primary" onClick={request}>确认付费复核</button>
+      </div>
+    </Modal>}
+  </div>
+}
+
+export function Evidence({ ctx, onManual }: ManualProps) {
   const { file, job, plan, choose, compare } = ctx
   const [ledger, setLedger] = useState(false)
   const d = plan.routing.dispute,
@@ -477,6 +552,7 @@ export function Evidence({ ctx }: { ctx: Context }) {
             文件摘要<span>{coverage(plan, file)}</span>
           </h3>
           <p data-testid="file-summary">{fileSummary(plan, file)}</p>
+          <ManualOpinion ctx={ctx} onManual={onManual} />
         </section>
         {hasDispute && <ProInsight ctx={ctx} citations={proCitations} />}
         {c && (

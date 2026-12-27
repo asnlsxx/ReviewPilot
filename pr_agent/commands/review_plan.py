@@ -41,6 +41,8 @@ class ReviewPlanCommand:
     routing: str | None = None
     url: str | None = None
     full_replan: bool = False
+    pro_review_of: Path | None = None
+    focus_path: str | None = None
 
     @classmethod
     def from_cli(cls, parser: ArgumentParser, args: Namespace) -> "ReviewPlanCommand":
@@ -66,6 +68,8 @@ class ReviewPlanCommand:
         from pr_agent.reviewpilot.deepseek import DEFAULT_MODEL, validate_model
 
         model = None if args.rules_only else (DEFAULT_MODEL if args.model is None else args.model)
+        if model == "deepseek-v4-pro":
+            parser.error("Use --pro-review-of with --snapshot and --focus-path for a single Pro review")
         if model is not None:
             try:
                 validate_model(model)
@@ -94,8 +98,18 @@ class ReviewPlanCommand:
                 parser.error("Use a separate decision file of at most 2 MB")
         if output and any(output.resolve() == source.resolve() for source in (db, decisions) if source):
             parser.error("The output cannot overwrite the database or decisions")
+        prior = None
+        if args.pro_review_of is not None or args.focus_path is not None:
+            if (not directory or not args.pro_review_of or not args.focus_path or args.model or args.rules_only
+                    or args.routing or args.full_replan or db or decisions):
+                parser.error("Use --pro-review-of with --snapshot and --focus-path alone, plus optional --json-output")
+            prior = _local_path(parser, "--pro-review-of", args.pro_review_of)
+            if (prior.suffix.lower() != ".json" or prior.is_symlink() or not prior.is_file()
+                    or prior.name.lower().startswith(".env") or prior.stat().st_size > 64_000_000
+                    or (output and output.resolve() == prior.resolve())):
+                parser.error("Use a distinct local review plan JSON of at most 64 MB")
         return cls(directory=directory, model=model, output=output, db=db, decisions=decisions, routing=args.routing,
-                   url=args.pr_url, full_replan=args.full_replan)
+                   url=args.pr_url, full_replan=args.full_replan, pro_review_of=prior, focus_path=args.focus_path)
 
     async def run(self) -> int:
         saved_revision = None
@@ -123,14 +137,28 @@ class ReviewPlanCommand:
                     capture = await fetch_public_pr(self.url, ROOT.parent / ".reviewpilot" / "live")
                     directory = capture.directory
                     print(f"Captured public PR in {directory}", file=sys.stderr)
-                plan = await build_plan(str(directory), model=self.model, **options)
-            if not isinstance(plan, dict) or plan.get("kind") != "ReviewPlan":
-                raise ValueError("Pipeline did not return a ReviewPlan")
-            mode = plan.get("mode")
-            if mode not in ("replay", "rules_only") or (self.model is None and mode != "rules_only"):
-                raise ValueError("Unexpected ReviewPlan mode for a local snapshot")
-            saved_revision = plan.get("iteration", {}).get("revision")
-            degraded = degraded_run(plan, self.model is not None)
+                if self.pro_review_of:
+                    from pr_agent.reviewpilot.pipeline import validate_plan
+                    from pr_agent.reviewpilot.routing import manual_review
+                    from pr_agent.reviewpilot.snapshot import _json, load_snapshot
+
+                    prior = _json(self.pro_review_of.parent, self.pro_review_of.name)
+                    validate_plan(prior)
+                    snap = load_snapshot(directory)
+                    opinion = await manual_review(snap, prior, self.focus_path)
+                    plan = dict(kind="SecondOpinion", snapshot=snap.identity, run_id=prior["run_id"],
+                                path=self.focus_path, **opinion)
+                    mode = "manual_pro"
+                    degraded = opinion["dispute"]["status"] == "unverified"
+                else:
+                    plan = await build_plan(str(directory), model=self.model, **options)
+                    if not isinstance(plan, dict) or plan.get("kind") != "ReviewPlan":
+                        raise ValueError("Pipeline did not return a ReviewPlan")
+                    mode = plan.get("mode")
+                    if mode not in ("replay", "rules_only") or (self.model is None and mode != "rules_only"):
+                        raise ValueError("Unexpected ReviewPlan mode for a local snapshot")
+                    saved_revision = plan.get("iteration", {}).get("revision")
+                    degraded = degraded_run(plan, self.model is not None)
             body = json.dumps(plan, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
             if self.output is None:
                 sys.stdout.write(body)

@@ -44,9 +44,9 @@ def diff_preview(directory, plan, path):
                 acquisition=item["acquisition"], truncated=len(data) > MAX_PREVIEW)
 
 
-def source_preview(directory, plan, *, path, side, start_line, end_line):
+def source_preview(directory, plan, *, path, side, start_line, end_line, manual=()):
     args = dict(side=side, path=path, start_line=start_line, end_line=end_line)
-    records = [*plan["evidence"], plan["routing"]["dispute"], *plan["iteration"]["requests"]]
+    records = [*plan["evidence"], plan["routing"]["dispute"], *plan["iteration"]["requests"], *manual]
     matches = [c for row in records for c in row.get("citations", [])
                if all(c[k] == v for k, v in args.items())]
     if not matches:

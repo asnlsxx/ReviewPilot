@@ -6,6 +6,7 @@ from pathlib import PurePosixPath
 
 from pr_agent.reviewpilot import deepseek
 from pr_agent.reviewpilot.evidence.native import _changed_lines
+from pr_agent.reviewpilot.evidence.references import has_locator, select_reads
 from pr_agent.reviewpilot.evidence.tools import ReadOnlyTools, readable
 from pr_agent.reviewpilot.preflight import INJECTION
 from pr_agent.reviewpilot.runtime import Stop
@@ -20,13 +21,40 @@ TEST_NAME = re.compile(
 )
 GENERIC = {"init", "create", "setup", "configure", "update", "handle", "process", "build", "self", "test"}
 PROSE = ("observation", "impact", "uncertainty", "next_step")
-REFERENCE = re.compile(r"[\\/\x00-\x1f<>#@\x60]|[a-zA-Z0-9_-]+\.[a-zA-Z]\w*|\b(?:line\s*|[LlRr])\d+|\d+\s*行")
 
 
-def _anchor(snapshot, path, side):
+def _anchor(snapshot, path, side, hints=None):
     rows = [(n, text) for s, n, text in _changed_lines(snapshot, path) if side == s and text.strip()]
     if not rows:
         return None
+    if hints is not None:
+        from pr_agent.reviewpilot.behavior import _DISABLED
+
+        # Hints only select a changed line. They are never sent as quotations or treated as source.
+        names = {s.partition("(")[0].split(".")[-1] for s in hints.get("signatures", [])}
+        if names:
+            declaration = re.compile(r"\b(?:def|function|fn|func)\s+(\w+)\s*\(")
+            for row in rows:
+                m = declaration.search(row[1])
+                if m and m[1] in names:
+                    return row
+            source = snapshot.contents.get((side, path))
+            if side == "merge_base" and not source and snapshot.identity["merge_base_sha"] == snapshot.identity["base_sha"]:
+                source = snapshot.contents.get(("base", path))
+            lines = (source or "").splitlines()
+            for row in rows:
+                # A change to a multiline default may leave the def line outside the hunk.
+                if any((m := declaration.search(t)) and m[1] in names
+                       for t in lines[max(0, row[0] - 5):row[0]]):
+                    return row
+        disabled = {m[0].lower().split('"')[0].split("'")[0].split(":")[0].split("=")[0].strip()
+                    for s, _, line in _changed_lines(snapshot, path) if s == "head" and (m := _DISABLED.search(line))}
+        for row in rows:
+            if ((side == "head" and _DISABLED.search(row[1]))
+                    or (side == "merge_base" and any(re.search(rf"\b{re.escape(k)}\b", row[1], re.I) for k in disabled))):
+                return row
+            if hints.get("operator") and re.search(r"[\w)\]]\s*\+\s*[\w(\[]|[\[(,]\s*\*\w", row[1]):
+                return row
     return max(rows, key=lambda r: (bool(SIGNATURE.search(r[1])), bool(CONTROL.search(r[1])),
                                     bool(CALL.search(r[1]))))
 
@@ -109,9 +137,13 @@ class Packet:
 
     def related(self, target, reason):
         name = PurePosixPath(target).stem
-        if re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{2,79}", name):
+        if (name.lower() not in GENERIC | {"index", "main", "lib", "mod", "utils"}
+                and re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{2,79}", name)):
             hits = self.call("search_code", side="head", query=name)
-            other = next((h for h in hits["hits"] if h["path"] != target), None)
+            other = next((h for h in hits["hits"] if h["path"] != target
+                          and not h["path"].lower().endswith((".md", ".rst", ".txt", ".lock"))
+                          and re.search(rf"\b{re.escape(name)}\b",
+                                        self.snapshot.contents["head", h["path"]].split("\n")[h["line"] - 1])), None)
             if other:
                 self.window("head", other["path"], other["line"])
             else:
@@ -145,7 +177,7 @@ class Packet:
             else:
                 self.limits.append("no_captured_compiler_options")
 
-    def collect(self, reason, paths, evidence):
+    def collect(self, reason, paths, evidence, *, hints=None):
         target = paths[-1]
         if not all(readable(p) for p in paths):
             raise Stop("policy_block")
@@ -178,17 +210,18 @@ class Packet:
                 self.limits.append("root_lock_not_captured")
         elif reason != "privileged_config":
             for side in ("merge_base", "head"):
-                anchor = _anchor(self.snapshot, target, side)
+                anchor = _anchor(self.snapshot, target, side, hints)
                 if not anchor:
                     continue
                 if (side == "merge_base" and (side, target) not in self.snapshot.contents and
                         self.snapshot.identity["base_sha"] == self.snapshot.identity["merge_base_sha"]):
                     side = "base"
-                self.window(side, target, anchor[0], match=anchor[1], required=True)
+                self.window(side, target, anchor[0], match=anchor[1], required=True,
+                            radius=5 if hints and hints.get("signatures") else 3)
             self.related(target, reason)
         if not self.required:
             raise Stop("insufficient_evidence")
-        return dict(trigger=reason, title=self.snapshot.title[:200], description=self.snapshot.body[:600],
+        return dict(trigger=reason, target=target, title=self.snapshot.title[:200], description=self.snapshot.body[:600],
                     diffs=diffs, reads=list(self.reads.values()), required_read_ids=self.required,
                     searches=[row for row in self.trace if "hits" in row],
                     scope="captured_files_only", limitations=self.limits)
@@ -204,19 +237,21 @@ def bind(content, packet):
             or decision["risk"] not in ("high", "medium", "low", "unknown")):
         raise Stop("model_error")
     ids = decision["read_ids"]
-    if (not isinstance(ids, list) or not all(isinstance(r, str) for r in ids)
-            or not set(packet.required) <= set(ids) <= packet.reads.keys() or len(ids) != len(set(ids))):
-        raise Stop("invalid_reference")
+    # The fixed selector names precisely this packet's mandatory source windows.
+    # Expand before validation and persist only the concrete IDs. Never repair missing or invented IDs.
+    if isinstance(ids, list) and ids[:1] == ["required"] and packet.required:
+        ids = decision["read_ids"] = [*packet.required, *ids[1:]]
+    citations = select_reads(ids, packet.reads, required=packet.required)
     for key in PROSE:
         text = decision[key]
-        if (not isinstance(text, str) or not 8 <= len(text.strip()) <= 220 or REFERENCE.search(text)
+        if (not isinstance(text, str) or not 8 <= len(text.strip()) <= 220 or has_locator(text)
                 or INJECTION.search(text)):
             raise Stop("invalid_reference")
     if decision["judgment"] == "informational" and (
         decision["focus"] in ("contract", "uncertain") or decision["risk"] != "low"
     ):
         raise Stop("inconsistent_judgment")
-    return dict(status=decision.pop("judgment"), citations=[packet.reads[i] for i in ids], **decision)
+    return dict(status=decision.pop("judgment"), citations=citations, **decision)
 
 
 def replay_context(snapshot, dispute):

@@ -134,6 +134,8 @@
               "args": { "type": "object" },
               "read_id": { "type": ["string", "null"] },
               "origin": { "enum": ["tool_call", "verifier"] },
+              "test_kind": { "enum": ["changed_assertion", "changed_case", "existing_assertion"] },
+              "anchor_line": { "type": "integer", "minimum": 1 },
               "files_scanned": { "$ref": "#/$defs/count" },
               "hits": { "$ref": "#/$defs/count" },
               "truncated": { "type": "boolean" }
@@ -143,6 +145,18 @@
         "signal_id": { "$ref": "#/$defs/text" },
         "claim": { "$ref": "#/$defs/text" },
         "test_claim_kind": { "enum": ["added", "executed"] },
+        "behavior": {
+          "type":"object","additionalProperties":false,
+          "required":["kind","status","scenario","packet_sha256","source_read_ids","test_read_ids"],
+          "properties":{
+            "kind":{"enum":["exception","boundary","contract","config_disable","control"]},
+            "status":{"enum":["gap","covered","uncertain"]},
+            "scenario":{"type":"string","maxLength":180},
+            "source_read_ids":{"type":"array","items":{"type":"string"}},
+            "test_read_ids":{"type":"array","items":{"type":"string"}},
+            "packet_sha256":{"anyOf":[{"$ref":"#/$defs/digest"},{"type":"null"}]}
+          }
+        },
         "verdict": { "enum": ["supported", "contradicted", "unverified"] },
         "stop_reason": { "enum": ["complete", "insufficient_evidence", "timeout", "budget", "read_error", "invalid_reference", "model_error", "disabled", "policy_block", "missing_key", "unauthorized", "insufficient_balance", "forbidden", "model_not_found", "rate_limited"] },
         "citations": { "type": "array", "items": { "$ref": "#/$defs/citation" } },
@@ -212,6 +226,7 @@
               "properties":{"mode":{"enum":["initial","incremental","full_replan","same_head","incompatible"]},"previous_head_sha":{"anyOf":[{"$ref":"#/$defs/sha"},{"type":"null"}]},"metadata_changed":{"type":"boolean"},"intent":{"type":"object","additionalProperties":false,"required":["title","lines","limited"],
               "properties":{"title":{"$ref":"#/$defs/digest"},"lines":{"type":"array","maxItems":96,"items":{"type":"string","pattern":"^[0-9a-f]{20}$"}},"limited":{"type":"boolean"}}},"origins":{"type":"object","additionalProperties":{"$ref":"#/$defs/sha"}},"invalidated":{"type":"object","additionalProperties":{"$ref":"#/$defs/text"}},"reused_diff_bytes":{"$ref":"#/$defs/count"},"changed_paths":{"$ref":"#/$defs/ids"},"submitted_files":{"$ref":"#/$defs/ids"},"pending_request_count":{"$ref":"#/$defs/count"},"context_truncated":{"type":"boolean"},"fallback_reason":{"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]}}},
             "representatives":{"type":"object","additionalProperties":{"$ref":"#/$defs/text"}},
+            "change_index":{"type":"object","additionalProperties":{"type":"object"}},
             "reused":{"$ref":"#/$defs/ids"},"total_diff_bytes":{"$ref":"#/$defs/count"},
             "repeated_diff_bytes_omitted":{"$ref":"#/$defs/count"}
           }

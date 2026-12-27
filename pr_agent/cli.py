@@ -245,11 +245,13 @@ def set_parser():
     parser.add_argument("--review-db", help="Persist version and human review state in this local SQLite database")
     parser.add_argument("--decisions", help="Apply human decisions from a local head-bound JSON file")
     parser.add_argument("--routing", choices=("auto", "single"),
-                        help="Flash can consult Pro once for eligible disputes (auto). Use single to disable.")
+                        help="Flash handles eligible disputes (auto). Use single to skip the dispute step.")
+    parser.add_argument("--pro-review-of", help="Request one billed Pro opinion on a local plan JSON and snapshot")
+    parser.add_argument("--focus-path", help="Exact changed file to inspect with --pro-review-of")
     plan_mode = parser.add_mutually_exclusive_group()
     plan_mode.add_argument("--rules-only", action="store_true", help="No model calls. --pr_url still contacts GitHub")
     plan_mode.add_argument("--model", help="review_plan sends excerpts to DeepSeek Flash by default. "
-                           "Use deepseek-v4-pro for Pro, ollama/<name> for local replay, or --rules-only offline.")
+                           "Use --pro-review-of for one file, ollama/<name> for local replay or --rules-only offline.")
     parser.add_argument("--output", dest="output", type=str, default=None,
                         help=("Write Plain Diff Markdown or an unpublished hosted PR review "
                               "to this file (place before the command)"))
@@ -282,7 +284,8 @@ def run(inargs=None, args=None):
             return asyncio.run(command.run())
     if (getattr(args, "snapshot", None) is not None or getattr(args, "model", None) is not None
             or getattr(args, "rules_only", False) or getattr(args, "full_replan", False)
-            or any(getattr(args, key, None) is not None for key in ("review_db", "decisions", "routing"))):
+            or any(getattr(args, key, None) is not None for key in (
+                "review_db", "decisions", "routing", "pro_review_of", "focus_path"))):
         parser.error("Snapshot and review state options require review_plan")
     diff_mode = getattr(args, "stdin", False) or getattr(args, "diff_file", None)
     if diff_mode and args.stdin and args.diff_file:

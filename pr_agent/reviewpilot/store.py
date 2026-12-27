@@ -66,6 +66,9 @@ def _bases(snapshot, plan, files):
     for path, item in files.items():
         scope = "related" if item["scope"] in {"core", "supporting"} else item["scope"]
         deps = {"scope": digest(scope)}
+        hint = plan.get("compression", {}).get("change_index", {}).get(path)
+        if hint:
+            deps["change_index"] = digest(hint)
         bases[path] = dict(old_blob=item["old_blob"], new_blob=item["new_blob"],
                            patch_sha256=item["patch_sha256"], dependencies=deps)
     for group in plan["groups"]:
@@ -93,6 +96,8 @@ def _bases(snapshot, plan, files):
                 evidence_ids[path].append(ev["id"])
                 deps = bases[path]["dependencies"]
                 deps[signal["rule"]] = digest([ev["verdict"], sorted(refs)])
+                if "behavior" in ev:
+                    deps["assertion_check"] = digest([ev["behavior"]["status"], ev["behavior"]["packet_sha256"]])
     dispute = plan.get("routing", {}).get("dispute", {})
     if dispute.get("trace"):
         replay_context(snapshot, dispute)

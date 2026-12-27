@@ -281,7 +281,7 @@ def test_restart_does_not_resubmit_interrupted_jobs(tmp_path):
             assert data["status"] == "failed" and data["error"]["code"] == "interrupted"
         data = client.get(f"{JOBS}/{running}").json()
         assert data["events"][1]["expected_seconds"] == 45
-        assert "Pro" in data["events"][1]["detail"] and data["stage"] == "arbitrate"
+        assert "Flash" in data["events"][1]["detail"] and data["stage"] == "arbitrate"
         data = client.get(f"{JOBS}/{failure}").json()
         assert data["error"] == {"code": "rate_limited", "retry_after": 1234}
 
@@ -421,3 +421,39 @@ def test_real_presets_and_verified_sources_across_restart():
             assert client.get("/api/v1/benchmark").json()["records"]["goose"]["job_id"] is None
             assert client.get(goose).status_code == 404
             assert client.get(goose + "/plan").status_code == 404
+
+
+def test_manual_opinion_bills_once_and_never_replaces_plan(tmp_path, client, monkeypatch):
+    from pr_agent.reviewpilot import deepseek
+    from tests.unittest.reviewpilot.test_dispute import judgment
+
+    calls = []
+
+    async def send(model, messages, meter, *, output, reasoning):
+        packet = json.loads(messages[-1]["content"])
+        assert packet["target"] == "lib.py" and packet["required_read_ids"]
+        assert model == "deepseek-v4-pro" and output == 12288 and reasoning
+        calls.append(model)
+        meter.reserve(model_calls=1, input_tokens=20, output_tokens=80)
+        meter.finish(reserved=(20, 80), actual=(10, 50))
+        return {"content": json.dumps(judgment(["required"]))}
+
+    monkeypatch.setattr(deepseek, "chat", send)
+    url, _ = submit(client)
+    original = client.get(url + "/plan").json()
+    endpoint = url + "/second-opinion"
+    body = dict(head_sha=HEAD, path="lib.py", confirm_pro=True)
+    assert client.post(endpoint, json=dict(body, confirm_pro=False)).status_code == 422
+    assert client.post(endpoint, json=dict(body, head_sha="f"*40)).status_code == 409
+    assert client.post(endpoint, json=dict(body, path="../hidden")).status_code == 422
+    assert not calls
+    result = client.post(endpoint, json=body).json()
+    assert result["dispute"]["status"] == "check" and result["ledger"][0]["usage"]["input_tokens"] == 10
+    cite = result["dispute"]["citations"][0]
+    params = {k: cite[k] for k in ("path", "side", "start_line", "end_line")}
+    assert client.get(url + "/source", params=params).status_code == 200
+    assert client.post(endpoint, json=body).json() == result and len(calls) == 1
+    after = client.get(url + "/plan").json()
+    assert after == dict(original, manual_reviews=[result])
+    store = api.JobStore(tmp_path)
+    assert store.opinions(url.split("/")[-1], original["run_id"]) == [result]

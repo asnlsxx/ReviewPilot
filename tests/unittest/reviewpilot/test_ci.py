@@ -23,9 +23,18 @@ def infer(monkeypatch, tmp_path):
     monkeypatch.setenv("GITHUB_RUN_ID", "121")
     monkeypatch.setenv("GITHUB_SERVER_URL", "https://github.com")
 
-    async def chat(model, messages, meter, *, tools=None, output=0, reasoning=False):
+    async def chat(model, messages, meter, *, tools=None, output=0, reasoning=False, stage=None):
         assert model == deepseek.DEFAULT_MODEL and not tools
-        rows = json.loads(messages[1]["content"])["files"]
+        data = json.loads(messages[1]["content"])
+        if stage == "investigate":
+            assert data["task"] == "behavior_test" and data["kind"] == "contract"
+            meter.reserve(model_calls=1, input_tokens=100, output_tokens=30)
+            meter.finish(reserved=(100, 30), actual=(100, 30))
+            return dict(content=json.dumps(dict(
+                status="gap", scenario="省略计价单位时，应明确拒绝调用还是沿用默认币种。",
+                source_read_ids=[c["read_id"] for c in data["source"]], test_read_ids=[])))
+        rows = data["files"]
+        # Keep the planner submission list separate from the investigator's ledger.
         sent.append([r["path"] for r in rows])
         count = 90 * len(rows)
         meter.reserve(model_calls=1, input_tokens=count, output_tokens=10)
@@ -69,7 +78,9 @@ async def test_artifacts_rebuild_history_and_meter_same_commit_control(tmp_path,
     ])), encoding="utf-8")
     snap = await capture(monkeypatch, tmp_path, FIRST)
     (snap / "unrelated.txt").write_text("Never package this", encoding="utf-8")
-    await ci.run(args(v1, FIRST, snap, "--decisions", decision))
+    initial = await ci.run(args(v1, FIRST, snap, "--decisions", decision))
+    assert initial["routing"]["ledger"][1]["usage"]["model_calls"] == 1
+    assert any(a["code"] == "test_gap" and a["paths"] == ["quote.py"] for a in initial["alerts"])
     assert not (v1 / "capture/unrelated.txt").exists()
     assert not list(v1.rglob("*.sqlite3"))
     assert json.loads(read(v1 / "decisions.json"))["expected_revision"] == 0

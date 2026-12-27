@@ -11,10 +11,18 @@ from pr_agent.reviewpilot.evidence.agent import _confirm, investigate
 from pr_agent.reviewpilot.evidence.dispute import CALL, CONTROL, PROSE, SIGNATURE, Packet, bind
 from pr_agent.reviewpilot.evidence.native import _changed_lines, _config_target, _test_targets
 from pr_agent.reviewpilot.evidence.tools import ReadOnlyTools, readable
-from pr_agent.reviewpilot.preflight import INJECTION
+from pr_agent.reviewpilot.preflight import INJECTION, preflight
 from pr_agent.reviewpilot.runtime import Meter, Stop
 
 PRO = "deepseek-v4-pro"
+
+
+def dispute_model(route):
+    return PRO if route == "pro" else deepseek.DEFAULT_MODEL
+
+
+def dispute_limits(route):
+    return deepseek.MANUAL_LIMITS if route == "pro" else deepseek.DISPUTE_LIMITS
 
 
 def _batch_key(snapshot, task):
@@ -127,10 +135,12 @@ async def investigate_tasks(snapshot, run_id, signals, model, meter, block, warn
     return records
 
 
-def _candidate(signals, evidence, groups, files, snapshot):
+def _candidate(signals, evidence, groups, files, snapshot, *, focus_path=None):
     by_signal = {s["id"]: s for s in signals}
     for ev in evidence:
         signal = by_signal[ev["signal_id"]]
+        if focus_path is not None and focus_path not in signal["paths"]:
+            continue
         if ev["verdict"] != "supported":
             continue
         if signal["rule"] == "new_nested_lockfile":
@@ -153,6 +163,8 @@ def _candidate(signals, evidence, groups, files, snapshot):
 
         expected = changes(sample)
         for path in group["exceptions"]:
+            if focus_path is not None and path != focus_path:
+                continue
             edits = changes(path)
             if edits == expected:
                 continue
@@ -170,6 +182,8 @@ def _candidate(signals, evidence, groups, files, snapshot):
     if missing and disputed:
         for item in files:
             path = item["path"]
+            if focus_path is not None and path != focus_path:
+                continue
             if path not in source or item["scope"] != "core" or item["method"] != "inspect":
                 continue
             edits = list(_changed_lines(snapshot, path))
@@ -187,26 +201,56 @@ async def arbitrate(snapshot, model, route, signals, evidence, groups, files, me
     selected = _candidate(signals, evidence, groups, files, snapshot)
     if not selected:
         return result
+    return await _assess(snapshot, selected, route, meter, previous)
+
+
+async def manual_review(snapshot, plan, path):
+    """One opt-in, independently billed opinion. Never run planning or change a human decision."""
+    from pr_agent.reviewpilot.store import _check_input
+
+    item = _check_input(snapshot, plan).get(path)
+    if (item is None or not readable(path) or not readable(item.get("previous_path", path))
+            or not snapshot.patches.get(path) or item["acquisition"] != "complete"):
+        raise ValueError("Unsupported review path")
+    _, signals = preflight(snapshot)
+    if any(s["rule"] == "instruction_like_text" for s in signals):
+        raise ValueError("Untrusted snapshot")
+    meter = Meter(dispute_limits("pro"))
+    selected = _candidate(plan["signals"], plan["evidence"], plan["groups"], plan["files"], snapshot,
+                          focus_path=path)
+    if not selected or selected[1][-1] != path:
+        selected = ("manual_file", [path], None)
+    hints = plan.get("compression", {}).get("change_index", {}).get(path, {})
+    dispute = await _assess(snapshot, selected, "pro", meter, None, hints=hints)
+    return dict(dispute=dispute, ledger=[dict(stage="arbitrate", model=PRO, usage=meter.export())])
+
+
+async def _assess(snapshot, selected, route, meter, previous, *, hints=None):
+    result = dict(policy=route)
     reason, paths, ev = selected
     result.update(reason=reason, paths=paths, evidence_ids=[ev["id"]] if ev else [], status="unverified",
                   trace=[], citations=[], scope="captured_files_only")
     packet = Packet(snapshot, meter, result["trace"])
     result["limitations"] = packet.limits
     try:
-        data = packet.collect(reason, paths, ev)
+        data = packet.collect(reason, paths, ev, hints=hints)
         if INJECTION.search(deepseek.encode(data)):
             raise Stop("policy_block")
         # A fresh read of every dependency must yield the same context before reusing a second opinion.
         key = {**data, "reads": [{k: v for k, v in r.items() if k != "commit_sha"} for r in data["reads"]]}
         result["packet_sha256"] = hashlib.sha256(deepseek.encode(key).encode()).hexdigest()
-        prior = (previous or {}).get("routing", {}).get("dispute", {})
+        prior_routing = (previous or {}).get("routing", {})
+        prior = prior_routing.get("dispute", {})
+        if any(row["stage"] == "arbitrate" and row["model"] != dispute_model(route)
+               for row in prior_routing.get("ledger", [])):
+            prior = {}
         if (prior.get("packet_sha256") == result["packet_sha256"] and prior.get("status") in ("check", "informational")
                 and prior.get("paths") == paths):
             raw = {k: prior[k] for k in ("focus", "risk", "read_ids", *PROSE)}
             judgment = bind(json.dumps(dict(raw, judgment=prior["status"])), packet)
             return dict(result, **judgment, stop_reason="complete", revalidated_from=previous["snapshot"]["head_sha"])
         answer = await deepseek.chat(
-            PRO, [dict(role="system", content=get_settings().reviewpilot.dispute),
+            dispute_model(route), [dict(role="system", content=get_settings().reviewpilot.dispute),
                   dict(role="user", content=deepseek.encode(data))], meter,
             output=meter.limits["output_tokens"], reasoning=True,
         )

@@ -150,6 +150,35 @@ test('Plan coverage separates reused, sampled and folded patches from actual mod
   }
 })
 
+test('Manual Pro requires confirmation and shows an independent receipt without an online request', async ({ page }) => {
+  let requests = 0
+  await page.route('**/second-opinion', async (route) => {
+    requests++
+    const body = route.request().postDataJSON()
+    expect(body.confirm_pro).toBe(true)
+    expect(body.head_sha).toMatch(/^d26990a2/)
+    expect(body.path).toBeTruthy()
+    return route.fulfill({ json: {
+      path: body.path, created_at: '2026-01-01T00:00:00Z',
+      ledger: [{ stage: 'arbitrate', model: 'deepseek-v4-pro',
+        usage: { model_calls: 1, tool_calls: 2, input_tokens: 102, output_tokens: 52, elapsed_ms: 250, metering: 'reported' } }],
+      dispute: { status: 'unverified', paths: [body.path], stop_reason: 'budget', citations: [], trace: [] },
+    } })
+  })
+  await preset(page, 'django', 19393, 'ready')
+  const trigger = page.getByRole('button', { name: '用 Pro 复核此文件' })
+  await trigger.click()
+  await page.getByRole('button', { name: '取消', exact: true }).click()
+  expect(requests).toBe(0)
+  await trigger.click()
+  await page.getByRole('button', { name: '确认付费复核' }).click()
+  await expect(page.locator('.manual-opinion')).toContainText('154 Tokens')
+  await expect(page.getByTestId('workspace')).toHaveAttribute('data-ready', 'ready')
+  await page.getByTestId('ledger').click()
+  await expect(page.locator('.ledger')).toContainText('手动 Pro 复核')
+  expect(requests).toBe(1)
+})
+
 test('Pro shows a short action before detail, with verified sources and quiet metadata', async ({ page }) => {
   for (const [key, pr, action, path, summary] of [
     ['goose', 2702, /className\?: string.*类型检查/, 'ChevronDown.tsx', /className\?: string/],

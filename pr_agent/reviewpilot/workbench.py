@@ -24,6 +24,11 @@ CREATE TABLE IF NOT EXISTS review_events (
     stage TEXT NOT NULL, at TEXT NOT NULL, detail TEXT NOT NULL, expected_seconds INTEGER
 );
 CREATE INDEX IF NOT EXISTS events_for_job ON review_events (job_id, id);
+CREATE TABLE IF NOT EXISTS manual_opinions (
+    id INTEGER PRIMARY KEY, job_id TEXT NOT NULL REFERENCES review_jobs(job_id), run_id TEXT NOT NULL,
+    focus_path TEXT NOT NULL, created_at TEXT NOT NULL, result_json TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS opinion_history ON manual_opinions (job_id, run_id, focus_path, id);
 """
 
 STAGES = {
@@ -34,7 +39,7 @@ STAGES = {
     "compress": "归纳机械修改，选出代表样本和偏离文件。",
     "plan": "Flash 正在分块规划文件范围与阅读顺序。",
     "investigate": "筛选高价值疑点，按需调用受限只读工具。",
-    "arbitrate": "Pro 正在复核争议证据，预计约 45 秒，超时会保留未核实状态。",
+    "arbitrate": "Flash 正在复核争议证据，预计约 45 秒。超时后保留未核实状态。",
     "verify": "汇总并校验原文引文、提交版本及证据绑定。",
     "reconcile": "核对上一轮返工条件并保存审阅状态。",
     "done": "审阅计划已保存。",
@@ -286,6 +291,21 @@ class JobStore:
     def update_plan(self, job_id, plan):
         with self._db(write=True) as db:
             db.execute("UPDATE review_jobs SET plan_json=? WHERE job_id=? AND read_only=0", (_encode(plan), job_id))
+
+    def opinions(self, job_id, run_id):
+        """Keep separate receipts, including failed manual calls. Never change the original plan or its bill."""
+        with self._db() as db:
+            rows = db.execute("SELECT focus_path,created_at,result_json FROM manual_opinions "
+                              "WHERE job_id=? AND run_id=? ORDER BY id", (job_id, run_id))
+            return [dict(path=r["focus_path"], created_at=r["created_at"], **json.loads(r["result_json"]))
+                    for r in rows]
+
+    def add_opinion(self, job_id, run_id, path, result):
+        created = _now()
+        with self._db(write=True) as db:
+            db.execute("INSERT INTO manual_opinions (job_id,run_id,focus_path,created_at,result_json) "
+                       "VALUES (?,?,?,?,?)", (job_id, run_id, path, created, _encode(result)))
+        return dict(path=path, created_at=created, **result)
 
     def annotate(self, job_id, updates):
         with self._db(write=True) as db:

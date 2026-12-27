@@ -94,6 +94,7 @@ def test_explicit_model_and_file(snapshot, tmp_path, build_plan, capsys):
     ["--stdin"], ["--diff-file", "x.diff"], ["--output", "x.md"], ["--json-output="],
     ["--extra_config_url", "host.toml"], ["--config-branch", "dev"], ["--unknown"],
     ["--rules-only", "--model", "ollama/qwen"], ["--model", "openai/gpt-4"],
+    ["--model", "deepseek-v4-pro"], ["--focus-path", "x.py"], ["--pro-review-of", "plan.json"],
     ["--model=ollama/"], ["--model=ollama/../qwen"], ["--model=ollama/gpt:cloud"],
     ["--model=ollama/remote:7b-cloud"], ["--model=ollama/http://localhost/x"],
 ])
@@ -160,3 +161,26 @@ def test_degraded_run_still_returns_plan(flags, inventory, snapshot, build_plan,
     capture = capsys.readouterr()
     assert "degraded" in capture.err
     assert json.loads(capture.out) == build_plan.return_value
+
+
+def test_review_saved_plan_only_calls_manual_route(monkeypatch, snapshot, tmp_path, capsys):
+    from pr_agent.reviewpilot import pipeline, routing
+    from pr_agent.reviewpilot import snapshot as capture
+    from tests.unittest.reviewpilot.test_m3 import make_snapshot
+
+    plan = tmp_path / "saved.json"
+    plan.write_text('{"run_id":"unit"}', encoding="utf8")
+    snap = make_snapshot(["x.py"])
+    manual = AsyncMock(return_value=dict(dispute={"status": "check"}, ledger=[]))
+    build = AsyncMock()
+    monkeypatch.setattr(pipeline, "build_plan", build)
+    monkeypatch.setattr(pipeline, "validate_plan", lambda p: None)
+    monkeypatch.setattr(capture, "load_snapshot", lambda path: snap)
+    monkeypatch.setattr(routing, "manual_review", manual)
+    args = ["--snapshot", snapshot, "--pro-review-of", str(plan), "--focus-path", "x.py", "review_plan"]
+    assert cli.run(args) == 0
+    assert json.loads(capsys.readouterr().out)["kind"] == "SecondOpinion"
+    manual.assert_awaited_once_with(snap, {"run_id": "unit"}, "x.py")
+    build.assert_not_awaited()
+    with pytest.raises(SystemExit):
+        cli.run(["--json-output", str(plan), *args])

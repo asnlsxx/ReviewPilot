@@ -25,12 +25,21 @@ def audit(plan, snapshot):
     validate_plan(plan)
     require(plan["snapshot"] == snapshot.identity, "Snapshot mismatch")
     expected = {f["path"]: f for f in snapshot.files}
+    if plan["policy_version"] == "v2" and "incremental" in plan["compression"]:
+        from pr_agent.reviewpilot.change_context import build_index
+        require(build_index(snapshot, plan["files"]) == plan["compression"].get("change_index"), "Index differs")
     require(expected.keys() == {f["path"] for f in plan["files"]}, "Paths differ")
     for item in plan["files"]:
         require(all(item[k] == v for k, v in expected[item["path"]].items()), "File revision mismatch")
     totals = Counter({k: plan["usage"][k] for k in ("model_calls", "tool_calls", "input_tokens", "output_tokens")})
     totals.update(files=len(expected), drafts=len(plan["draft"]))
     for ev in plan["evidence"]:
+        signal = next(s for s in plan["signals"] if s["id"] == ev["signal_id"])
+        if signal["rule"] == "behavior_test":
+            from pr_agent.reviewpilot.behavior import replay_behavior
+            replay_behavior(snapshot, signal, ev)
+        else:
+            require("behavior" not in ev, "Misplaced behavior evidence")
         totals[ev["verdict"]] += 1
         tools = ReadOnlyTools(snapshot)
         reads = {}
@@ -54,7 +63,7 @@ def audit(plan, snapshot):
         totals["arbitration_citations"] += len(dispute["citations"])
     require(totals["tool_calls"] == totals["tool_call"] + totals["verifier"] + totals["arbitration_tools"],
             "Counters differ")
-    rendered = describe(plan, snapshot) if plan["policy_version"] == "m4.6" else archived_narrative(plan)
+    rendered = describe(plan, snapshot) if plan["policy_version"] in {"m4.6", "v2"} else archived_narrative(plan)
     require(rendered == (plan["review_summary"], plan["draft"]), "Draft or summary changed")
     return totals
 

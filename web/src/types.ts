@@ -128,6 +128,7 @@ export type Iteration = {
 }
 export type Decision = { path: string; status: Status }
 export type Plan = {
+  manual_reviews?: Opinion[]
   kind: string
   run_id: string
   model_id?: string
@@ -188,6 +189,7 @@ export type Plan = {
     usage: Usage
   }[]
 }
+export type Opinion = Plan['routing'] & { path: string; created_at: string }
 export type Benchmark = {
   comparisons: Record<string, Comparison>
   recorded_runs: number
@@ -252,7 +254,7 @@ export const stages: Record<string, string> = {
   compress: '机械压缩',
   plan: 'Flash 规划',
   investigate: '工具取证',
-  arbitrate: 'Pro 深度推理',
+  arbitrate: '争议复核',
   verify: '程序化引文校验',
   reconcile: '增量复审',
   done: '分析完成',
@@ -307,6 +309,8 @@ const problems: Record<string, string> = {
   inconsistent_snapshot: '核对时发现版本或文件清单不一致，请重新拉取。',
   queue_full: '分析队列已满，请稍后再试。',
   already_running: '此 PR 正在分析中。',
+  review_busy: '已有分析在运行，请在它结束后再发起复核。',
+  opinion_unavailable: '当前文件缺少完整补丁或未通过安全检查，无法发起复核。',
   analysis_failed: '分析中断，请在历史记录中查看详情。',
   interrupted: '服务重启中断了任务，请重新分析。',
   unknown_job: '没有找到这条审阅记录。',

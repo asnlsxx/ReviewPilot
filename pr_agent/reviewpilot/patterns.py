@@ -11,11 +11,14 @@ from pr_agent.algo.deterministic_risk import matches_sensitive_path, scan_file_d
 from pr_agent.algo.types import FilePatchInfo
 from pr_agent.reviewpilot.evidence.tools import readable
 from pr_agent.reviewpilot.preflight import INJECTION
+from pr_agent.reviewpilot.rewrites import changed as edited_lines
+from pr_agent.reviewpilot.rewrites import witness
 from pr_agent.reviewpilot.snapshot import Snapshot
 
 MIN_REPEAT = 3
 MAX_EXTRA_LINES = 4
-_RISK = re.compile(r"auth|permission|password|secret|credential|security|privilege|access[_-]?token", re.IGNORECASE)
+_RISK = re.compile(r"(?<![^\W_])(?:auth|authentication|authorization|oauth\d*|permissions?|passwords?|"
+                   r"secrets?|credentials?|security|privileges?|access[\s_-]?token)(?![^\W_])", re.IGNORECASE)
 _GENERATED = re.compile(r"@generated\b|code generated\b|do not edit\b|automatically generated\b", re.IGNORECASE)
 _GENERATED_PATH = re.compile(r"(?:^|[./_-])(?:gen|generated)(?:[./_-]|$)", re.IGNORECASE)
 _CONTENT = re.compile(r"[^\W\d_]{3}")
@@ -29,6 +32,7 @@ def _signature(item: dict, patch: str) -> tuple[str, ...]:
             or item["method"] == "fold" or item["analysis"] in {"failed", "partial"}
             or item["model_input"] in {"metadata_only", "partial_diff"}
             or not readable(path) or _GENERATED_PATH.search(path)
+            or hashlib.sha256(patch.encode()).hexdigest() != item["patch_sha256"]
             or INJECTION.search(patch) or _GENERATED.search(patch)):
         return ()
 
@@ -56,10 +60,14 @@ def _signature(item: dict, patch: str) -> tuple[str, ...]:
     return tuple(lines)
 
 
+def _sensitive(text):
+    return _RISK.search(re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_", text))
+
+
 def _can_sample(item, patch):
     path = item["path"]
     return (item["role"] != "config" and not matches_sensitive_path(path)
-            and not _RISK.search(path) and not _RISK.search(patch)
+            and not _sensitive(path) and not any(_sensitive(s) for s in edited_lines(patch))
             and not scan_file_diff(FilePatchInfo("", "", patch, path)))
 
 
@@ -143,7 +151,7 @@ def _repeat_groups(variants, minimum):
             yield signature, paths, extra
 
 
-def _cohorts(variants):
+def _cohorts(variants, snapshot):
     """Prefer exact repeats. Use weaker structure only to expose comparisons that still require inspection."""
     for minimum in (MIN_REPEAT, 2):
         if sum(map(len, variants.values())) < MIN_REPEAT:
@@ -152,19 +160,62 @@ def _cohorts(variants):
         for signature, paths, extra in _repeat_groups(variants, minimum):
             assigned.update(paths)
             assigned.update(extra)
-            yield signature, paths, extra, f"{len(paths)} 份增删行完全相同", len(paths) >= MIN_REPEAT
+            yield signature, paths, extra, "增删行完全相同", len(paths) >= MIN_REPEAT
         variants = {sig: paths for sig, paths in variants.items() if paths[0] not in assigned}
+
+    proven = defaultdict(list)
+    for paths in variants.values():
+        for path in paths:
+            if key := witness(snapshot, path):
+                proven[key].append(path)
+    assigned = set()
+    for key, paths in proven.items():
+        if len(paths) >= MIN_REPEAT:
+            yield ("rewrite", key), paths, {}, f"同模式改写：{key}", True
+            assigned.update(paths)
 
     comparisons = defaultdict(list)
     for signature, paths in variants.items():
         if match := _inline_key(signature):
             edits, count = match
-            comparisons[edits].extend((path, count) for path in paths)
+            comparisons[edits].extend((path, count) for path in paths if path not in assigned)
     for edits, rows in comparisons.items():
         paths = [path for path, count in rows if not count]
         if len(rows) >= MIN_REPEAT and len(paths) >= 2:
             extra = {path: f"另含 {count} 行改动" for path, count in rows if count}
-            yield edits, paths, extra, f"{len(rows)} 份均有 {len(edits)} 处相同行内编辑，上下文不同", False
+            yield edits, paths, extra, f"均有 {len(edits)} 处相同行内编辑，上下文不同", False
+
+
+def _partitions(variants, snapshot, items):
+    """Only split proven repeats. Risky files stay in the ordinary, individually reviewed inventory."""
+    for key, same, extra, detail, proven in _cohorts(variants, snapshot):
+        if not proven:
+            yield key, same, extra, f"{len(same)} 份{detail}", False
+            continue
+
+        safe = defaultdict(list)
+        for path in sorted(same):
+            item = items[path]
+            if _can_sample(item, snapshot.patches[path]):
+                safe[item["scope"]].append(path)
+
+        eligible = {scope: paths for scope, paths in safe.items() if len(paths) >= MIN_REPEAT}
+        if not eligible:
+            # Mixed scopes or too few safe peers may still be compared, never accepted in bulk.
+            peers = [path for paths in safe.values() for path in paths]
+            if len(peers) >= 2 and len(peers) + len(extra) >= MIN_REPEAT:
+                yield key, peers, extra, f"{len(peers)} 份{detail}", False
+            continue
+
+        # Keep each deviation pinned exactly once, preferring its scope. It never counts toward quorum.
+        pins = defaultdict(dict)
+        first = next(iter(eligible))
+        for path, reason in extra.items():
+            scope = items[path]["scope"]
+            pins[scope if scope in eligible else first][path] = reason
+        for scope, paths in eligible.items():
+            identity = (key, scope) if len(eligible) > 1 else key
+            yield identity, paths, pins[scope], f"{len(paths)} 份{detail}", True
 
 
 def organize_patterns(snapshot: Snapshot, files: list[dict], groups: list[dict]) -> list[dict]:
@@ -172,7 +223,7 @@ def organize_patterns(snapshot: Snapshot, files: list[dict], groups: list[dict])
     items = {f["path"]: f for f in files}
     ranks = {path: i for i, group in enumerate(groups) for path in group["paths"]}
     families = defaultdict(lambda: defaultdict(list))
-    for path, item in items.items():
+    for path, item in sorted(items.items()):
         if item["method"] == "sample":
             item["method"] = "inspect"
         signature = _signature(item, snapshot.patches.get(path, ""))
@@ -181,14 +232,13 @@ def organize_patterns(snapshot: Snapshot, files: list[dict], groups: list[dict])
 
     grouped, patterns = set(), defaultdict(list)
     for family, variants in families.items():
-        for key, same, extra, detail, exact in _cohorts(variants):
+        for key, same, extra, detail, sample_ok in _partitions(variants, snapshot, items):
             sample, *others = sorted(same)
             paths = [sample, *sorted(extra), *others]
             rank = min(ranks[p] for p in paths)
             # A flagged outlier must be inspected. Its distinct scope cannot demote the exact-match peers.
             mixed = len({items[p]["scope"] for p in same}) > 1
-            sample_ok = exact and not mixed and all(_can_sample(items[p], snapshot.patches[p]) for p in same)
-            title = "范围归属不同" if mixed else groups[rank]["topic"]
+            title = "范围归属不同" if mixed else groups[ranks[sample]]["topic"]
             topic = f"{title} · {detail}"
             for reason, n in sorted(Counter(extra.values()).items()):
                 topic += f"，{n} 份{reason}"

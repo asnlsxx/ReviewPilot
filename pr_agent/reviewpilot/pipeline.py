@@ -10,13 +10,14 @@ from git import Repo
 from jsonschema import Draft202012Validator
 
 from pr_agent.reviewpilot import deepseek
+from pr_agent.reviewpilot.behavior import investigate_behavior
 from pr_agent.reviewpilot.calibration import calibrate
 from pr_agent.reviewpilot.compression import plan_representatives
 from pr_agent.reviewpilot.narrative import describe
 from pr_agent.reviewpilot.patterns import organize_patterns
 from pr_agent.reviewpilot.planner import groups_for, plan_scope
 from pr_agent.reviewpilot.preflight import preflight
-from pr_agent.reviewpilot.routing import PRO, arbitrate, investigate_tasks
+from pr_agent.reviewpilot.routing import arbitrate, dispute_limits, dispute_model, investigate_tasks
 from pr_agent.reviewpilot.runtime import AGENT_LIMITS, PLAN_LIMITS, Meter, total_usage
 from pr_agent.reviewpilot.snapshot import load_snapshot
 
@@ -168,22 +169,24 @@ async def build_plan(directory: str, model: str | None = None, *, route="auto", 
     history = previous if inc.get("mode") == "incremental" else None
     evidence = await investigate_tasks(snapshot, run_id, signals, model, agent_meter, policy_block, warnings,
                                        previous=history, changed=inc.get("changed_paths", []))
+    await investigate_behavior(snapshot, run_id, signals, files, evidence, model, agent_meter,
+                               policy_block, warnings, previous=history)
     agent_usage = agent_meter.export()
     active = bool(model and (plan_meter.valid_answers or stats["reused"]))
-    pro_meter = Meter(deepseek.DISPUTE_LIMITS)
+    pro_meter = Meter(dispute_limits(route))
     dispute = await arbitrate(snapshot, model if active else None, route, signals, evidence, groups, files, pro_meter,
                               previous=history)
     report("verify")
     ledger = [dict(stage="plan", model=model, usage=plan_usage),
               dict(stage="investigate", model=model, usage=agent_usage),
-              dict(stage="arbitrate", model=PRO, usage=pro_meter.export())]
+              dict(stage="arbitrate", model=dispute_model(route), usage=pro_meter.export())]
     if dispute["status"] == "unverified":
         warnings.append("升级核验未确认：" + dispute["stop_reason"])
     with Repo(ROOT) as repo:
         revision = repo.head.commit.hexsha
     result = dict(
         kind="ReviewPlan", schema_version="1.0", run_id=run_id, snapshot=snapshot.identity,
-        mode="replay" if active else "rules_only", engine_sha=revision, policy_version="m4.6",
+        mode="replay" if active else "rules_only", engine_sha=revision, policy_version="v2",
         engine_source_sha256=engine, routing=dict(dispute=dispute, ledger=ledger), compression=stats,
         expected_files=snapshot.expected_files, inventory="complete",
         files=files, groups=groups, signals=signals, evidence=evidence,

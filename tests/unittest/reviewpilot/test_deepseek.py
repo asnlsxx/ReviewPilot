@@ -160,9 +160,10 @@ async def test_added_test_is_detectable_but_comments_are_not(monkeypatch):
             assert not plan["draft"] and "未核实执行" in plan["review_summary"]
 
 
-async def test_no_claim_means_no_agent_or_automatic_comment(monkeypatch):
-    snap = sample("src/start.py", "start()", "## Test plan\n- [ ] Ran pytest")
-    sent = mock_transport(monkeypatch, snap, [answer(f0={"scope": "core", "reason": "检查启动行为。"})])
+async def test_unchecked_test_claim_alone_needs_no_agent_or_automatic_comment(monkeypatch):
+    # A new start() call now triggers independent behavior verification. Isolate the unchecked claim.
+    snap = sample("src/start.py", "# startup", "## Test plan\n- [ ] Ran pytest", before="# start")
+    sent = mock_transport(monkeypatch, snap, [answer(f0={"scope": "core", "reason": "更新注释。"})])
     plan = await pipeline.build_plan(".", FLASH)
     assert len(sent) == 1 and not plan["evidence"] and not plan["draft"]
 
@@ -183,3 +184,25 @@ async def test_http_error_content_is_not_exposed(monkeypatch):
     assert "do-not-disclose" not in str(plan)
     assert plan["evidence"][0]["stop_reason"] == "unauthorized"
     assert plan["usage"]["metering"] == "estimated"
+
+
+async def test_behavior_stage_is_local_and_resets_after_truncation(monkeypatch):
+    calls = []
+
+    async def post(self, url, **kwargs):
+        assert deepseek.request_stage.get() == "investigate"
+        assert "stage" not in kwargs["json"] and "tools" not in kwargs["json"]
+        return httpx.Response(200, request=httpx.Request("POST", url), json={
+            "usage": {"prompt_tokens": 11, "completion_tokens": 10},
+            "choices": [{"message": {"content": "incomplete"}, "finish_reason": "length"}],
+        })
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", post)
+    token = deepseek.call_observer.set(lambda stage, row: calls.append((stage, row)))
+    try:
+        with pytest.raises(Stop, match="budget"):
+            await deepseek.chat(FLASH, [], Meter(deepseek.AGENT_LIMITS), stage="investigate")
+        assert deepseek.request_stage.get() is None
+        assert calls[1][0] == "investigate" and calls[1][1]["output_tokens"] == 10
+    finally:
+        deepseek.call_observer.reset(token)

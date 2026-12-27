@@ -141,16 +141,70 @@ def test_high_risk_or_trivial_content_cannot_be_sampled(body):
     assert all(f["method"] == "inspect" for f in files)
 
 
-def test_mixed_scope_or_sensitive_path_prevents_sampling_even_after_replanning():
+def test_mixed_scope_without_quorum_stays_comparison_only_even_after_replanning():
     snap, files = scenario(TRIO)
     run(snap, files)
     files[0]["scope"] = "core"
     group, = run(snap, files)
     assert "范围归属不同" in group["topic"]
     assert all(f["method"] == "inspect" for f in files)
-    snap, files = scenario(TRIO | {"migrations/init.py": EDIT})
+
+
+@pytest.mark.parametrize("sensitive", ["migrations/init.py", "auth/first.py", "lib/secret_keys.py"])
+def test_sensitive_member_isolated_before_representative_selection(sensitive):
+    snap, files = scenario({sensitive: EDIT} | TRIO)
+    groups = run(snap, files)
+    assert groups == run(snap, files[::-1])
+    plain, pattern = groups
+    assert plain["paths"] == [sensitive] and not plain["samples"]
+    assert pattern["paths"] == ["lib/a.py", "lib/b.py", "lib/c.py"]
+    assert pattern["samples"] == ["lib/a.py"] and not pattern["exceptions"]
+    assert {f["path"] for f in files if f["method"] == "inspect"} == {sensitive, "lib/a.py"}
+
+
+def test_local_isolation_recomputes_quorum_after_scope_and_integrity_changes():
+    snap, files = scenario(TRIO | {"auth/first.py": EDIT, "lib/x.py": EDIT + "\n+validate()"})
     run(snap, files)
+    assert sum(f["method"] == "sample" for f in files) == 2
+    # Two valid remaining files, one wrong patch hash, one sensitive and one near match.
+    files[0]["patch_sha256"] = "0" * 64
+    groups = run(snap, files)
     assert all(f["method"] == "inspect" for f in files)
+    assert [p for g in groups for p in g["exceptions"]] == ["lib/x.py"]
+    assert not any("auth/first.py" in g["paths"] for g in groups if g["samples"])
+
+
+def test_each_scope_needs_three_suitable_peers_and_outliers_are_pinned_once():
+    edits = {f"{folder}/{letter}.py": EDIT for folder in ("app", "pkg", "lib") for letter in "abc"}
+    snap, files = scenario(edits | {"auth/first.py": EDIT, "app/extra.py": EDIT + "\n+validate()"})
+    for item in files:
+        item["scope"] = "supporting" if item["path"].startswith("app/") else "core"
+    files[3]["scope"] = "possibly_unrelated"
+    items = {item["path"]: item for item in files}
+    groups = run(snap, files)
+    patterns = [group for group in groups if group["samples"]]
+    assert patterns == [group for group in run(snap, files[::-1]) if group["samples"]]
+    assert {g["samples"][0] for g in patterns} == {"app/a.py", "lib/a.py"}
+    assert {p for g in patterns for p in g["exceptions"]} == {"app/extra.py"}
+    for group in patterns:
+        assert len({items[p]["scope"] for p in group["paths"]}) == 1
+    assert {p for p, f in items.items() if f["method"] == "sample"} == {
+        "app/b.py", "app/c.py", "pkg/b.py", "pkg/c.py", "lib/b.py", "lib/c.py"
+    }
+
+
+def test_proven_file_rewrites_isolate_changed_risk_lines_without_losing_safe_class():
+    # All paths are neutral. Only actual changed lines contain the risk token.
+    names = {"a.go": "accessToken", "b.go": "height", "c.go": "width", "d.go": "length"}
+    snap, files = scenario({path: f"-var {n} interface{{}}\n+var {n} any" for path, n in names.items()})
+    snap.identity.update(merge_base_sha="a", base_sha="a")
+    for path, n in names.items():
+        snap.contents["base", path] = f"var {n} interface{{}}\n"
+        snap.contents["head", path] = f"var {n} any\n"
+    plain, pattern = run(snap, files)
+    assert plain["paths"] == ["a.go"] and files[0]["method"] == "inspect"
+    assert pattern["samples"] == ["b.go"]
+    assert {f["path"] for f in files if f["method"] == "sample"} == {"c.go", "d.go"}
 
 
 def test_comparison_group_calls_out_indentation_without_claiming_a_defect():

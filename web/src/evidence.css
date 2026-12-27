@@ -250,3 +250,28 @@
   margin-right: 7px;
   border-right: 1px solid var(--border);
 }
+.manual-opinion {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.manual-opinion > :is(button, span) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.manual-opinion small {
+  display: block;
+  color: var(--muted);
+  margin-block: 4px;
+}
+.manual-confirm {
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+.manual-confirm p {
+  margin-block: 14px;
+  line-height: 1.6;
+}
+.manual-confirm button {
+  margin-right: 16px;
+}

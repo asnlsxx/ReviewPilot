@@ -268,7 +268,12 @@ export function Workbench({ job, initial, initialPath, notify, tab, setTab, vers
             setCards={setCards}
             revealFile={initialPath === path}
           />
-          <Evidence ctx={ctx} />
+          <Evidence ctx={ctx} onManual={(review) => sync((old) => {
+            if (old?.run_id !== plan.run_id) return old
+            const previous = old.manual_reviews ?? []
+            if (previous.some((r) => r.path === review.path && r.created_at === review.created_at)) return old
+            return { ...old, manual_reviews: [...previous, review] }
+          })} />
         </div>
         <footer className="work-footer flex items-center">
           <button className="draft-trigger" data-testid="open-draft" onClick={() => setDraft(true)}>
