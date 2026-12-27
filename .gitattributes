@@ -7,3 +7,5 @@ design/contracts/reviewpilot.v1.schema.json text eol=lf
 action.yaml text eol=lf
 scripts/reviewpilot_actions.py text eol=lf
 *.png binary
+web/showcase/* text eol=lf
+docs/evaluation/*.csv text eol=lf

@@ -2,7 +2,6 @@ import { useEffect, useState, type ReactNode } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
-  ChartColumn,
   CheckCheck,
   ChevronRight,
   CircleAlert,
@@ -28,6 +27,7 @@ import { CitationRow } from './Evidence'
 import { FileIcon, Verdict } from './shared'
 import {
   api,
+  showcase,
   fileURL,
   jobPath,
   num,
@@ -126,7 +126,8 @@ export function Compare({
         <div className="panel cmp-placeholder">
           <GitCompareArrows size={28} className="violet" />
           <h2>还没有可对比的提交</h2>
-          <p>作者推送新提交后，再分析同一条 PR，即可查看文件变化和返工结果。</p>
+          {showcase ? <p>选择 <a className="text-link" href="#compare/django/2">Django</a> 或 <a className="text-link" href="#compare/parcel/2">Parcel Relay</a>，查看文件变化和返工结果。</p>
+            : <p>作者推送新提交后，再分析同一条 PR，即可查看文件变化和返工结果。</p>}
           <button className="btn white" onClick={back}>
             <ArrowLeft size={15} />
             返回工作台
@@ -511,22 +512,9 @@ function Checks({ plan, job, fileLink }: RevisionPanel) {
 export function BenchmarkView({ jobs, open }: { jobs: Job[]; open: Open }) {
   const { data, fallback } = useRecord<Benchmark>('/benchmark')
   return (
-    <main className="cmp-scroll cmp-benchmark">
-      <div className="cmp-layout">
-        <div className="cmp-title">
-          <h1>
-            <ChartColumn size={21} className="violet" />
-            评测看板
-          </h1>
-          {data && (
-            <span>
-              {data.pull_requests} 条公开 PR　/　{data.recorded_runs} 次分析
-            </span>
-          )}
-        </div>
-        {data ? <BenchResults data={data} jobs={jobs} open={open} /> : fallback}
-      </div>
-    </main>
+    <div className="cmp-layout">
+      {data ? <BenchResults data={data} jobs={jobs} open={open} /> : fallback}
+    </div>
   )
 }
 

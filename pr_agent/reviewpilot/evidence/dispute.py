@@ -39,7 +39,8 @@ def _anchor(snapshot, path, side, hints=None):
                 if m and m[1] in names:
                     return row
             source = snapshot.contents.get((side, path))
-            if side == "merge_base" and not source and snapshot.identity["merge_base_sha"] == snapshot.identity["base_sha"]:
+            if (side == "merge_base" and not source
+                    and snapshot.identity["merge_base_sha"] == snapshot.identity["base_sha"]):
                 source = snapshot.contents.get(("base", path))
             lines = (source or "").splitlines()
             for row in rows:
@@ -51,7 +52,8 @@ def _anchor(snapshot, path, side, hints=None):
                     for s, _, line in _changed_lines(snapshot, path) if s == "head" and (m := _DISABLED.search(line))}
         for row in rows:
             if ((side == "head" and _DISABLED.search(row[1]))
-                    or (side == "merge_base" and any(re.search(rf"\b{re.escape(k)}\b", row[1], re.I) for k in disabled))):
+                    or (side == "merge_base" and any(
+                        re.search(rf"\b{re.escape(k)}\b", row[1], re.IGNORECASE) for k in disabled))):
                 return row
             if hints.get("operator") and re.search(r"[\w)\]]\s*\+\s*[\w(\[]|[\[(,]\s*\*\w", row[1]):
                 return row
@@ -221,7 +223,8 @@ class Packet:
             self.related(target, reason)
         if not self.required:
             raise Stop("insufficient_evidence")
-        return dict(trigger=reason, target=target, title=self.snapshot.title[:200], description=self.snapshot.body[:600],
+        return dict(trigger=reason, target=target, title=self.snapshot.title[:200],
+                    description=self.snapshot.body[:600],
                     diffs=diffs, reads=list(self.reads.values()), required_read_ids=self.required,
                     searches=[row for row in self.trace if "hits" in row],
                     scope="captured_files_only", limitations=self.limits)

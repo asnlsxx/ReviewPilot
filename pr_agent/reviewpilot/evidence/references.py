@@ -13,7 +13,7 @@ def select_reads(ids, readings, *, required=(), exact=False):
         raise Stop("invalid_reference")
     selected = [readings[i] for i in ids]
     if any(row.get("read_id") != i or row.get("verification") != "exact_match"
-           for row, i in zip(selected, ids)):
+           for row, i in zip(selected, ids, strict=True)):
         raise Stop("invalid_reference")
     return selected
 

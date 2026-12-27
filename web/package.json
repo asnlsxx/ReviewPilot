@@ -7,6 +7,8 @@
     "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",
+    "build:pages": "npm run typecheck && vite build --mode showcase --base /ReviewPilot/ --outDir dist-pages",
+    "test:pages": "playwright test --config playwright.pages.config.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {

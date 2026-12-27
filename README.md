@@ -1,68 +1,45 @@
 # ReviewPilot
 
-**A review workbench for large, AI-assisted pull requests.** Find the edit that breaks a pattern, check what the author claimed, and pick up where you left off after the next push.
+**English** · [简体中文](README.zh-CN.md)
 
-[Live two-commit review](https://github.com/asnlsxx/reviewpilot-demo/pull/1) · [Tested control](https://github.com/asnlsxx/reviewpilot-demo/pull/2) · [Local setup](#run-locally) · [GitHub Actions](#run-in-github-actions) · [中文设计记录](design/README.md)
+**Know what to read first in a large pull request.** ReviewPilot groups repetitive edits, keeps unusual changes in view, and remembers what you reviewed when the next commit arrives.
 
-In a 108-file cleanup, most edits look alike. One component also changes the type of a prop. ReviewPilot groups identical edits, keeps that outlier in the reading queue, and links the finding to both versions of the source. The reviewer decides whether to accept the batch.
+**[Try the workbench ↗](https://asnlsxx.github.io/ReviewPilot/)**　·　**[See the GitHub Actions review ↗](https://github.com/asnlsxx/reviewpilot-demo/pull/1#issuecomment-7997843087)**　·　[Explore the results](https://asnlsxx.github.io/ReviewPilot/#benchmark)
 
-![ReviewPilot showing the Goose PR, representative files, the ChevronDown type change and verified source evidence](design/images/m46-goose.png)
+[![Reviewing a type change in Goose among 108 changed files. A file tree, diff and source evidence appear side by side.](design/images/workbench.png)](https://asnlsxx.github.io/ReviewPilot/#review/goose/1)
 
-| Review task | What to look for |
-| --- | --- |
-| [Pick up a revision](design/images/m46-django.png) | See which file judgments were reused, what the model read this time, and what you have personally reviewed. |
-| [Check a claim](design/images/m46-autogpt.png) | Compare the author's exact docs-only statement with the changed production code. [Coverage details](design/images/m46-coverage.png) put incomplete patches first. |
-| [Draft a response](design/images/m46-draft.png) | Select findings, edit a short English or Chinese comment and copy Markdown. The workbench keeps your edits local. |
+## Try a real review
 
-## How a review works
+- **[Goose · 108 files](https://asnlsxx.github.io/ReviewPilot/#review/goose/1)** — A React cleanup also changes a prop type. Inspect `ChevronDown.tsx`, then review `AgentHeader.tsx` to unlock batch acceptance for its peers. Outliers stay separate.
+- **[Parcel Relay · two commits](https://asnlsxx.github.io/ReviewPilot/#compare/parcel/2)** — Follow a fix from missing tests to two new assertions. [One GitHub comment](https://github.com/asnlsxx/reviewpilot-demo/pull/1) tracks both pushes. [PR #2](https://github.com/asnlsxx/reviewpilot-demo/pull/2) shows a smaller fix with tests.
+- **[Django](https://asnlsxx.github.io/ReviewPilot/#compare/django/2)** shows which decisions survived a push. **[AutoGPT](https://asnlsxx.github.io/ReviewPilot/#review/autogpt/1)** pairs a claim with the code it contradicts. **[Hermes](https://asnlsxx.github.io/ReviewPilot/#review/hermes/1)** turns lockfile evidence into an editable review comment.
 
-```mermaid
-flowchart TD
-  A["Public GitHub PR · pinned base and head"] --> B["PR-Agent fork · CLI or trusted Action"]
-  B --> C["Preflight · inventory, claims and missing patches"]
-  C --> D["Group repeated edits · keep exceptions separate"]
-  D --> E["Flash · plan only what still needs reading"]
-  E --> F{"Specific unresolved risk?"}
-  F -->|Yes| G["Bounded read-only tools · optional Pro review"]
-  F -->|No| H["Validate references and coverage"]
-  G --> H
-  H --> I["ReviewPlan · file decisions and follow-ups"]
-  I --> J["Local workbench or one GitHub card"]
-  J -->|Next head| K["Recheck requests and invalidate changed files"]
-  K --> D
-```
+The demo replays five public cases with selected diffs and recorded evidence. Decisions stay in your browser. The UI is in Chinese, with English and Chinese drafts. No account or API key required.
 
-| Project | Design choice in ReviewPilot | Boundary |
+## How it works
+
+![A pinned PR snapshot becomes a reading plan, verified evidence and a review history.](design/images/review-flow.svg)
+
+Built on [PR-Agent](https://github.com/The-PR-Agent/pr-agent), `/review_plan` runs alongside upstream `/review`. Flash plans the reading order and can request bounded, read-only checks. Pro runs only when you ask. Each source quote is checked against the pinned revision. You decide what to accept, question or revisit.
+
+## What we measured
+
+**100 different public PRs across three studies.** Each row describes a separate set of PRs. Comparisons use the same snapshots within each study.
+
+| Study | Question | Result |
 | --- | --- | --- |
-| [PR-Agent](https://github.com/The-PR-Agent/pr-agent/tree/v0.51.0) | Fork at `v0.51.0`. Preserve the CLI, configuration and diff utilities. Add a separate `review_plan` command. | The original `review` remains available. The root Action now runs the pinned ReviewPilot checkout. |
-| [SlopGuard](https://github.com/Blue-B/slopguard) | Use observable signals such as a docs-only promise contradicted by source edits. | No AI-authorship score or automatic closure. |
-| [Fowlcon](https://github.com/block/fowlcon) | Show representative edits and exceptions before human batch acceptance. | Group at file level. No automatic splitting or dependency guarantees. |
-| [Shippie](https://github.com/mattzcarey/shippie) | Investigate specific claims with bounded, read-only snapshot tools. | No shell, writes or arbitrary repository execution. Verify citations before display. |
+| V1 · 50 PRs | Does a second review repeat work? | Across 8 revision pairs, **58.02% fewer tokens** in total than full replanning. **0 incorrect carryovers** among 50 inherited decisions. |
+| V2 · 20 PRs | Can a representative stand in for repeated edits? | **90/368 files** could share a review. All 22 labeled deviations stayed visible. One PR accounted for most of the gain. |
+| V2.1 · 30 PRs | What could a reviewer safely skip? | **113/405 files (27.90%)** across 8 bulk changes. **26/26 deviations retained**. Two incorrect skips vs 95 for direct Flash. |
+| V2.1 · same study | How often did it request unnecessary work? | **1/8** controls received an unfounded request and **0** were blocked, vs **4/8** and **4** blocks for direct Flash. **39/39** source quotes matched exactly. |
 
-## Compared with upstream PR-Agent
+We retired automatic Pro escalation after Flash alone made the right call on 4/4 disputed cases vs 2/4 with escalation. The strongest use case is planning a review. V2.1 explicitly flagged only 3 of the 26 retained deviations, found 1/8 test gaps and fully identified 0/6 scope issues. Only 12/39 quotes supported the entire claim on their own. **Ready for review still needs a reviewer.**
 
-| Workflow | Upstream `/review` | ReviewPilot `review_plan` |
-| --- | --- | --- |
-| Main output | Review feedback and findings | A file-by-file reading plan, evidence and editable requests |
-| Repeated changes | Inspect the prepared diff | Review a representative before accepting eligible peers. Exceptions stay pending. |
-| New commits | Supports incremental review of new changes | Also carries forward individual decisions and rechecks explicit follow-ups against new evidence |
-| Coverage | Reports diff limitations | Separates direct reads, reuse, sampling, planned folds and gaps from human progress |
-| Delivery | Provider integrations and review comments | Local workbench, importable JSON and an opt-in GitHub card updated in place |
-
-## Follow a live review
-
-[Parcel Relay](https://github.com/asnlsxx/reviewpilot-demo) is a small Python application with a SQLite delivery inbox and a browser viewer. These are staged, reproducible PRs running on GitHub Actions. They are excluded from the independent benchmark.
-
-1. [Carrier replay fix · PR #1](https://github.com/asnlsxx/reviewpilot-demo/pull/1) pairs a deduplication fix with 18 renderer edits. Check the changed refund signature, second lockfile and missing regression cases. The next commit addresses three [predeclared reviewer requests](https://github.com/asnlsxx/reviewpilot-demo/blob/main/review/requests.json). A second plan on that same head measures the cost of a full replan.
-2. [Time-zone fix · PR #2](https://github.com/asnlsxx/reviewpilot-demo/pull/2) changes the delay calculation and adds regression tests. Check how much feedback a focused change receives.
-
-**What happened on the second push?** The [same review card](https://github.com/asnlsxx/reviewpilot-demo/pull/1#issuecomment-7997843087) now links to two new assertions and confirms the lockfile left the diff. Eight file judgments were reused and 17 files were sampled. On this head, incremental planning used **1,760 tokens vs 5,224** for a full replan with the same sampling policy. Two files still need human review.
-
-[View the revision comparison](design/images/parcel-relay.png) · [Run receipts and limitations](docs/actions/results.md) · [How the demo is wired](docs/actions/README.md)
+[Methods, failure cases and offline recalculation](docs/evaluation/README.md) · [Live demo receipts](docs/actions/results.md)
 
 ## Run locally
 
-Requires Git, Python 3.12, [uv](https://docs.astral.sh/uv/) and Node.js 22.14+ with npm.
+Install Git, [uv](https://docs.astral.sh/uv/) and Node.js 22.14+ with npm.
 
 ```sh
 git clone https://github.com/asnlsxx/ReviewPilot.git
@@ -70,7 +47,7 @@ cd ReviewPilot
 uv sync --locked --python 3.12
 ```
 
-**Windows** — Run `.\start-reviewpilot.cmd` to build the frontend and start the local service. **macOS / Linux** — Run the following from the checkout.
+On **Windows**, run `.\start-reviewpilot.cmd`. On **macOS or Linux**, run these commands.
 
 ```sh
 npm ci --prefix web
@@ -78,34 +55,8 @@ npm run build --prefix web
 uv run --locked python -m uvicorn pr_agent.reviewpilot.api:app --host 127.0.0.1 --port 8765 --workers 1
 ```
 
-Open [localhost:8765](http://127.0.0.1:8765). Keep the workbench on loopback. The current UI is in Chinese, with English and Chinese review drafts.
+Open [the local workbench](http://127.0.0.1:8765). Keep it on loopback. To analyze a new public PR, set `DEEPSEEK_API_KEY` before starting. An optional read-only `GITHUB_TOKEN` raises GitHub rate limits. Live analysis sends selected PR content to DeepSeek. The CLI supports `--rules-only` to skip inference.
 
-**Try a saved review without model charges.** Download and extract the entire `reviewpilot-<head SHA>` artifact linked from a demo card. From the checkout, run the command below with the actual path and digest shown on that card. Refresh History. The second revision bundle includes the preceding review. Only import artifacts from trusted runs.
+**GitHub Actions** · [Copy the workflow](docs/actions/reviewpilot.yml), pin a reviewed commit as `REVIEWPILOT_SHA` and add `DEEPSEEK_API_KEY` as an Actions secret. The example only accepts the owner's same-repository PRs. [Setup, trust boundaries and importing a saved plan →](docs/actions/README.md)
 
-```sh
-uv run --locked python -m pr_agent.reviewpilot.import_plan PATH/review-plan.json --sha256 PLAN_SHA256
-```
-
-Historical case studies include reports and screenshots. Large source captures and private workbench databases are excluded from Git. A fresh checkout can import the demo or analyze a public PR directly.
-
-**Live analysis** sends PR text and selected code to DeepSeek. Set `DEEPSEEK_API_KEY` in your local environment and optionally supply a read-only `GITHUB_TOKEN` for rate limits. Use `--rules-only` for a local rules pass without model calls. Fetching a PR URL still contacts GitHub.
-
-```sh
-uv run --locked pr-agent --pr_url https://github.com/asnlsxx/reviewpilot-demo/pull/2 --json-output plan.json review_plan
-```
-
-## Run in GitHub Actions
-
-Copy the [caller workflow](docs/actions/reviewpilot.yml) to `.github/workflows/reviewpilot.yml` in a public personal repository. Set the Actions variable `REVIEWPILOT_SHA` to a reviewed 40-character commit from this fork and set `DEEPSEEK_API_KEY` as an Actions secret. The workflow uses GitHub's ephemeral token. It checks out only the pinned engine in the review job. The sample accepts only same-repository PRs opened and updated by the owner.
-
-The [composite action](action.yaml) runs the local Python package and verifies the recorded engine SHA. Portable captures and a paid full-replan comparison are both opt-in. Read the [trust and retention notes](docs/actions/README.md) before enabling either.
-
-## Evaluation and limits
-
-[Evaluation protocol](design/evaluation.md) · [Recorded case studies](docs/milestones/m46.md) · [JSON contract](design/contracts/reviewpilot.v1.schema.json)
-
-The independent study will compare rules alone, a general model, configured upstream PR-Agent and ReviewPilot. No independent scores are available yet. Token differences in the demo apply to that revision alone. A verified quote proves the text exists at the cited revision. Test assertions in a patch and passing test runs are reported separately.
-
-## License
-
-[MIT](LICENSE). This fork preserves The PR Agent's notice and history. See [provenance and scope](docs/PROVENANCE.md) for the design references and historical scan boundary.
+[MIT](LICENSE) · [Upstream history and design credits](docs/PROVENANCE.md) · [Demo source notices](web/showcase/THIRD_PARTY_NOTICES.txt)

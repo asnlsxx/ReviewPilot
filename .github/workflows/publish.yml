@@ -22,6 +22,9 @@ concurrency:
 
 jobs:
   prepare:
+    # This upstream pipeline publishes PR-Agent to PyPI and Docker Hub.
+    # A ReviewPilot GitHub release must never publish either upstream package.
+    if: github.repository == 'The-PR-Agent/pr-agent'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -268,7 +271,7 @@ jobs:
     # this repo's state, not the index. Coupling them meant one PyPI failure
     # left main on the old version with all images already published (v0.40.0).
     if: >-
-      always()
+      always() && github.repository == 'The-PR-Agent/pr-agent'
       && needs.prepare.result == 'success'
       && needs.publish-docker.result == 'success'
     runs-on: ubuntu-latest

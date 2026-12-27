@@ -11,12 +11,14 @@ import {
   FileText,
   HelpCircle,
   LockKeyhole,
+  Package,
   RotateCcw,
   X,
 } from 'lucide-react'
 import { readiness, statusNames, type Ready, type Status } from './types'
 
 export function Brand({ name }: { name: string }) {
+  if (name === 'parcel') return <Package size={17} className="violet" />
   if (name === 'django') return <span className="dj">dj</span>
   if (name === 'goose')
     return (

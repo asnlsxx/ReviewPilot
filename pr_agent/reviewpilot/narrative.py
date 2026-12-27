@@ -66,9 +66,7 @@ def describe(plan, snapshot):
     if dispute.get("citations"):
         lines.append(dispute["observation"] + dispute["next_step"])
     evidence = {ev["id"]: ev for ev in plan["evidence"]}
-    for alert in plan.get("alerts", []):
-        if alert["code"] == "test_gap":
-            lines.append(alert["message"])
+    lines.extend(alert["message"] for alert in plan.get("alerts", []) if alert["code"] == "test_gap")
     tests = {s["id"] for s in plan["signals"] if s["rule"] == "test_claim"}
     if any(ev["signal_id"] in tests and ev["verdict"] == "supported" for ev in evidence.values()):
         lines.append("已找到新增测试，未核实执行结果。")

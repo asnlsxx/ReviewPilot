@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+export const showcase = import.meta.env.MODE === 'showcase'
 export type Ready = 'ready' | 'needs_context' | 'rework' | 'unknown'
 export type Scope = 'core' | 'supporting' | 'possibly_unrelated' | 'unknown'
 export type Status = 'pending' | 'reviewed' | 'needs_evidence' | 'accepted' | 'stale'
@@ -128,6 +130,7 @@ export type Iteration = {
 }
 export type Decision = { path: string; status: Status }
 export type Plan = {
+  replay_path?: string
   manual_reviews?: Opinion[]
   kind: string
   run_id: string
@@ -321,6 +324,7 @@ export function explain(code?: string) {
   return (code && problems[code]) || '请求未完成，请检查本地服务后重试。'
 }
 export async function api<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+  if (showcase) return (await (await import('./showcase')).replay(path, body, signal)) as T
   const r = await fetch('/api/v1' + path, {
     signal,
     ...(body

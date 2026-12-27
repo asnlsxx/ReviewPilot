@@ -1,0 +1,161 @@
+import { expect, test as base, type Page } from '@playwright/test'
+import { preview, type PreviewServer } from 'vite'
+import { readFileSync } from 'node:fs'
+
+let server: PreviewServer
+base.beforeAll(async () => {
+  if (process.env.PAGES_ONLINE !== '1') {
+    server = await preview({
+      configFile: false, base: '/ReviewPilot/', build: { outDir: 'dist-pages' },
+      preview: { host: '127.0.0.1', port: 18965, strictPort: true },
+    })
+  }
+})
+base.afterAll(async () => { await server?.close() })
+const test = base.extend({
+  page: async ({page,baseURL},use) => {
+    const failures: string[] = []
+    page.on('request', req => {
+      if (req.method() !== 'GET' || !req.url().startsWith(baseURL!) || req.url().includes('/api/'))
+        failures.push(req.method() + ' ' + req.url())
+    })
+    page.on('pageerror', e => failures.push(e.message))
+    page.on('console', m => { if (m.type()==='error') failures.push(m.text()) })
+    page.on('response', r => { if (r.status() >= 400) failures.push(r.status() + ' ' + r.url()) })
+    page.on('requestfailed', r => failures.push('failed ' + r.url()))
+    await use(page)
+    expect(failures).toEqual([])
+  },
+})
+async function capture(page: Page,name: string) {
+  const size = await page.evaluate(()=>[document.body.scrollWidth,document.documentElement.scrollHeight])
+  expect(size[0]).toBeLessThanOrEqual(page.viewportSize()!.width)
+  expect(size[1]).toBeLessThanOrEqual(page.viewportSize()!.height)
+  await page.screenshot({path:test.info().outputPath(name + '.png'),animations:'disabled'})
+}
+async function open(page: Page,id: string,pr: number) {
+  await page.getByTestId('preset-'+id).click()
+  await expect(page.getByTestId('workspace')).toHaveAttribute('data-pr',String(pr))
+  await expect(page.getByTestId('file-row').first()).toBeVisible()
+  await expect(page.locator('.work-footer')).toBeInViewport({ratio: 0.99})
+}
+
+test('five public cases, original citations, manual replay and safe sampling',async ({page})=>{
+  await page.goto('./')
+  const id=(name:string)=>page.getByTestId(name)
+  await expect(id('pr-url')).toHaveCount(0)
+  await expect(page.getByText('本地分析新 PR')).toBeVisible()
+  await expect(id('diff-path')).toContainText('ChevronDown.tsx')
+  await expect(id('diff-content')).toBeVisible()
+  await capture(page,'workbench')
+  await page.getByText('回放历史 Pro 复核',{exact:false}).click()
+  await expect(page.locator('.manual-opinion')).toContainText('历史用量')
+  await page.locator('.manual-opinion summary').click()
+  await page.locator('.manual-opinion').getByTestId('citation').first().click()
+  await expect(id('citation-source').first()).toBeVisible()
+  await capture(page,'pro')
+  await page.getByTitle('查找文件').click()
+  await page.getByPlaceholder('按路径查找…').fill('ChevronDown.tsx')
+  await expect(id('file-row')).toHaveCount(1)
+  await page.getByTitle('查找文件').click()
+  await page.locator('.tree-heading').first().click()
+  await expect(page.locator('.tree-heading').first()).toHaveAttribute('aria-expanded','false')
+  await page.locator('.tree-heading').first().click()
+  const batch=id('batch-accept').first()
+  await expect(batch).toBeDisabled()
+  await id('file-row').filter({hasText:'AgentHeader.tsx'}).first().click()
+  await id('mark-reviewed').click()
+  await expect(batch).toBeEnabled()
+  await batch.click()
+  await id('toggle-peers').first().click()
+  const accepted=page.locator('[data-status="accepted"]')
+  await expect(accepted.first()).toBeAttached()
+  const count=await accepted.count()
+  await expect(id('file-row').filter({hasText:'ChevronDown.tsx'})).toHaveAttribute('data-status','pending')
+  await page.reload()
+  await id('toggle-peers').first().click()
+  await expect(accepted).toHaveCount(count)
+  await expect(page.locator('.manual-opinion')).toContainText('历史用量')
+  await page.getByText('分组概览').click()
+  await id('show-diff').click()
+  await open(page,'autogpt',11582)
+  await expect(id('workspace')).toHaveAttribute('data-ready','rework')
+  await expect(page.locator('.blocker').first()).toBeVisible()
+  await capture(page,'autogpt')
+  await open(page,'hermes',38321)
+  await id('file-row').filter({hasText:'package-lock.json'}).first().click()
+  await page.getByText('展开原始 Diff').click()
+  await expect(id('diff-content')).toContainText('GitHub')
+  await id('open-draft').click()
+  const draft=id('draft-text')
+  const en=await draft.inputValue()
+  expect(en.length).toBeGreaterThan(10)
+  await id('draft-lang-zh').click()
+  await expect(draft).not.toHaveValue(en)
+  await id('draft-lang-en').click()
+  await id('draft-item').first().click()
+  await expect(draft).not.toHaveValue(en)
+  await draft.fill('Please check the lockfile.')
+  await id('copy-draft').click()
+  await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe('Please check the lockfile.')
+  await page.reload()
+  await id('open-draft').click()
+  await expect(draft).toHaveValue('Please check the lockfile.')
+  await page.keyboard.press('Escape')
+  await page.evaluate(()=>localStorage.setItem('another-app','untouched'))
+  await Promise.all([page.waitForEvent('load'),id('reset-demo').click()])
+  await expect(id('diff-path')).toContainText('ChevronDown.tsx')
+  await expect(id('batch-accept').first()).toBeDisabled()
+  expect(await page.evaluate(()=>localStorage.getItem('another-app'))).toBe('untouched')
+  await open(page,'hermes',38321)
+  await id('open-draft').click()
+  await expect(draft).toHaveValue(en)
+})
+
+test('two revision pairs, dashboard, five lessons and both themes',async ({page})=>{
+  await page.goto('./#compare/django/2')
+  const id=(name:string)=>page.getByTestId(name)
+  await expect(id('comparison')).toContainText('92.54%')
+  await capture(page,'django')
+  await id('version').selectOption('demo-django-v1')
+  await expect(id('comparison')).toContainText('92.54%')
+  await id('version').selectOption('demo-django-v2')
+  await id('compare-file').first().click()
+  await expect(id('diff-content')).toBeVisible()
+  await open(page,'parcel',1)
+  await id('version').selectOption('demo-parcel-v1')
+  await expect(id('mark-reviewed')).toBeDisabled()
+  await id('tab-compare').click()
+  await expect(id('comparison')).toContainText('66.31%')
+  await expect(id('comparison')).toContainText('已解决')
+  await capture(page,'parcel')
+  await id('tab-benchmark').click()
+  await expect(id('benchmark')).toContainText('58.02%')
+  await expect(id('benchmark')).toContainText('27.90%')
+  await expect(id('benchmark-lessons')).toHaveCount(5)
+  await expect(id('benchmark-local')).toHaveCount(0)
+  await capture(page,'benchmark')
+  await page.getByRole('button',{name:'切换配色'}).click()
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+  await expect(id('benchmark')).toBeVisible()
+  await capture(page,'benchmark-dark')
+  for(const lesson of await id('benchmark-lessons').all()){
+    await lesson.locator('summary').click()
+    await expect(lesson).toHaveJSProperty('open',true)
+  }
+  await id('tab-review').click()
+  await open(page,'goose',2702)
+  await capture(page,'dark')
+})
+
+test('deployed data matches the audited static build byte for byte',async({request,baseURL})=>{
+  const files=['index.json','THIRD_PARTY_NOTICES.txt']
+  const {jobs}=JSON.parse(readFileSync('dist-pages/showcase/index.json','utf8'))
+  for(const j of jobs)files.push(j.id+'.json')
+  for(const file of files){
+    const res=await request.get(baseURL+'showcase/'+file)
+    expect(res.status()).toBe(200)
+    expect((await res.body()).equals(readFileSync('dist-pages/showcase/'+file))).toBeTruthy()
+  }
+})

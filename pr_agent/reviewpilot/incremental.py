@@ -191,7 +191,8 @@ def prepare(snapshot, files, model, engine, previous, iteration, peers, *, full_
             stats["changed_paths"].append(path)
         if path in peers:
             continue
-        if changed or (hints is not None and hints.get(path) != previous["compression"].get("change_index", {}).get(path)):
+        if changed or (hints is not None
+                       and hints.get(path) != previous["compression"].get("change_index", {}).get(path)):
             selected.append(item)
             continue
         origin = _origin(prior, previous)

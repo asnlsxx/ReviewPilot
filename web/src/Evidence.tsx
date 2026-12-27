@@ -21,6 +21,7 @@ import {
 } from 'lucide-react'
 import {
   api,
+  showcase,
   basename,
   coverage,
   jobPath,
@@ -242,7 +243,7 @@ function Ledger({ ctx: { plan, job }, close }: { ctx: Context; close: () => void
       .filter((e) => e.trace.length)
       .map((e) => ({ title: e.claim || stopText(e.stop_reason), trace: e.trace })),
     ...(pro.trace?.length ? [{ title: disputeLabel(plan) + ' 上下文取证', trace: pro.trace }] : []),
-    ...(plan.manual_reviews ?? []).map(r => ({ title: '手动 Pro · ' + r.path, trace: r.dispute.trace ?? [] })),
+    ...(showcase ? [] : plan.manual_reviews ?? []).map(r => ({ title: '手动 Pro · ' + r.path, trace: r.dispute.trace ?? [] })),
   ]
   return (
     <Modal title="模型用量与只读取证轨迹" close={close}>
@@ -275,7 +276,7 @@ function Ledger({ ctx: { plan, job }, close }: { ctx: Context; close: () => void
         {!!pro.reason && (
           <p className="muted">复核依据 · {reasons[pro.reason] || '关键变更需要进一步核实'}</p>
         )}
-        {!!plan.manual_reviews?.length && <>
+        {!showcase && !!plan.manual_reviews?.length && <>
           <h3>手动 Pro 复核 <span>独立计费，未计入自动分析</span></h3>
           <div className="usage-list">
             {plan.manual_reviews.map(({ path, created_at, ledger }) => {
@@ -444,6 +445,7 @@ function ManualOpinion({ ctx, onManual }: ManualProps) {
   const [confirm, setConfirm] = useState(false)
   const [running, setRunning] = useState(false)
   if (!plan.snapshot_verified || !plan.manual_reviews || file.acquisition !== 'complete') return null
+  if (showcase && file.path !== plan.replay_path) return null
   const last = plan.manual_reviews.filter((row) => row.path === file.path).at(-1)
   const d = last?.dispute
   const refs = verified(plan, d?.citations)
@@ -458,7 +460,8 @@ function ManualOpinion({ ctx, onManual }: ManualProps) {
         head_sha: plan.snapshot.head_sha, path: file.path, confirm_pro: true,
       })
       onManual(review)
-      notify(basename(file.path) + ' · ' + (review.dispute.status === 'unverified' ? '未能核实' : '复核完成'))
+      notify(showcase ? '已载入历史 Pro 复核，没有新调用' :
+        basename(file.path) + ' · ' + (review.dispute.status === 'unverified' ? '未能核实' : '复核完成'))
     } catch (e) {
       notify((e as Error).message)
     } finally {
@@ -467,17 +470,17 @@ function ManualOpinion({ ctx, onManual }: ManualProps) {
   }
   return <div className="manual-opinion">
     {d && usage && <>
-      <b>Pro 手动复核 · {complete ? (d.status === 'check' ? '建议核对' : '供参考') : '未核实'}</b>
+      <b>{showcase ? '历史 Pro 复核' : 'Pro 手动复核'} · {complete ? (d.status === 'check' ? '建议核对' : '供参考') : '未核实'}</b>
       <p>{complete ? [d.observation, d.next_step].join(' ') : stopText(d.stop_reason)}</p>
       {complete && <details className="pro-details">
         <summary><ChevronRight size={14}/>影响与证据边界</summary>
         <p>{d.impact}</p><p>{d.uncertainty}</p>
         {refs.map((ref) => <CitationRow key={ref.read_id} job={job} cite={ref} />)}
       </details>}
-      <small>单独计费 · {usage.metering === 'estimated' && '约 '}{num(tokens(usage))} Tokens · {spent(usage)}</small>
+      <small>{showcase ? '历史用量 · 无额外调用' : '单独计费'} · {usage.metering === 'estimated' && '约 '}{num(tokens(usage))} Tokens · {spent(usage)}</small>
     </>}
-    {!complete && !running && <button className="text-link" onClick={() => setConfirm(true)}>
-      <Sparkles size={14} />{d ? '重试 Pro 复核' : '用 Pro 复核此文件'}
+    {!complete && !running && <button className="text-link" onClick={() => showcase ? void request() : setConfirm(true)}>
+      <Sparkles size={14} />{showcase ? '回放历史 Pro 复核 · 无额外调用' : d ? '重试 Pro 复核' : '用 Pro 复核此文件'}
     </button>}
     {running && <span role="status"><LoaderCircle size={14} className="spin" /> 复核中，最长约 3 分钟</span>}
     {confirm && <Modal title="单独使用 DeepSeek Pro" close={() => setConfirm(false)}>
@@ -554,7 +557,8 @@ export function Evidence({ ctx, onManual }: ManualProps) {
           <p data-testid="file-summary">{fileSummary(plan, file)}</p>
           <ManualOpinion ctx={ctx} onManual={onManual} />
         </section>
-        {hasDispute && <ProInsight ctx={ctx} citations={proCitations} />}
+        {hasDispute && !(showcase && plan.manual_reviews?.some(r => r.path === file.path)) &&
+          <ProInsight ctx={ctx} citations={proCitations} />}
         {c && (
           <section className="savings">
             <h3>

@@ -499,6 +499,7 @@ test('Effective gate in history, benchmark and detail agrees for stale Click and
     await expect(page.getByTestId('workspace')).toHaveAttribute('data-ready', 'needs_context')
     await expect(page.locator('.pr-title .verdict')).toHaveText('需补充信息')
     await page.getByTestId('tab-benchmark').click()
+    await page.getByTestId('benchmark-local').locator('summary').first().click()
     const row = page.locator('[data-job="demo-' + code + '-v2"][data-run="v2"]')
     await expect(row.locator('.verdict')).toHaveText('需补充信息')
     await expect(page.locator('[data-job="demo-' + code + '-v2"][data-run="full"] .verdict')).toHaveText(

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import {
   basename,
+  showcase,
   repoURL,
   type Citation,
   type CommentText as Text,
@@ -308,7 +309,7 @@ function NextReview({ ctx, locked }: { ctx: Context; locked: boolean }) {
       [{ path, status: 'needs_evidence' }],
       [{ ...request, id: 'review-' + crypto.randomUUID() }],
     )
-    setFeedback(ok ? '已记录，下一版本将自动核验。' : '暂时无法记录，请核对条件和当前版本。')
+    setFeedback(ok ? (showcase ? '已保存在本浏览器，历史快照不会重新分析。' : '已记录，下一版本将自动核验。') : '暂时无法记录，请核对条件和当前版本。')
     if (ok) {
       setForm(false)
       setContains('')
